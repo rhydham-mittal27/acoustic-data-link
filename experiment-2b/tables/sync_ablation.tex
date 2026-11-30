@@ -1,0 +1,12 @@
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.3cm}rrrrr}
+\toprule
+Channel components & NCC median & NCC min--max & $>0.20$ & matched filter & $\sqrt{\text{window energy}}$\\
+\midrule
+clean & 1.000 & 1.000--1.000 & 32/32 & 2.613 & 2.613\\
+noise only & 0.866 & 0.861--0.871 & 32/32 & 2.616 & 3.022\\
+reverb only & 0.239 & 0.239--0.239 & 32/32 & 0.179 & 0.750\\
+reverb + fading & 0.239 & 0.236--0.241 & 32/32 & 0.130 & 0.543\\
+reverb + fading + noise (= Exp. 2 room) & 0.078 & 0.043--0.132 & 0/32 & 0.126 & 1.609\\
+direct path + fading + noise & 0.780 & 0.331--0.867 & 32/32 & 1.885 & 2.416\\
+\bottomrule
+\end{tabular}

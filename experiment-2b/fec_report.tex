@@ -1,0 +1,196 @@
+% =====================================================================
+%  Acoustic Data Link (code name SiFi) -- FEC, interleaving and guard times (prompt B3)
+%  Compile from experiment-2b/: pdflatex fec_report.tex (twice)
+%  Tables come from fec/report_tables.py reading data/fec/*.json.
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{steel}{HTML}{3E6D8E}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{steel}}{\thesubsection}{0.6em}{}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.4em}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Acoustic Data Link \textperiodcentered{} FEC for 96-MFSK (B3)}
+\rhead{\small 29 Nov 2026}
+\cfoot{\small\thepage}
+\setlength{\headheight}{13pt}
+\newcommand{\f}[1]{\texttt{\small #1}}
+\input{tables/fec_values.tex}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{navy} Error Correction, Interleaving and Guard Times for 96-MFSK\par}
+\vspace{0.2cm}
+{\small Rhydham Mittal \textperiodcentered{} Acoustic Data Link \textperiodcentered{} prompt B3\par}
+\end{center}
+
+\section*{Result}
+\begin{itemize}
+  \item \textbf{H1} (``$>90\%$ exact frames on measured room impulse responses at 1--5 m''),
+  as written in the charter, \hOneVerdict{} on the test rooms: \hOneP\% exact frames.
+  \item \textbf{Under the charter's open proposals (not approved):}
+  \begin{itemize}
+    \item P2 (the Wilson lower bound must exceed 90\%): the lower bound is \hOneLB\%, so H1
+    \hOneVerdictLB.
+    \item P1 (simulated rooms reported separately): \hOneSim\% at 1--5 m, so H1
+    \hOneVerdictSim{} there.
+  \end{itemize}
+  \item \textbf{Chosen configuration} (from the tuning rooms only, by the pre-declared rule):
+  \f{\chosenName}, i.e.\ a convolutional code with an interleaver, 6-bank tone cycling,
+  30 ms tones with 45 ms gaps, and an RS-coded header.
+  \item \textbf{Test set:} used exactly once (\testWhen\ UTC).
+  \item \textbf{Scope:} channel-bank IRs at 5 dB broadband SNR, with the B2 sync (V7) in the
+  loop. The legacy Experiment~2 room is still not solved (Section~\ref{sec:legacy}).
+\end{itemize}
+
+\tableofcontents
+
+% =====================================================================
+\section{The modem and the factors}
+% =====================================================================
+\f{fec/modem.py} implements a frame made of:
+\begin{itemize}
+  \item the B2 preamble (480 ms chirp), then 40 ms of silence;
+  \item a header;
+  \item a payload of 96-MFSK tones (0.9--6.9 kHz). Payload information is counted as
+  $\log_2 95$ bits per character. Every coded variant carries a CRC-16, so a frame is accepted
+  only if the CRC checks.
+\end{itemize}
+The factors, as listed in the library, and how each was implemented:
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{12.6cm}}
+\toprule Factor & Implementation \\\midrule\endhead
+Reed--Solomon & \f{reedsolo} 1.7.0, GF(64), 8 parity symbols (corrects 4 symbol errors), outer
+code. \textbf{Not ``over characters''}: a character needs 7 bits (GF(128)) and one tone carries at
+most 96 values, so RS works on 6-bit symbols of the bit stream. \\
+Convolutional code & \f{scikit-commpy} 0.8.0, rate 1/2, $K=7$ (133, 171 octal), terminated, Viterbi with
+hard decisions, inner code. \\
+Block interleaver & Square block interleaver on the coded bits. It is only tested together with
+the convolutional code: for a single RS codeword, reordering symbols cannot change the result. \\
+Recent-tone exclusion & \emph{Bank cycling}: the 96 tones are split into B interleaved banks, and tone
+symbol $k$ uses bank $k \bmod B$, so a tone cannot recur within $B-1$ symbols. B = 1 is Experiment~2's
+step coding (64-ary); B = 3 gives 5 bits per tone, B = 6 gives 4 bits per tone. A first design excluded
+the last $K$ \emph{data-dependent} tones. A unit test showed that one wrong tone then corrupts up to
+$K$ later symbols, so that design was dropped. \\
+Longer gaps & Symbol gap 15 $\to$ 45 ms, with 30 ms tones. A longer gap after the preamble
+(40 $\to$ 250 ms) was also tested once, as a diagnostic: it had no effect (Table~\ref{tab:refs}). \\
+\textbf{Header protection (added)} & \textbf{Not in the library's list.} The 8-bit length is sent
+as an RS(GF(64)) word with 4 parity symbols, using the same tone mapping. Tone and gap lengths become
+link parameters. It was added because, in a pilot, about 40\% of frames failed at the
+\emph{uncoded} header even with perfect timing, which would have hidden every payload factor. \\
+\bottomrule
+\end{longtable}
+A property found by unit test: step coding (B = 1) is differential, so one wrong tone corrupts
+two symbols. Bank cycling has no such memory.
+
+% =====================================================================
+\section{Ablation on the tuning rooms}
+% =====================================================================
+\subsection{Design}
+\begin{itemize}
+  \item \textbf{Configurations:} \nConfigs. The full factorial is RS (2) $\times$ inner code
+  (none, CC, CC+IL) $\times$ tone mapping (B = 1, 3, 6) $\times$ gap (15, 45 ms) $\times$ header
+  (plain, RS) = 72. Added to these: Experiment~2's character mode (15 and 45 ms gaps), character
+  mode with the RS header, and the post-preamble-gap diagnostic.
+  \item \textbf{Trials:} \nTuneTrials{} per configuration on the tuning rooms: every simulated
+  and MIT tuning IR, and every 3rd BUT tuning IR, sorted by ID (to limit computation).
+  \item \textbf{Each trial:} a previous frame, a 0.6 s pause, then the target frame. White
+  noise is added at 5 dB broadband SNR, relative to the received target frame, matching
+  Experiment~2's noise condition. Sync is B2's V7, using its noise-calibrated threshold.
+  \item \textbf{Exact frame:} the CRC is accepted and the text equals the sent message.
+  \item \textbf{Goodput:} correctly delivered information bits divided by the total airtime of
+  the target frames (preamble, gaps, header, FEC and CRC included; the 0.6 s pause between
+  frames is not). Goodput intervals are the Wilson interval scaled by the all-correct rate.
+\end{itemize}
+
+\subsection{What each factor contributes}
+Measured tuning IRs at 1--5 m. Each row compares configurations that differ \emph{only} in that
+factor; pp = percentage points.
+\begin{center}\small\input{tables/fec_effects.tex}\end{center}
+\begin{itemize}
+  \item \textbf{Largest gains in exact frames:} the RS-coded header and bank cycling.
+  \item \textbf{Payload RS:} adds exact frames at almost no goodput cost.
+  \item \textbf{Convolutional code and 45 ms gaps:} both add exact frames but reduce goodput,
+  because they make frames longer.
+  \item \textbf{Interleaver:} helps the convolutional code, as expected for bursts of echo
+  damage.
+\end{itemize}
+
+\subsection{Reference rows}\label{tab:refs}
+Columns: measured exact \% [95\% CI], 1--5 m; simulated exact \% [95\% CI], 1--5 m; goodput
+(b/s, measured); legacy room (exact of 32).
+\begin{center}\small
+\input{tables/fec_refs.tex}
+\end{center}
+
+\subsection{All configurations}
+Sorted by the Wilson lower bound on measured 1--5 m. Columns as above, plus false accepts over
+all \nTuneTrials{} trials.
+\input{tables/fec_all.tex}
+
+\subsection{Choice (pre-declared rule)}
+\begin{itemize}
+  \item \textbf{Rule:} maximise the Wilson lower bound of exact frames on measured tuning IRs at
+  1--5 m; among configurations within 0.005 of the best, take the highest goodput. The rule was
+  written into \f{fec/ablate.py} before any ablation result existed.
+  \item \textbf{Tie:} \nTied{} configurations tie under this rule. The winner is \f{\chosenName}:
+  tuning exact \chosenTuneExact\%, goodput \chosenTuneGoodput{} b/s.
+  \item \textbf{Trade-off, stated openly:} this rule favours reliability. The fastest
+  configuration is RS with 6 banks, 15 ms gaps and the RS header (\f{RS\_B6\_30/15\_pre40\_hRS}).
+  It roughly doubles goodput but gives fewer exact frames; see the full table.
+\end{itemize}
+
+% =====================================================================
+\section{Test rooms (used once)}
+% =====================================================================
+\f{fec/final\_test.py} ran the chosen configuration on \emph{every} test IR: all simulated, MIT
+and BUT test IRs, with no subsampling. The script refuses to run a second time.
+\begin{center}\small\input{tables/fec_test.tex}\end{center}
+
+\textbf{Why H1 fails on the test rooms.} The test rows broken down by BUT room:
+\begin{center}\small\input{tables/fec_test_rooms.tex}\end{center}
+\begin{itemize}
+  \item \textbf{Where the losses are:} almost all of them are in one room, L227. The BUT page
+  lists it as a stairway ($6.2 \times 2.6 \times 14.2$ m). Most of its failures are ``not
+  synced'': the B2 preamble was never detected, so the error correction never had a chance.
+  \item \textbf{The other test rooms} are close to or at 100\%.
+  \item \textbf{Why the tuning rooms looked better:} they contain no stairway, so the tuning
+  figure (\chosenTuneExact\%) over-estimated the test result.
+  \item \textbf{What this means:} with only four BUT test rooms, a single unusual room decides
+  H1. This shows how a split by room behaves when there are few rooms.
+  \item \textbf{No retuning:} the diagnosis uses only the stored test rows. Nothing was retuned
+  on them, and the test set is not used again. Fixing sync in very reverberant spaces is work
+  for a later prompt, on tuning data.
+\end{itemize}
+
+% =====================================================================
+\section{The legacy Experiment 2 room}\label{sec:legacy}
+% =====================================================================
+No configuration decodes more than a few of the 32 frames sent through the exact legacy channel
+(full table, ``legacy'' column), although B2's sync detects most of its preambles. This channel
+renormalises the reverberant signal, which leaves the direct sound more than 20 dB weaker
+(B2). As B1 showed, it is more echo-dominated than all but one MIT IR. It remains a
+worst-case reference, not a target.
+
+\section*{Still open}
+\begin{itemize}
+  \item Charter proposals P1 and P2 decide which H1 verdict is binding.
+  \item Soft-decision Viterbi (using the tone powers) was not tried; it should gain margin.
+  \item Ablation results use one SNR (5 dB) and a third of the BUT tuning IRs.
+  \item The browser receiver is unchanged (SiFi is read-only).
+\end{itemize}
+\end{document}

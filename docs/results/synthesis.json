@@ -1,0 +1,1421 @@
+{
+ "generated_by": "docs/results/make_synthesis.py",
+ "entries": {
+  "thrHone": {
+   "display": "90",
+   "value": 90,
+   "source": "docs/charter/sifi_charter.tex",
+   "key": "charter threshold (text)",
+   "note": "charter, not a result"
+  },
+  "thrPfour": {
+   "display": "0.10",
+   "value": 0.1,
+   "source": "docs/charter/sifi_charter.tex",
+   "key": "charter threshold (text)",
+   "note": "charter, not a result"
+  },
+  "thrPfa": {
+   "display": "0.01",
+   "value": 0.01,
+   "source": "docs/charter/sifi_charter.tex",
+   "key": "charter threshold (text)",
+   "note": "charter, not a result"
+  },
+  "thrBer": {
+   "display": "10^{-3}",
+   "value": 0.001,
+   "source": "docs/charter/sifi_charter.tex",
+   "key": "charter threshold (text)",
+   "note": "charter, not a result"
+  },
+  "thrHfour": {
+   "display": "3",
+   "value": 3,
+   "source": "docs/charter/sifi_charter.tex",
+   "key": "charter threshold (text)",
+   "note": "charter, not a result"
+  },
+  "def_ci_level_pct": {
+   "display": "95",
+   "value": 95,
+   "source": "docs/charter/sifi_charter.tex",
+   "key": "definition",
+   "note": "metric rule: 95% Wilson intervals"
+  },
+  "def_stop_errors": {
+   "display": "100",
+   "value": 100,
+   "source": "docs/charter/sifi_charter.tex",
+   "key": "definition",
+   "note": "stopping rule: at least 100 errors"
+  },
+  "def_stop_bits": {
+   "display": "10^{6}",
+   "value": 1000000.0,
+   "source": "docs/charter/sifi_charter.tex",
+   "key": "definition",
+   "note": "stopping rule: 10^6 bits"
+  },
+  "def_spot_checks": {
+   "display": "10",
+   "value": 10,
+   "source": "docs/prompt_library/acoustic_data_link_prompt_library.tex",
+   "key": "definition",
+   "note": "F1 acceptance check: 10 spot-checked numbers"
+  },
+  "def_janus_band_khz": {
+   "display": "[9.44, 13.6]",
+   "value": [
+    9.44,
+    13.6
+   ],
+   "source": "docs/charter/sifi_charter.tex",
+   "key": "definition",
+   "note": "charter JANUS-like band"
+  },
+  "def_watermark_band_khz": {
+   "display": "[10, 18]",
+   "value": [
+    10,
+    18
+   ],
+   "source": "experiment-4/d5_report.tex",
+   "key": "definition",
+   "note": "NOF1/NCS1 band, Watermark readme (quoted in the D5 report)"
+  },
+  "def_e1_tag_bits": {
+   "display": "32",
+   "value": 32,
+   "source": "security/adl_secure.py (TAG_BYTES = 4)",
+   "key": "definition",
+   "note": "E1 tag length"
+  },
+  "def_charter_version": {
+   "display": "0.1",
+   "value": 0.1,
+   "source": "docs/charter/sifi_charter.tex",
+   "key": "definition",
+   "note": "charter version v0.1"
+  },
+  "gridCThreeTop": {
+   "display": "32",
+   "value": 32.0,
+   "source": "experiment-3/data/c3/summary.json",
+   "key": "grid/6",
+   "note": ""
+  },
+  "gridCThreeLow": {
+   "display": "8",
+   "value": 8.0,
+   "source": "experiment-3/data/c3/summary.json",
+   "key": "grid/0",
+   "note": ""
+  },
+  "gridCFourJsr": {
+   "display": "10",
+   "value": 10.0,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "room_grid/5",
+   "note": ""
+  },
+  "gridDFiveSeventeen": {
+   "display": "17",
+   "value": 17.0,
+   "source": "experiment-4/data/d5_results.json",
+   "key": "ebn0_grid_db/5",
+   "note": ""
+  },
+  "gridDFiveTwenty": {
+   "display": "20",
+   "value": 20.0,
+   "source": "experiment-4/data/d5_results.json",
+   "key": "ebn0_grid_db/6",
+   "note": ""
+  },
+  "def_d5_band_khz": {
+   "display": "10.40--14.56",
+   "value": [
+    10.4,
+    14.56
+   ],
+   "source": "experiment-4/data/d5_payloads.json",
+   "key": "band_hz / 1000",
+   "note": "D5 band in kHz"
+  },
+  "hOneExact": {
+   "display": "506",
+   "value": 506,
+   "source": "experiment-2b/data/fec/test_result.json",
+   "key": "summary/measured_1to5m/exact",
+   "note": ""
+  },
+  "hOneN": {
+   "display": "570",
+   "value": 570,
+   "source": "experiment-2b/data/fec/test_result.json",
+   "key": "summary/measured_1to5m/n",
+   "note": ""
+  },
+  "hOneP": {
+   "display": "88.8",
+   "value": 88.7719298245614,
+   "source": "experiment-2b/data/fec/test_result.json",
+   "key": "summary/measured_1to5m/p x100",
+   "note": ""
+  },
+  "hOneLo": {
+   "display": "85.9",
+   "value": 85.91620732092392,
+   "source": "experiment-2b/data/fec/test_result.json",
+   "key": "summary/measured_1to5m/ci95/0 x100",
+   "note": ""
+  },
+  "hOneHi": {
+   "display": "91.1",
+   "value": 91.10853260730714,
+   "source": "experiment-2b/data/fec/test_result.json",
+   "key": "summary/measured_1to5m/ci95/1 x100",
+   "note": ""
+  },
+  "hOneD": {
+   "display": "-1.2",
+   "value": -1.2280701754386003,
+   "source": "derived: experiment-2b/data/fec/test_result.json:summary/measured_1to5m minus 0.90",
+   "key": "p - 0.90, x100",
+   "note": ""
+  },
+  "hOneDLo": {
+   "display": "-4.1",
+   "value": -4.083792679076092,
+   "source": "derived: experiment-2b/data/fec/test_result.json:summary/measured_1to5m minus 0.90",
+   "key": "ci95 lower - 0.90, x100",
+   "note": ""
+  },
+  "hOneDHi": {
+   "display": "+1.1",
+   "value": 1.1085326073071333,
+   "source": "derived: experiment-2b/data/fec/test_result.json:summary/measured_1to5m minus 0.90",
+   "key": "ci95 upper - 0.90, x100",
+   "note": ""
+  },
+  "hOneSimExact": {
+   "display": "16",
+   "value": 16,
+   "source": "experiment-2b/data/fec/test_result.json",
+   "key": "summary/sim_1to5m/exact",
+   "note": ""
+  },
+  "hOneSimN": {
+   "display": "16",
+   "value": 16,
+   "source": "experiment-2b/data/fec/test_result.json",
+   "key": "summary/sim_1to5m/n",
+   "note": ""
+  },
+  "hOneSimP": {
+   "display": "100.0",
+   "value": 100.0,
+   "source": "experiment-2b/data/fec/test_result.json",
+   "key": "summary/sim_1to5m/p x100",
+   "note": ""
+  },
+  "hOneSimLo": {
+   "display": "80.6",
+   "value": 80.63865817272801,
+   "source": "experiment-2b/data/fec/test_result.json",
+   "key": "summary/sim_1to5m/ci95/0 x100",
+   "note": ""
+  },
+  "hOneTrials": {
+   "display": "982",
+   "value": 982,
+   "source": "experiment-2b/data/fec/test_result.json",
+   "key": "n_trials",
+   "note": ""
+  },
+  "hOneFailAll": {
+   "display": "64",
+   "value": 64,
+   "source": "derived: experiment-2b/data/fec/test_result.json:rows (kind but/mit, distance 1-5 m), grouped by room id",
+   "key": "failed frames, measured 1-5 m",
+   "note": ""
+  },
+  "hOneFailLtwo": {
+   "display": "57",
+   "value": 57,
+   "source": "derived: experiment-2b/data/fec/test_result.json:rows (kind but/mit, distance 1-5 m), grouped by room id",
+   "key": "failed frames in BUT room L227",
+   "note": ""
+  },
+  "hOneFailLtwoNotSynced": {
+   "display": "39",
+   "value": 39,
+   "source": "derived: experiment-2b/data/fec/test_result.json:rows (kind but/mit, distance 1-5 m), grouped by room id",
+   "key": "L227 failures with reason 'not synced'",
+   "note": ""
+  },
+  "hTwoPoint": {
+   "display": "28",
+   "value": 28.0,
+   "source": "experiment-3/data/rooms_test.json",
+   "key": "h2/point_ebn0_db",
+   "note": ""
+  },
+  "hTwoN": {
+   "display": "570",
+   "value": 570,
+   "source": "experiment-3/data/rooms_test.json",
+   "key": "h2/challenger_measured/n",
+   "note": ""
+  },
+  "hTwoChFer": {
+   "display": "26.8",
+   "value": 26.842105263157894,
+   "source": "experiment-3/data/rooms_test.json",
+   "key": "h2/challenger_measured/fer x100",
+   "note": ""
+  },
+  "hTwoChLo": {
+   "display": "23.4",
+   "value": 23.36806448306304,
+   "source": "experiment-3/data/rooms_test.json",
+   "key": "h2/challenger_measured/fer_ci95/0 x100",
+   "note": ""
+  },
+  "hTwoChHi": {
+   "display": "30.6",
+   "value": 30.62620850097994,
+   "source": "experiment-3/data/rooms_test.json",
+   "key": "h2/challenger_measured/fer_ci95/1 x100",
+   "note": ""
+  },
+  "hTwoChGp": {
+   "display": "9.43",
+   "value": 9.429742474013988,
+   "source": "experiment-3/data/rooms_test.json",
+   "key": "h2/challenger_measured/goodput_bps",
+   "note": ""
+  },
+  "hTwoMfFer": {
+   "display": "19.8",
+   "value": 19.824561403508774,
+   "source": "experiment-3/data/rooms_test.json",
+   "key": "h2/mfsk_measured/fer x100",
+   "note": ""
+  },
+  "hTwoMfLo": {
+   "display": "16.8",
+   "value": 16.758333437244392,
+   "source": "experiment-3/data/rooms_test.json",
+   "key": "h2/mfsk_measured/fer_ci95/0 x100",
+   "note": ""
+  },
+  "hTwoMfHi": {
+   "display": "23.3",
+   "value": 23.294810148023736,
+   "source": "experiment-3/data/rooms_test.json",
+   "key": "h2/mfsk_measured/fer_ci95/1 x100",
+   "note": ""
+  },
+  "hTwoMfGp": {
+   "display": "10.68",
+   "value": 10.679226435882972,
+   "source": "experiment-3/data/rooms_test.json",
+   "key": "h2/mfsk_measured/goodput_bps",
+   "note": ""
+  },
+  "hTwoD": {
+   "display": "+7.0",
+   "value": 7.017543859649122,
+   "source": "derived: experiment-3/data/rooms_test.json:h2/challenger_measured minus experiment-3/data/rooms_test.json:h2/mfsk_measured",
+   "key": "difference x100",
+   "note": "W1 minus MFSK frame error rate"
+  },
+  "hTwoDLo": {
+   "display": "+2.1",
+   "value": 2.107188914172195,
+   "source": "derived: experiment-3/data/rooms_test.json:h2/challenger_measured minus experiment-3/data/rooms_test.json:h2/mfsk_measured",
+   "key": "Newcombe lower x100",
+   "note": "W1 minus MFSK frame error rate"
+  },
+  "hTwoDHi": {
+   "display": "+11.9",
+   "value": 11.887984420378416,
+   "source": "derived: experiment-3/data/rooms_test.json:h2/challenger_measured minus experiment-3/data/rooms_test.json:h2/mfsk_measured",
+   "key": "Newcombe upper x100",
+   "note": "W1 minus MFSK frame error rate"
+  },
+  "hThreeCnnWone": {
+   "display": "97",
+   "value": 96.8,
+   "source": "experiment-3/data/c3/summary.json",
+   "key": "modems/W1/points/32.0/detectors/cnn/pd x100",
+   "note": ""
+  },
+  "hThreeCnnWoneLo": {
+   "display": "94",
+   "value": 93.81368887054249,
+   "source": "experiment-3/data/c3/summary.json",
+   "key": "modems/W1/points/32.0/detectors/cnn/ci95/0 x100",
+   "note": ""
+  },
+  "hThreeCnnWoneHi": {
+   "display": "98",
+   "value": 98.36978302689276,
+   "source": "experiment-3/data/c3/summary.json",
+   "key": "modems/W1/points/32.0/detectors/cnn/ci95/1 x100",
+   "note": ""
+  },
+  "hThreeEwWone": {
+   "display": "0.8",
+   "value": 0.8,
+   "source": "experiment-3/data/c3/summary.json",
+   "key": "modems/W1/points/32.0/detectors/energy_wide/pd x100",
+   "note": ""
+  },
+  "hThreeEwWoneHi": {
+   "display": "2.9",
+   "value": 2.8695114576791587,
+   "source": "experiment-3/data/c3/summary.json",
+   "key": "modems/W1/points/32.0/detectors/energy_wide/ci95/1 x100",
+   "note": ""
+  },
+  "hThreeBobWone": {
+   "display": "24.9",
+   "value": 24.85089463220676,
+   "source": "experiment-3/data/c3/summary.json",
+   "key": "modems/W1/bob/32.0/fer x100",
+   "note": ""
+  },
+  "hThreePfaCnnWone": {
+   "display": "0.0",
+   "value": 0.0,
+   "source": "experiment-3/data/c3/summary.json",
+   "key": "modems/W1/realised_pfa/cnn/pfa x100",
+   "note": ""
+  },
+  "hThreeCnnWtwo": {
+   "display": "100",
+   "value": 100.0,
+   "source": "experiment-3/data/c3/summary.json",
+   "key": "modems/W2/points/32.0/detectors/cnn/pd x100",
+   "note": ""
+  },
+  "hThreeCnnWtwoLo": {
+   "display": "98",
+   "value": 98.48661527503766,
+   "source": "experiment-3/data/c3/summary.json",
+   "key": "modems/W2/points/32.0/detectors/cnn/ci95/0 x100",
+   "note": ""
+  },
+  "hThreeCnnWtwoHi": {
+   "display": "100",
+   "value": 100.0,
+   "source": "experiment-3/data/c3/summary.json",
+   "key": "modems/W2/points/32.0/detectors/cnn/ci95/1 x100",
+   "note": ""
+  },
+  "hThreeEwWtwo": {
+   "display": "1.6",
+   "value": 1.6,
+   "source": "experiment-3/data/c3/summary.json",
+   "key": "modems/W2/points/32.0/detectors/energy_wide/pd x100",
+   "note": ""
+  },
+  "hThreeEwWtwoHi": {
+   "display": "4.0",
+   "value": 4.041044048322319,
+   "source": "experiment-3/data/c3/summary.json",
+   "key": "modems/W2/points/32.0/detectors/energy_wide/ci95/1 x100",
+   "note": ""
+  },
+  "hThreeBobWtwo": {
+   "display": "28.0",
+   "value": 28.031809145129227,
+   "source": "experiment-3/data/c3/summary.json",
+   "key": "modems/W2/bob/32.0/fer x100",
+   "note": ""
+  },
+  "hThreePfaCnnWtwo": {
+   "display": "0.9",
+   "value": 0.8999999999999999,
+   "source": "experiment-3/data/c3/summary.json",
+   "key": "modems/W2/realised_pfa/cnn/pfa x100",
+   "note": ""
+  },
+  "hThreeCnnWthree": {
+   "display": "100",
+   "value": 100.0,
+   "source": "experiment-3/data/c3/summary.json",
+   "key": "modems/W3/points/32.0/detectors/cnn/pd x100",
+   "note": ""
+  },
+  "hThreeCnnWthreeLo": {
+   "display": "98",
+   "value": 98.48661527503766,
+   "source": "experiment-3/data/c3/summary.json",
+   "key": "modems/W3/points/32.0/detectors/cnn/ci95/0 x100",
+   "note": ""
+  },
+  "hThreeCnnWthreeHi": {
+   "display": "100",
+   "value": 100.0,
+   "source": "experiment-3/data/c3/summary.json",
+   "key": "modems/W3/points/32.0/detectors/cnn/ci95/1 x100",
+   "note": ""
+  },
+  "hThreeEwWthree": {
+   "display": "0.4",
+   "value": 0.4,
+   "source": "experiment-3/data/c3/summary.json",
+   "key": "modems/W3/points/32.0/detectors/energy_wide/pd x100",
+   "note": ""
+  },
+  "hThreeEwWthreeHi": {
+   "display": "2.2",
+   "value": 2.2306347114867062,
+   "source": "experiment-3/data/c3/summary.json",
+   "key": "modems/W3/points/32.0/detectors/energy_wide/ci95/1 x100",
+   "note": ""
+  },
+  "hThreeBobWthree": {
+   "display": "18.5",
+   "value": 18.48906560636183,
+   "source": "experiment-3/data/c3/summary.json",
+   "key": "modems/W3/bob/32.0/fer x100",
+   "note": ""
+  },
+  "hThreePfaCnnWthree": {
+   "display": "0.1",
+   "value": 0.06666666666666667,
+   "source": "experiment-3/data/c3/summary.json",
+   "key": "modems/W3/realised_pfa/cnn/pfa x100",
+   "note": ""
+  },
+  "hThreeMfskCnnEight": {
+   "display": "70",
+   "value": 69.6,
+   "source": "experiment-3/data/c3/summary.json",
+   "key": "modems/MFSK/points/8.0/detectors/cnn/pd x100",
+   "note": ""
+  },
+  "hThreeNone": {
+   "display": "250",
+   "value": 250,
+   "source": "experiment-3/data/c3/summary.json",
+   "key": "n_h1_per_point",
+   "note": ""
+  },
+  "hThreeNzero": {
+   "display": "3000",
+   "value": 3000,
+   "source": "experiment-3/data/c3/summary.json",
+   "key": "n_h0_test",
+   "note": ""
+  },
+  "rqFourMeasWthreeBn": {
+   "display": "14.1",
+   "value": 14.077007996578109,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "margins/W3|bandnoise/measured_synced",
+   "note": ""
+  },
+  "rqFourTheoWthreeBn": {
+   "display": "14.2",
+   "value": 14.193461663739075,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "margins/W3|bandnoise/theory",
+   "note": ""
+  },
+  "rqFourGapWthreeBn": {
+   "display": "-0.1",
+   "value": -0.11645366716096639,
+   "source": "derived: experiment-3/data/c4/summary.json:margins/W3|bandnoise measured_synced minus theory",
+   "key": "dB",
+   "note": ""
+  },
+  "rqFourMeasWoneBn": {
+   "display": "13.0",
+   "value": 13.010304813000637,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "margins/W1|bandnoise/measured_synced",
+   "note": ""
+  },
+  "rqFourTheoWoneBn": {
+   "display": "13.0",
+   "value": 13.04277206954496,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "margins/W1|bandnoise/theory",
+   "note": ""
+  },
+  "rqFourGapWoneBn": {
+   "display": "-0.0",
+   "value": -0.032467256544322254,
+   "source": "derived: experiment-3/data/c4/summary.json:margins/W1|bandnoise measured_synced minus theory",
+   "key": "dB",
+   "note": ""
+  },
+  "rqFourMeasWtwoBn": {
+   "display": "9.9",
+   "value": 9.895985107276584,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "margins/W2|bandnoise/measured_synced",
+   "note": ""
+  },
+  "rqFourTheoWtwoBn": {
+   "display": "9.8",
+   "value": 9.793129656364517,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "margins/W2|bandnoise/theory",
+   "note": ""
+  },
+  "rqFourGapWtwoBn": {
+   "display": "+0.1",
+   "value": 0.10285545091206671,
+   "source": "derived: experiment-3/data/c4/summary.json:margins/W2|bandnoise measured_synced minus theory",
+   "key": "dB",
+   "note": ""
+  },
+  "rqFourMeasWthreeTone": {
+   "display": "10.0",
+   "value": 10.0,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "margins/W3|tone/measured_synced",
+   "note": ""
+  },
+  "rqFourTheoWthreeTone": {
+   "display": "9.5",
+   "value": 9.469129885851258,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "margins/W3|tone/theory",
+   "note": ""
+  },
+  "rqFourGapWthreeTone": {
+   "display": "+0.5",
+   "value": 0.5308701141487422,
+   "source": "derived: experiment-3/data/c4/summary.json:margins/W3|tone measured_synced minus theory",
+   "key": "dB",
+   "note": ""
+  },
+  "rqFourConeWthreeBn": {
+   "display": "11.2",
+   "value": 11.203882882131648,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "margins/W3|bandnoise/c1_prediction",
+   "note": ""
+  },
+  "rqFourConeWoneBn": {
+   "display": "10.1",
+   "value": 10.05926802808842,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "margins/W1|bandnoise/c1_prediction",
+   "note": ""
+  },
+  "rqFourRoomMfskBn": {
+   "display": "5.5",
+   "value": 5.540274677077441,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "margins/rooms|MFSK|bandnoise/jsr_fer_50",
+   "note": ""
+  },
+  "rqFourRoomMfskTone": {
+   "display": "6.9",
+   "value": 6.913722409308697,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "margins/rooms|MFSK|tone/jsr_fer_50",
+   "note": ""
+  },
+  "rqFourRoomMfskSw": {
+   "display": "-2.1",
+   "value": -2.11110250442862,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "margins/rooms|MFSK|sweep_fast/jsr_fer_50",
+   "note": ""
+  },
+  "rqFourRoomWoneBn": {
+   "display": "10.0",
+   "value": 10.0,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "margins/rooms|W1|bandnoise/jsr_fer_50",
+   "note": ""
+  },
+  "rqFourRoomWoneTone": {
+   "display": "17.7",
+   "value": 17.731341005460944,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "margins/rooms|W1|tone/jsr_fer_50",
+   "note": ""
+  },
+  "rqFourRoomWoneSw": {
+   "display": "9.2",
+   "value": 9.240762871111485,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "margins/rooms|W1|sweep_fast/jsr_fer_50",
+   "note": ""
+  },
+  "rqFourRoomWtwoBn": {
+   "display": "8.4",
+   "value": 8.402211384310046,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "margins/rooms|W2|bandnoise/jsr_fer_50",
+   "note": ""
+  },
+  "rqFourRoomWtwoTone": {
+   "display": "9.4",
+   "value": 9.404346143092273,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "margins/rooms|W2|tone/jsr_fer_50",
+   "note": ""
+  },
+  "rqFourRoomWtwoSw": {
+   "display": "6.0",
+   "value": 6.0,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "margins/rooms|W2|sweep_fast/jsr_fer_50",
+   "note": ""
+  },
+  "rqFourRoomWthreeBn": {
+   "display": "11.3",
+   "value": 11.275710316235946,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "margins/rooms|W3|bandnoise/jsr_fer_50",
+   "note": ""
+  },
+  "rqFourRoomWthreeTone": {
+   "display": "4.4",
+   "value": 4.403343598736182,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "margins/rooms|W3|tone/jsr_fer_50",
+   "note": ""
+  },
+  "rqFourRoomWthreeSw": {
+   "display": "10.4",
+   "value": 10.417105474156983,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "margins/rooms|W3|sweep_fast/jsr_fer_50",
+   "note": ""
+  },
+  "rqFourFerMfsk": {
+   "display": "88",
+   "value": 88.0,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "rooms/MFSK/bandnoise/5/fer x100",
+   "note": ""
+  },
+  "rqFourFerMfskLo": {
+   "display": "80",
+   "value": 80.18773199709163,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "rooms/MFSK/bandnoise/5/fer_ci95/0 x100",
+   "note": ""
+  },
+  "rqFourFerMfskHi": {
+   "display": "93",
+   "value": 93.00066263473222,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "rooms/MFSK/bandnoise/5/fer_ci95/1 x100",
+   "note": ""
+  },
+  "rqFourFerWthree": {
+   "display": "43",
+   "value": 43.0,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "rooms/W3/bandnoise/5/fer x100",
+   "note": ""
+  },
+  "rqFourFerWthreeLo": {
+   "display": "34",
+   "value": 33.733139000528375,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "rooms/W3/bandnoise/5/fer_ci95/0 x100",
+   "note": ""
+  },
+  "rqFourFerWthreeHi": {
+   "display": "53",
+   "value": 52.784788304135645,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "rooms/W3/bandnoise/5/fer_ci95/1 x100",
+   "note": ""
+  },
+  "rqFourFerWone": {
+   "display": "50",
+   "value": 50.0,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "rooms/W1/bandnoise/5/fer x100",
+   "note": ""
+  },
+  "rqFourFerWoneLo": {
+   "display": "40",
+   "value": 40.38298285901472,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "rooms/W1/bandnoise/5/fer_ci95/0 x100",
+   "note": ""
+  },
+  "rqFourFerWoneHi": {
+   "display": "60",
+   "value": 59.61701714098528,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "rooms/W1/bandnoise/5/fer_ci95/1 x100",
+   "note": ""
+  },
+  "rqFourN": {
+   "display": "100",
+   "value": 100,
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "rooms/MFSK/bandnoise/5/n",
+   "note": ""
+  },
+  "rqFourD": {
+   "display": "-45.0",
+   "value": -45.0,
+   "source": "derived: experiment-3/data/c4/summary.json:rooms/W3/bandnoise/5 minus experiment-3/data/c4/summary.json:rooms/MFSK/bandnoise/5",
+   "key": "difference x100",
+   "note": "W3 minus MFSK frame error rate, band noise, JSR 10 dB, rooms"
+  },
+  "rqFourDLo": {
+   "display": "-55.5",
+   "value": -55.53002087224594,
+   "source": "derived: experiment-3/data/c4/summary.json:rooms/W3/bandnoise/5 minus experiment-3/data/c4/summary.json:rooms/MFSK/bandnoise/5",
+   "key": "Newcombe lower x100",
+   "note": "W3 minus MFSK frame error rate, band noise, JSR 10 dB, rooms"
+  },
+  "rqFourDHi": {
+   "display": "-32.5",
+   "value": -32.479072977370414,
+   "source": "derived: experiment-3/data/c4/summary.json:rooms/W3/bandnoise/5 minus experiment-3/data/c4/summary.json:rooms/MFSK/bandnoise/5",
+   "key": "Newcombe upper x100",
+   "note": "W3 minus MFSK frame error rate, band noise, JSR 10 dB, rooms"
+  },
+  "rqFourPg": {
+   "display": "18.0",
+   "value": 17.993405494535818,
+   "source": "derived: experiment-3/design_numbers.json (N = 63 chips)",
+   "key": "10 log10(63)",
+   "note": "processing gain used by C1"
+  },
+  "rqFiveGpJA": {
+   "display": "24.2",
+   "value": 24.181818181818183,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/JANUS-like/95/goodput_bps",
+   "note": ""
+  },
+  "rqFiveGpJALo": {
+   "display": "21.9",
+   "value": 21.926598001853755,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/JANUS-like/95/goodput_ci95_bps/0",
+   "note": ""
+  },
+  "rqFiveGpJAHi": {
+   "display": "26.5",
+   "value": 26.4572487326598,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/JANUS-like/95/goodput_ci95_bps/1",
+   "note": ""
+  },
+  "rqFiveFerJA": {
+   "display": "52.5",
+   "value": 52.5,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/JANUS-like/95/fer x100",
+   "note": ""
+  },
+  "rqFiveFerJALo": {
+   "display": "48.0",
+   "value": 48.03040427513253,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/JANUS-like/95/fer_ci95/0 x100",
+   "note": ""
+  },
+  "rqFiveFerJAHi": {
+   "display": "56.9",
+   "value": 56.92989678207297,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/JANUS-like/95/fer_ci95/1 x100",
+   "note": ""
+  },
+  "rqFiveGpJB": {
+   "display": "42.4",
+   "value": 42.42424242424242,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/JANUS-like/105/goodput_bps",
+   "note": ""
+  },
+  "rqFiveGpJBLo": {
+   "display": "40.6",
+   "value": 40.59357443147236,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/JANUS-like/105/goodput_ci95_bps/0",
+   "note": ""
+  },
+  "rqFiveGpJBHi": {
+   "display": "44.0",
+   "value": 43.98543880531647,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/JANUS-like/105/goodput_ci95_bps/1",
+   "note": ""
+  },
+  "rqFiveFerJB": {
+   "display": "16.7",
+   "value": 16.666666666666664,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/JANUS-like/105/fer x100",
+   "note": ""
+  },
+  "rqFiveFerJBLo": {
+   "display": "13.6",
+   "value": 13.600030918128356,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/JANUS-like/105/fer_ci95/0 x100",
+   "note": ""
+  },
+  "rqFiveFerJBHi": {
+   "display": "20.3",
+   "value": 20.262621652464986,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/JANUS-like/105/fer_ci95/1 x100",
+   "note": ""
+  },
+  "rqFiveGpWoneA": {
+   "display": "6.9",
+   "value": 6.892342745544796,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W1/95/goodput_bps",
+   "note": ""
+  },
+  "rqFiveGpWoneALo": {
+   "display": "6.4",
+   "value": 6.4211573460435805,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W1/95/goodput_ci95_bps/0",
+   "note": ""
+  },
+  "rqFiveGpWoneAHi": {
+   "display": "7.3",
+   "value": 7.339364413895971,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W1/95/goodput_ci95_bps/1",
+   "note": ""
+  },
+  "rqFiveFerWoneA": {
+   "display": "35.8",
+   "value": 35.83333333333333,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W1/95/fer x100",
+   "note": ""
+  },
+  "rqFiveFerWoneALo": {
+   "display": "31.7",
+   "value": 31.67162933153972,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W1/95/fer_ci95/0 x100",
+   "note": ""
+  },
+  "rqFiveFerWoneAHi": {
+   "display": "40.2",
+   "value": 40.219998010962456,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W1/95/fer_ci95/1 x100",
+   "note": ""
+  },
+  "rqFiveGpWoneB": {
+   "display": "9.0",
+   "value": 8.973472210920335,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W1/105/goodput_bps",
+   "note": ""
+  },
+  "rqFiveGpWoneBLo": {
+   "display": "8.6",
+   "value": 8.588815366301793,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W1/105/goodput_ci95_bps/0",
+   "note": ""
+  },
+  "rqFiveGpWoneBHi": {
+   "display": "9.3",
+   "value": 9.300917868551279,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W1/105/goodput_ci95_bps/1",
+   "note": ""
+  },
+  "rqFiveFerWoneB": {
+   "display": "16.5",
+   "value": 16.45833333333333,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W1/105/fer x100",
+   "note": ""
+  },
+  "rqFiveFerWoneBLo": {
+   "display": "13.4",
+   "value": 13.409863873767675,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W1/105/fer_ci95/0 x100",
+   "note": ""
+  },
+  "rqFiveFerWoneBHi": {
+   "display": "20.0",
+   "value": 20.03943027539188,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W1/105/fer_ci95/1 x100",
+   "note": ""
+  },
+  "rqFiveGpWtwoA": {
+   "display": "7.2",
+   "value": 7.195740365111563,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W2/95/goodput_bps",
+   "note": ""
+  },
+  "rqFiveGpWtwoALo": {
+   "display": "6.6",
+   "value": 6.596974387982659,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W2/95/goodput_ci95_bps/0",
+   "note": ""
+  },
+  "rqFiveGpWtwoAHi": {
+   "display": "7.8",
+   "value": 7.7865343435859895,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W2/95/goodput_ci95_bps/1",
+   "note": ""
+  },
+  "rqFiveFerWtwoA": {
+   "display": "46.2",
+   "value": 46.25,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W2/95/fer x100",
+   "note": ""
+  },
+  "rqFiveFerWtwoALo": {
+   "display": "41.8",
+   "value": 41.83694800927435,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W2/95/fer_ci95/0 x100",
+   "note": ""
+  },
+  "rqFiveFerWtwoAHi": {
+   "display": "50.7",
+   "value": 50.72260040491741,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W2/95/fer_ci95/1 x100",
+   "note": ""
+  },
+  "rqFiveGpWtwoB": {
+   "display": "11.2",
+   "value": 11.156186612576066,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W2/105/goodput_bps",
+   "note": ""
+  },
+  "rqFiveGpWtwoBLo": {
+   "display": "10.7",
+   "value": 10.674780874112193,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W2/105/goodput_ci95_bps/0",
+   "note": ""
+  },
+  "rqFiveGpWtwoBHi": {
+   "display": "11.6",
+   "value": 11.566730140777949,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W2/105/goodput_ci95_bps/1",
+   "note": ""
+  },
+  "rqFiveFerWtwoB": {
+   "display": "16.7",
+   "value": 16.666666666666664,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W2/105/fer x100",
+   "note": ""
+  },
+  "rqFiveFerWtwoBLo": {
+   "display": "13.6",
+   "value": 13.600030918128356,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W2/105/fer_ci95/0 x100",
+   "note": ""
+  },
+  "rqFiveFerWtwoBHi": {
+   "display": "20.3",
+   "value": 20.262621652464986,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W2/105/fer_ci95/1 x100",
+   "note": ""
+  },
+  "rqFiveGpWthreeA": {
+   "display": "6.0",
+   "value": 6.019611034258279,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W3/95/goodput_bps",
+   "note": ""
+  },
+  "rqFiveGpWthreeALo": {
+   "display": "5.5",
+   "value": 5.539381993497788,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W3/95/goodput_ci95_bps/0",
+   "note": ""
+  },
+  "rqFiveGpWthreeAHi": {
+   "display": "6.5",
+   "value": 6.489534954381254,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W3/95/goodput_ci95_bps/1",
+   "note": ""
+  },
+  "rqFiveFerWthreeA": {
+   "display": "44.0",
+   "value": 43.958333333333336,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W3/95/fer x100",
+   "note": ""
+  },
+  "rqFiveFerWthreeALo": {
+   "display": "39.6",
+   "value": 39.58341283758239,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W3/95/fer_ci95/0 x100",
+   "note": ""
+  },
+  "rqFiveFerWthreeAHi": {
+   "display": "48.4",
+   "value": 48.42919294083765,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W3/95/fer_ci95/1 x100",
+   "note": ""
+  },
+  "rqFiveGpWthreeB": {
+   "display": "8.9",
+   "value": 8.906339002359834,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W3/105/goodput_bps",
+   "note": ""
+  },
+  "rqFiveGpWthreeBLo": {
+   "display": "8.5",
+   "value": 8.51695317545381,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W3/105/goodput_ci95_bps/0",
+   "note": ""
+  },
+  "rqFiveGpWthreeBHi": {
+   "display": "9.2",
+   "value": 9.239579689240761,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W3/105/goodput_ci95_bps/1",
+   "note": ""
+  },
+  "rqFiveFerWthreeB": {
+   "display": "17.1",
+   "value": 17.08333333333333,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W3/105/fer x100",
+   "note": ""
+  },
+  "rqFiveFerWthreeBLo": {
+   "display": "14.0",
+   "value": 13.980913029485077,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W3/105/fer_ci95/0 x100",
+   "note": ""
+  },
+  "rqFiveFerWthreeBHi": {
+   "display": "20.7",
+   "value": 20.708456383975854,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W3/105/fer_ci95/1 x100",
+   "note": ""
+  },
+  "rqFiveFrames": {
+   "display": "480",
+   "value": 480,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/W1/95/frames",
+   "note": ""
+  },
+  "rqFiveFramesPer": {
+   "display": "20",
+   "value": 20,
+   "source": "experiment-4/data/d4_results.json",
+   "key": "frames",
+   "note": ""
+  },
+  "rqFiveRatioMinA": {
+   "display": "3.4",
+   "value": 3.3605740278044713,
+   "source": "derived: experiment-4/data/d4_results.json:pooled/*/95/goodput_bps, JANUS-like divided by W1, W2, W3",
+   "key": "min ratio",
+   "note": ""
+  },
+  "rqFiveRatioMaxA": {
+   "display": "4.0",
+   "value": 4.017172877814987,
+   "source": "derived: experiment-4/data/d4_results.json:pooled/*/95/goodput_bps, JANUS-like divided by W1, W2, W3",
+   "key": "max ratio",
+   "note": ""
+  },
+  "rqFiveRatioMinB": {
+   "display": "3.8",
+   "value": 3.8027548209366384,
+   "source": "derived: experiment-4/data/d4_results.json:pooled/*/105/goodput_bps, JANUS-like divided by W1, W2, W3",
+   "key": "min ratio",
+   "note": ""
+  },
+  "rqFiveRatioMaxB": {
+   "display": "4.8",
+   "value": 4.763376109196118,
+   "source": "derived: experiment-4/data/d4_results.json:pooled/*/105/goodput_bps, JANUS-like divided by W1, W2, W3",
+   "key": "max ratio",
+   "note": ""
+  },
+  "rqFiveCells": {
+   "display": "48",
+   "value": 48,
+   "source": "derived: experiment-4/data/d4_results.json:range/*/<level>/<channel>/<range>/fer",
+   "key": "level x channel x range cells",
+   "note": ""
+  },
+  "rqFiveCellsWon": {
+   "display": "13",
+   "value": 13,
+   "source": "derived: experiment-4/data/d4_results.json:range/*/<level>/<channel>/<range>/fer",
+   "key": "cells where some RQ2 waveform has a lower FER than JANUS-like",
+   "note": ""
+  },
+  "dFiveJNof": {
+   "display": "3.3",
+   "value": 3.2692307692307696,
+   "source": "experiment-4/data/d5_results.json",
+   "key": "per/janus_like/NOF1/17/per x100",
+   "note": ""
+  },
+  "dFiveJNofLo": {
+   "display": "2.5",
+   "value": 2.4951981019878993,
+   "source": "experiment-4/data/d5_results.json",
+   "key": "per/janus_like/NOF1/17/per_ci95/0 x100",
+   "note": ""
+  },
+  "dFiveJNofHi": {
+   "display": "4.3",
+   "value": 4.272853086828154,
+   "source": "experiment-4/data/d5_results.json",
+   "key": "per/janus_like/NOF1/17/per_ci95/1 x100",
+   "note": ""
+  },
+  "dFiveJNofPk": {
+   "display": "1560",
+   "value": 1560,
+   "source": "experiment-4/data/d5_results.json",
+   "key": "per/janus_like/NOF1/17/packets",
+   "note": ""
+  },
+  "dFiveJNcs": {
+   "display": "19.2",
+   "value": 19.166666666666668,
+   "source": "experiment-4/data/d5_results.json",
+   "key": "per/janus_like/NCS1/17/per x100",
+   "note": ""
+  },
+  "dFiveJNcsLo": {
+   "display": "17.4",
+   "value": 17.355625933214913,
+   "source": "experiment-4/data/d5_results.json",
+   "key": "per/janus_like/NCS1/17/per_ci95/0 x100",
+   "note": ""
+  },
+  "dFiveJNcsHi": {
+   "display": "21.1",
+   "value": 21.118396801465117,
+   "source": "experiment-4/data/d5_results.json",
+   "key": "per/janus_like/NCS1/17/per_ci95/1 x100",
+   "note": ""
+  },
+  "dFiveJNcsPk": {
+   "display": "1680",
+   "value": 1680,
+   "source": "experiment-4/data/d5_results.json",
+   "key": "per/janus_like/NCS1/17/packets",
+   "note": ""
+  },
+  "dFiveWtwoNof": {
+   "display": "6.4",
+   "value": 6.388888888888888,
+   "source": "experiment-4/data/d5_results.json",
+   "key": "per/w2_bok/NOF1/17/per x100",
+   "note": ""
+  },
+  "dFiveWtwoNofLo": {
+   "display": "4.3",
+   "value": 4.2946085517728525,
+   "source": "experiment-4/data/d5_results.json",
+   "key": "per/w2_bok/NOF1/17/per_ci95/0 x100",
+   "note": ""
+  },
+  "dFiveWtwoNofHi": {
+   "display": "9.4",
+   "value": 9.404099897178558,
+   "source": "experiment-4/data/d5_results.json",
+   "key": "per/w2_bok/NOF1/17/per_ci95/1 x100",
+   "note": ""
+  },
+  "dFiveWtwoNofPk": {
+   "display": "360",
+   "value": 360,
+   "source": "experiment-4/data/d5_results.json",
+   "key": "per/w2_bok/NOF1/17/packets",
+   "note": ""
+  },
+  "dFiveWtwoNcs": {
+   "display": "97.2",
+   "value": 97.22222222222221,
+   "source": "experiment-4/data/d5_results.json",
+   "key": "per/w2_bok/NCS1/17/per x100",
+   "note": ""
+  },
+  "dFiveWtwoNcsLo": {
+   "display": "95.0",
+   "value": 94.96294017253403,
+   "source": "experiment-4/data/d5_results.json",
+   "key": "per/w2_bok/NCS1/17/per_ci95/0 x100",
+   "note": ""
+  },
+  "dFiveWtwoNcsHi": {
+   "display": "98.5",
+   "value": 98.48431819484344,
+   "source": "experiment-4/data/d5_results.json",
+   "key": "per/w2_bok/NCS1/17/per_ci95/1 x100",
+   "note": ""
+  },
+  "dFiveWtwoNcsPk": {
+   "display": "360",
+   "value": 360,
+   "source": "experiment-4/data/d5_results.json",
+   "key": "per/w2_bok/NCS1/17/packets",
+   "note": ""
+  },
+  "dFiveWtwoNcsTwenty": {
+   "display": "74.4",
+   "value": 74.44444444444444,
+   "source": "experiment-4/data/d5_results.json",
+   "key": "per/w2_bok/NCS1/20/per x100",
+   "note": ""
+  },
+  "dFiveDNcs": {
+   "display": "+78.1",
+   "value": 78.05555555555556,
+   "source": "derived: experiment-4/data/d5_results.json:per/w2_bok/NCS1/17 minus experiment-4/data/d5_results.json:per/janus_like/NCS1/17",
+   "key": "difference x100",
+   "note": "W2 minus JANUS-like packet error ratio, NCS1, 17 dB"
+  },
+  "dFiveDNcsLo": {
+   "display": "+75.1",
+   "value": 75.06998929450496,
+   "source": "derived: experiment-4/data/d5_results.json:per/w2_bok/NCS1/17 minus experiment-4/data/d5_results.json:per/janus_like/NCS1/17",
+   "key": "Newcombe lower x100",
+   "note": "W2 minus JANUS-like packet error ratio, NCS1, 17 dB"
+  },
+  "dFiveDNcsHi": {
+   "display": "+80.3",
+   "value": 80.26298727190108,
+   "source": "derived: experiment-4/data/d5_results.json:per/w2_bok/NCS1/17 minus experiment-4/data/d5_results.json:per/janus_like/NCS1/17",
+   "key": "Newcombe upper x100",
+   "note": "W2 minus JANUS-like packet error ratio, NCS1, 17 dB"
+  },
+  "dFiveDNof": {
+   "display": "+3.1",
+   "value": 3.119658119658119,
+   "source": "derived: experiment-4/data/d5_results.json:per/w2_bok/NOF1/17 minus experiment-4/data/d5_results.json:per/janus_like/NOF1/17",
+   "key": "difference x100",
+   "note": "W2 minus JANUS-like packet error ratio, NOF1, 17 dB"
+  },
+  "dFiveDNofLo": {
+   "display": "+0.8",
+   "value": 0.79731708380434,
+   "source": "derived: experiment-4/data/d5_results.json:per/w2_bok/NOF1/17 minus experiment-4/data/d5_results.json:per/janus_like/NOF1/17",
+   "key": "Newcombe lower x100",
+   "note": "W2 minus JANUS-like packet error ratio, NOF1, 17 dB"
+  },
+  "dFiveDNofHi": {
+   "display": "+6.2",
+   "value": 6.232634829251418,
+   "source": "derived: experiment-4/data/d5_results.json:per/w2_bok/NOF1/17 minus experiment-4/data/d5_results.json:per/janus_like/NOF1/17",
+   "key": "Newcombe upper x100",
+   "note": "W2 minus JANUS-like packet error ratio, NOF1, 17 dB"
+  },
+  "devStopPoints": {
+   "display": "192",
+   "value": 192,
+   "source": "derived: experiment-4/data/d4_results.json:range/*/*/*/* n, ber and modems/*/payload_bits",
+   "key": "D4 range points",
+   "note": ""
+  },
+  "devStopLow": {
+   "display": "117",
+   "value": 117,
+   "source": "derived: experiment-4/data/d4_results.json:range/*/*/*/* n, ber and modems/*/payload_bits",
+   "key": "D4 range points with < 100 bit errors and < 1e6 bits",
+   "note": ""
+  },
+  "devDirty": {
+   "display": "5",
+   "value": 5,
+   "source": "derived: provenance/git/dirty of experiment-3/data/c3/thresholds.json, experiment-3/data/c4/awgn.json, experiment-3/data/c4/rooms.json, experiment-4/data/d4_results.json, experiment-4/data/d5_results.json",
+   "key": "files",
+   "note": ""
+  },
+  "devSplit": {
+   "display": "0.6",
+   "value": 0.6,
+   "source": "experiment-2b/data/split.json",
+   "key": "tune_fraction",
+   "note": ""
+  },
+  "eOnePt": {
+   "display": "16",
+   "value": 16,
+   "source": "security/data/e1_results.json",
+   "key": "budget/0/plaintext_bits",
+   "note": ""
+  },
+  "eOneBudget": {
+   "display": "66",
+   "value": 66,
+   "source": "security/data/e1_results.json",
+   "key": "budget/0/budget",
+   "note": ""
+  },
+  "eOneOverhead": {
+   "display": "50",
+   "value": 50,
+   "source": "security/data/e1_results.json",
+   "key": "budget/0/overhead_bits",
+   "note": ""
+  },
+  "bThreeMitExact": {
+   "display": "67",
+   "value": 67,
+   "source": "experiment-2b/data/fec/test_result.json",
+   "key": "summary/mit/exact",
+   "note": ""
+  },
+  "bThreeMitN": {
+   "display": "67",
+   "value": 67,
+   "source": "experiment-2b/data/fec/test_result.json",
+   "key": "summary/mit/n",
+   "note": ""
+  }
+ },
+ "dirty_files": [
+  "experiment-3/data/c3/thresholds.json",
+  "experiment-3/data/c4/awgn.json",
+  "experiment-3/data/c4/rooms.json",
+  "experiment-4/data/d4_results.json",
+  "experiment-4/data/d5_results.json"
+ ]
+}

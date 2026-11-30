@@ -1,0 +1,157 @@
+{
+ "channels": [
+  "bank:sim_M_a40_d3.0",
+  "bank:mit_h001"
+ ],
+ "harness_version": "1.0",
+ "kind": "frames",
+ "modem": {
+  "band_hz": [
+   868.421052631579,
+   6931.578947368421
+  ],
+  "fs": 48000,
+  "n_bits": 66,
+  "name": "mfsk96_CC+IL_B6_30/45_pre40_hRS_11ch"
+ },
+ "n_frames": 40,
+ "points": [
+  {
+   "ber_decoded": 0.0,
+   "ber_decoded_ci95": [
+    0.0,
+    0.0014530371
+   ],
+   "ber_with_erasures": 0.0,
+   "ber_with_erasures_ci95": [
+    0.0,
+    0.0014530371
+   ],
+   "ebn0_db": 21.582004274,
+   "erasure_rate_ci95": [
+    0.0,
+    0.0876245393
+   ],
+   "erasures": 0,
+   "exact": 40,
+   "fer": 0.0,
+   "fer_ci95": [
+    0.0,
+    0.0876245393
+   ],
+   "frames": 40,
+   "goodput_bps": 13.3198229069,
+   "goodput_ci95_bps": [
+    12.1526795618,
+    13.3198229069
+   ],
+   "mean_airtime_s": 4.9550208333,
+   "snr_check_max_abs_error_db": 0.0,
+   "snr_occupied_db": -5.0,
+   "undetected_errors": 0,
+   "undetected_rate_ci95": [
+    0.0,
+    0.0876245393
+   ]
+  },
+  {
+   "ber_decoded": 0.0,
+   "ber_decoded_ci95": [
+    0.0,
+    0.0014530371
+   ],
+   "ber_with_erasures": 0.0,
+   "ber_with_erasures_ci95": [
+    0.0,
+    0.0014530371
+   ],
+   "ebn0_db": 26.582004274,
+   "erasure_rate_ci95": [
+    0.0,
+    0.0876245393
+   ],
+   "erasures": 0,
+   "exact": 40,
+   "fer": 0.0,
+   "fer_ci95": [
+    0.0,
+    0.0876245393
+   ],
+   "frames": 40,
+   "goodput_bps": 13.3198229069,
+   "goodput_ci95_bps": [
+    12.1526795618,
+    13.3198229069
+   ],
+   "mean_airtime_s": 4.9550208333,
+   "snr_check_max_abs_error_db": 0.0,
+   "snr_occupied_db": 0.0,
+   "undetected_errors": 0,
+   "undetected_rate_ci95": [
+    0.0,
+    0.0876245393
+   ]
+  },
+  {
+   "ber_decoded": 0.0,
+   "ber_decoded_ci95": [
+    0.0,
+    0.0014530371
+   ],
+   "ber_with_erasures": 0.0,
+   "ber_with_erasures_ci95": [
+    0.0,
+    0.0014530371
+   ],
+   "ebn0_db": 31.582004274,
+   "erasure_rate_ci95": [
+    0.0,
+    0.0876245393
+   ],
+   "erasures": 0,
+   "exact": 40,
+   "fer": 0.0,
+   "fer_ci95": [
+    0.0,
+    0.0876245393
+   ],
+   "frames": 40,
+   "goodput_bps": 13.3198229069,
+   "goodput_ci95_bps": [
+    12.1526795618,
+    13.3198229069
+   ],
+   "mean_airtime_s": 4.9550208333,
+   "snr_check_max_abs_error_db": 0.0,
+   "snr_occupied_db": 5.0,
+   "undetected_errors": 0,
+   "undetected_rate_ci95": [
+    0.0,
+    0.0876245393
+   ]
+  }
+ ],
+ "provenance": {
+  "git": {
+   "commit": "dc58562159b81b840991f9dce544945eb57ff5fa",
+   "dirty": false
+  },
+  "versions": {
+   "numpy": "2.5.5",
+   "playwright": "1.65.2",
+   "pyroomacoustics": "0.10.1",
+   "python": "3.14.3",
+   "reedsolo": "1.7.0",
+   "scikit-commpy": "0.8.0",
+   "scipy": "1.18.1",
+   "soundfile": "0.14.0"
+  }
+ },
+ "seed": 1,
+ "snr_definition": "sifi_eval.snr.snr_occupied_db: in-band signal power / white-noise power in the modem's occupied band (noise bandwidth = band_hz[1]-band_hz[0])",
+ "snr_grid_db": [
+  -5.0,
+  0.0,
+  5.0
+ ]
+}

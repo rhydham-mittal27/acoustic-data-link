@@ -1,0 +1,172 @@
+% =====================================================================
+%  Acoustic Data Link -- Experiment 4 Watermark benchmark (prompt D5)
+%  Compile from experiment-4/: pdflatex d5_report.tex (twice)
+%  Numbers: Watermark bookkeeping (run_*.json), d5_decode.py -> data/d5_results.json, tables/d5_*.tex
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage[margin=1.7cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{steel}{HTML}{3E6D8E}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{steel}}{\thesubsection}{0.6em}{}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.4em}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Acoustic Data Link \textperiodcentered{} Watermark benchmark (D5)}
+\rhead{\small 30 Nov 2026}
+\cfoot{\small\thepage}
+\setlength{\headheight}{13pt}
+\DeclareUrlCommand\f{\def\UrlFont{\ttfamily\small}}
+\input{tables/d5_values.tex}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{navy} W2 and the JANUS-like Baseline in FFI's Watermark Benchmark\par}
+\vspace{0.2cm}
+{\small Rhydham Mittal \textperiodcentered{} Acoustic Data Link \textperiodcentered{} prompt D5\par}
+\end{center}
+
+\section*{Result: the baseline wins in measured channels}
+\begin{itemize}
+  \item \textbf{The JANUS-like baseline beats W2 in both Watermark channels.} At $E_b/N_0 = 17$\,dB its packet
+  error ratio is 3.3\% in NOF1 and 19.2\% in NCS1, against 6.4\% and 97.2\% for W2; its goodput is 3.8--5.4 times
+  higher in NOF1 (14--20\,dB), and in NCS1 W2 delivers almost nothing.
+  \item \textbf{This reverses part of D4.} In D4's static simulated channels W2 was the most reliable waveform at
+  high SNR. In Watermark's measured, time-varying channels it is the least reliable, and it fails almost
+  completely in NCS1 (74.4\% packet errors even at 20\,dB). D4's limitations warned that time variation could
+  change the ranking; it does.
+  \item \textbf{How the results were produced:} the channel replay is FFI's unmodified Watermark V1.0 in MATLAB
+  (the measured channel files were never loaded in Python). The noise follows Watermark's own definition but was
+  added in Python (Section~\ref{sec:noise}); our receivers decode Watermark's output packets.
+\end{itemize}
+
+\section{The benchmark}
+Watermark is FFI's benchmark for underwater physical-layer schemes: a shell around the channel simulator Mime,
+driven by at-sea measurements of the time-varying impulse response (P.~van Walree, F.-X.~Socheleau, R.~Otnes,
+T.~Jenserud, ``The Watermark benchmark for underwater acoustic modulation schemes'', \emph{IEEE Journal of Oceanic
+Engineering}, 2017, doi:10.1109/JOE.2017.2699078; manual: P.~van Walree, R.~Otnes, ``The Watermark manual and
+user's guide, version~1.0'', FFI-rapport 16/01378). Downloaded from \url{https://ffi.no/en/research/watermark}
+(\f{WatermarkV1.zip}, 770\,323\,858 bytes, SHA-256 beginning \texttt{\dFiveSha}, CRC of all 339 entries checked).
+Run in MATLAB \dFiveMatlab{} (R2026b) with the Signal Processing Toolbox \dFiveSpt{}, which Watermark needs for
+\f{resample}.
+
+\textbf{Channels used:} the two in a band that holds the signals, both single-hydrophone, 60 soundings each and about
+33 minutes of play time: \textbf{NOF1} (Oslofjord, shallow, stationary source and receiver) and \textbf{NCS1}
+(Norwegian continental shelf), 10--18\,kHz. The other channels (BCH1, KAU1, KAU2) are in 32.5--37.5 and 4--8\,kHz.
+
+\section{Signals}
+\begin{itemize}
+  \item \textbf{Best waveform:} the rule fixed before the run was the highest pooled goodput among the C2 waveforms
+  in D4. That is W2 (chirp BOK) at both transmit levels.
+  \item \textbf{Band:} both signals in 10.40--14.56\,kHz ($F_c = 12.48$\,kHz, $B_w = 4160$\,Hz $= F_c/3$, JANUS's own
+  band-scaling rule), inside the 10--18\,kHz band of NOF1 and NCS1. The JANUS-like baseline keeps its 6.25\,ms chips
+  and 80\,bit/s; W2 sweeps the same band. 99\% of the energy lies in \dFiveJband\,kHz (JANUS-like) and \dFiveWband\,kHz (W2).
+  \item \textbf{Equal energy per bit:} Watermark normalises its output and \f{sfetch} sets the noise from the energy per
+  information bit, so comparing at equal $E_b/N_0$ is comparing at equal energy per bit.
+\end{itemize}
+
+\section{Method, and the items the manual asks to report}
+\begin{tabular}{@{}p{5.6cm}p{11.0cm}@{}}
+\toprule
+Item (manual, Sec.~6) & This run\\
+\midrule
+Watermark version & 1.0 (readme 30.11.2016; \f{watermark.m} 03.11.2016)\\
+Information bits per packet & JANUS-like 56; W2 66\\
+Effective bit rate reported by Watermark & JANUS-like 50.91\,bit/s; W2 13.39\,bit/s\\
+Signal bandwidth & 4160\,Hz nominal, 10.40--14.56\,kHz (99\%-energy bands above)\\
+Total packets in each test channel & JANUS-like: 1560 (NOF1, 26 per sounding) and 1680 (NCS1, 28 per sounding);
+W2: 360 and 360 (6 per sounding)\\
+Packets used & all of them, at every $E_b/N_0$ (the manual: average over the full play time)\\
+Noise & AWGN as defined by \f{sfetch.m}, added in Python (Section~\ref{sec:noise})\\
+SNR definition & $E_b/N_0$ with $E_b$ = energy of the received packet / information bits, $N_0 = 2\sigma^2$ (\f{sfetch.m})\\
+Packet error & one or more payload bits wrong, or no packet decoded (manual, Sec.~7)\\
+Prior knowledge of start or Doppler & none: each packet sits at a random 4--6\,s offset in a record 10\,s longer, found
+by blind search. Neither receiver estimates Doppler; \f{sfetch} re-instates the measured Doppler
+(\dFiveVnof\,m/s in NOF1, \dFiveVncs\,m/s in NCS1)\\
+Tuning to the test channels & none: receivers as in D3 (JANUS-like) and C2 (W2, RAKE $L=2$ chosen in rooms); only
+the band was moved\\
+\bottomrule
+\end{tabular}
+
+\subsection{Noise}\label{sec:noise}
+Watermark's \f{sfetch} can add the noise itself, but that returns a new 10-second-longer record per packet and
+$E_b/N_0$ (about 48\,GB on disk for this grid). Instead, \f{d5_watermark.m} exported every packet \emph{without} noise
+through \f{sfetch} (so Watermark's resampling and Doppler re-instatement are applied by Watermark), and
+\f{d5_decode.py} adds the noise with \f{sfetch}'s formulas. The only difference is the random-number generator. A
+check against the real thing (\f{d5_sfetch_check.m}): for \dFiveNchk{} cases (two channels, three packets, two
+$E_b/N_0$), the noise variance in \f{sfetch}'s own noisy output divided by the variance from its formula was
+\dFiveRmin--\dFiveRmax, the record was exactly 10.00\,s longer than the packet, and the packet started between
+4.83 and 5.90\,s, inside \f{sfetch}'s 4--6\,s window.
+
+\textbf{Official or not:} the channel replay (\f{watermark.m}, \f{replayfilter.m}, \f{sfetch.m}) is FFI's code,
+unmodified, in MATLAB; the channel files were opened only by it. The noise realisations come from our Python code,
+with \f{sfetch}'s definition. Strictly, these are therefore Watermark channel outputs with sfetch-equivalent noise,
+not outputs of \f{sfetch} with an SNR argument; anyone repeating the run with \f{sfetch}'s noise should obtain
+statistically equal error ratios but not identical packets.
+
+\subsection{Receiver speed-up}
+The JANUS-like preamble search took 14\,s per 11-second record (64 full-rate correlations), which would have made the
+run last about 11\,hours. For D5 it computes the same detection statistic from the 26 distinct tones, at complex
+baseband decimated to 8\,kHz, and refines the result at full rate with the exact original score
+(\f{find_start_fast}). On \dFiveSyncCases{} real Watermark packets (both channels, $E_b/N_0$ of 6, 10, 14\,dB) the
+decode outcome was the same as with the original search in \dFiveSyncSame{} of \dFiveSyncCases{} cases, at
+\dFiveSyncNew\,s instead of \dFiveSyncOld\,s per search (\f{data/d5_sync_check.json}).
+
+\section{Results}
+\begin{table}[h]\centering\scriptsize\setlength{\tabcolsep}{3.5pt}
+\input{tables/d5_per.tex}
+\caption{Packet error ratio (\%) against $E_b/N_0$. Packets and effective bit rates are the values in Watermark's
+bookkeeping files (\texttt{bookkeeping.mat}, copied to \texttt{run\_*.json}).}\label{tab:per}
+\end{table}
+
+\begin{center}\includegraphics[width=\linewidth]{figures/d5_per.pdf}\end{center}
+\vspace{-6pt}
+{\small Top: packet error ratio with 95\% Wilson intervals. Bottom: goodput = (1 $-$ PER) $\times$ effective bit rate.}
+
+\begin{itemize}
+  \item \textbf{NOF1:} both modems reach a low error ratio by 17--20\,dB; the JANUS-like baseline gets there about
+  1.5\,dB earlier (17.7\% against 42.2\% at 14\,dB) and delivers 3.8--5.4 times the goodput (14--20\,dB).
+  \item \textbf{NCS1:} W2 does not work: 97.2\% packet errors at 17\,dB and 74.4\% at 20\,dB. The JANUS-like baseline
+  reaches 19.2\% and 15.8\%; its error ratio also flattens there, so even it has a floor in this channel.
+  \item \textbf{A likely reason (not tested here):} W2's receiver estimates the channel taps once, from the sync chirp
+  at the start of a 4.9\,s frame, and then combines symbols at those fixed delays; NCS1 is the more rapidly varying
+  channel (its impulse response is sampled at 31\,Hz against 8\,Hz for NOF1). The JANUS-like receiver uses no
+  channel estimate at all (per-chip energy detection with frequency hopping) and its frame lasts 1.1\,s. Neither
+  receiver corrects Doppler; the re-instated mean Doppler (0.16\,m/s in NCS1) stretches a 4.9\,s W2 frame by about
+  0.5\,ms, which alone is small against W2's 25\,ms symbols.
+\end{itemize}
+
+\section{Limitations}
+These are Watermark results for two single-hydrophone channels in Norway; Watermark's other channels (a harbour
+array in Brest and two Kauai arrays) are in other bands and were not used, so the comparison says nothing about
+array processing or about 4--8 or 32.5--37.5\,kHz. Both receivers were designed for other conditions (D3's
+JANUS-like for AWGN, C2's W2 for rooms) and were not adapted to time-varying channels: neither tracks Doppler or the
+channel during a frame, which is exactly what a W2 receiver would need, so the result is a statement about these
+receivers, not about chirp BOK as a waveform. The noise is Watermark's Gaussian model, added in Python with
+sfetch's definition rather than by sfetch itself (Section~\ref{sec:noise}). Every packet of a signal carries the
+same payload (Watermark repeats one signal), and packets from one sounding share a channel measurement, so they are
+not independent; the Wilson intervals, which assume independence, are therefore too narrow, especially for W2 with
+only 360 packets per channel. The $E_b/N_0$ grid has 7 points with gaps of 2--3\,dB. The JANUS-like baseline carries
+D3's assumptions (hop sequence, interleaver map), which matter for its robustness to multipath and fading, and it was
+moved to $F_c = 12.48$\,kHz, which the JANUS standard permits in principle but which is not its published initial band.
+
+\vspace{4pt}
+{\small\textbf{Reproduce:} download Watermark V1.0 from FFI into \f{experiment-4/watermark/}; from the repository root
+\f{uv run python experiment-4/d5_signals.py}; in MATLAB (with the Signal Processing Toolbox, two sessions at most:
+more triggered licence error 5006) \f{d5_watermark('janus_like')} and \f{d5_watermark('w2_bok')}; then
+\f{uv run python experiment-4/d5_decode.py}. Checks: \f{d5_sfetch_check.m}, \f{d5_sync_check.py}.}
+\end{document}

@@ -1,0 +1,205 @@
+% =====================================================================
+%  Acoustic Data Link -- Experiment 4 underwater comparison (prompt D4)
+%  Compile from experiment-4/: pdflatex d4_report.tex (twice)
+%  Numbers: d4_compare.py -> data/d4_results.json, tables/d4_*.tex
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage[margin=1.7cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{steel}{HTML}{3E6D8E}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{steel}}{\thesubsection}{0.6em}{}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.4em}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Acoustic Data Link \textperiodcentered{} Underwater comparison (D4)}
+\rhead{\small 30 Nov 2026}
+\cfoot{\small\thepage}
+\setlength{\headheight}{13pt}
+\DeclareUrlCommand\f{\def\UrlFont{\ttfamily\small}}
+\input{tables/d4_values.tex}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{navy} Spread Spectrum against a JANUS-like Baseline Underwater\par}
+\vspace{0.2cm}
+{\small Rhydham Mittal \textperiodcentered{} Acoustic Data Link \textperiodcentered{} prompt D4\par}
+\end{center}
+
+\begin{center}
+\fbox{\parbox{0.92\linewidth}{\small\textbf{Every result in this report is simulated.} The channels are
+Bellhop ray models of static, range-independent shallow water (D2); the noise is a Gaussian Wenz-type model;
+nothing was measured at sea. Section~\ref{sec:limits} lists what the simulation leaves out.}}
+\end{center}
+
+\section*{Result: the baseline wins on goodput}
+\begin{itemize}
+  \item \textbf{The JANUS-like baseline delivers 3--5 times the goodput} of every spread-spectrum waveform at
+  both transmit levels and almost every range (Table~\ref{tab:pooled}, Figure~\ref{fig:goodput}). It carries
+  56 payload bits in 1.1\,s; the C2 waveforms carry 66 bits in 4.9--6.1\,s.
+  \item \textbf{At equal energy per payload bit, W1 (m-sequence DSSS) loses fewer frames at low SNR}: at a
+  received $E_b/N_0$ of 12\,dB at 1\,km its frame error rate is about 24\% against 59\% for the JANUS-like
+  baseline. This reliability edge is real but modest, and it costs a factor of about five in rate.
+  \item \textbf{At high SNR W2 (chirp BOK) is the most reliable} (no frame lost at 20--24\,dB at 1\,km, at 24\,dB at 5\,km); W1 and W3 keep an
+  error floor of several per cent from multipath.
+  \item \textbf{No covertness gain:} at the second hydrophone, the C3 in-band energy detector finds all four
+  waveforms equally well. At equal energy per bit every frame carries about the same energy, which is what an
+  energy detector measures.
+\end{itemize}
+
+\section{Setup}
+\subsection{Waveforms at equal bandwidth and equal energy per bit}
+\begin{tabular}{@{}p{2.2cm}p{7.2cm}p{7.4cm}@{}}
+\toprule
+Modem & In the JANUS band 9.44--13.6\,kHz & Unchanged from C2 / D3\\
+\midrule
+JANUS-like & native (D3): 13 tone pairs over the whole band & 56-bit payload, CRC-8, $K=9$ code, 1.10\,s frame\\
+W1 & m-sequence DSSS-DBPSK, $N=63$, 2000\,chip/s, $f_c = 11.52$\,kHz, RRC $\beta=1$: 9.52--13.52\,kHz (4.00\,kHz, 3.8\% narrower: the chip rate must divide 48\,kHz) & 66-bit payload, CRC-16 + rate-$\tfrac12$ code, single correlator ($L=1$), 6.14\,s frame\\
+W2 & chirp BOK over 9.44--13.60\,kHz, $T_s=25$\,ms & 66-bit payload, $L=2$, 4.93\,s frame\\
+W3 & keyed noise-like DSSS, same band as W1 & 66-bit payload, coherent RAKE $L=8$, 6.14\,s frame\\
+\bottomrule
+\end{tabular}
+
+\textbf{Equal transmit energy per bit:} every frame is scaled so that its energy at 1\,m divided by its payload
+bits equals $E_{b,\rm tx}$. Two transmit levels were run, $E_{b,\rm tx} = \dFourLvA$ and \dFourLvB\,dB re
+1\,\textmu Pa$^2$\,s (design choices, picked so that the links fail somewhere between 0.5 and 5\,km). Because
+the frames differ in length, the same energy per bit means different powers: equivalent source levels are
+\dFourSLJA{} and \dFourSLJB\,dB re 1\,\textmu Pa at 1\,m for the JANUS-like baseline and about \dFourSLWoneA{} and
+\dFourSLWoneB\,dB for W1/W3 (\dFourSLWtwoA{} and \dFourSLWtwoB\,dB for W2). A check: through the same channel all
+four modems arrive with the same received $E_b/N_0$ to within 0.2\,dB.
+
+\subsection{Channels, noise, receivers}
+\begin{itemize}
+  \item The 24 JANUS-band channels of D2 (20\,m and 100\,m isovelocity, 100\,m summer thermocline; sand and
+  mud; 0.5, 1, 2, 5\,km), applied through their frequency responses, which include Thorp absorption per path.
+  \item Noise: D2's Wenz-type model (shipping 0.5, wind 0\,m/s), coloured, at its absolute level.
+  \item Receivers: blind; each record holds 0.3\,s of noise before the frame and the full multipath tail after
+  it. A frame whose synchronisation or CRC fails counts all its payload bits as errors (as in C4), so BER and
+  FER are close.
+  \item \textbf{Against range:} \dFourFrames{} frames per modem, channel and level. \textbf{Against SNR:} at 1 and
+  5\,km, the noise is rescaled to set the received $E_b/N_0$ ($E_b$: received energy per payload bit; $N_0$:
+  noise psd at 11.52\,kHz); \dFourFrames{} frames per modem, channel and point, pooled over the six environments.
+  Intervals: Wilson 95\%.
+\end{itemize}
+
+\subsection{Willie at a second hydrophone}
+Willie listens at the same range as Bob but at 80\% of the water depth (Bob is at mid-depth); his channels are
+separate Bellhop runs (\f{d4_willie.py}). He uses the two C3 energy detectors, re-implemented at 48\,kHz because
+the band extends above C3's 8\,kHz Nyquist limit: \emph{energy\_wide} (mean power over the window) and
+\emph{energy\_band} (mean in-band power spectral density over the mean out-of-band density, 0.1--23.9\,kHz
+outside 9--14\,kHz). Windows of \dFourWin\,s, as in C3. Thresholds are the 0.99 quantiles of \dFourHzero{}
+noise-only windows of the underwater noise model (realised false-alarm rates \dFourPfaBand\% and
+\dFourPfaWide\%); 20 signal windows per modem, channel and level.
+
+\section{Results}
+\begin{table}[h]\centering\scriptsize\setlength{\tabcolsep}{3.5pt}
+\input{tables/d4_pooled.tex}
+\caption{Pooled over all 24 channels and 20 frames each (480 frames per cell), 95\% Wilson intervals.}\label{tab:pooled}
+\end{table}
+
+\subsection{Against SNR}
+\begin{center}\includegraphics[width=\linewidth]{figures/d4_snr.pdf}\end{center}
+\vspace{-6pt}
+{\small Frame and bit error rate against received $E_b/N_0$, 1\,km (left) and 5\,km (right), six environments
+pooled (120 frames per point). Bit error rates of zero are drawn at the axis floor $10^{-4}$.}
+\begin{itemize}
+  \item Below 8\,dB every modem loses every frame. Between 8 and 16\,dB W1 is clearly best; the JANUS-like
+  baseline needs about 4\,dB more for the same frame error rate.
+  \item Above 20\,dB the order changes: W2 reaches zero frame errors (from 20\,dB at 1\,km, at 24\,dB at 5\,km),
+  the JANUS-like baseline approaches it at 1\,km (1.7\% at 24\,dB), while W1 and W3 stay between about 3\% and
+  17\%.
+\end{itemize}
+
+\subsection{Against range}
+\begin{center}\includegraphics[width=0.92\linewidth]{figures/d4_range.pdf}\end{center}
+\vspace{-6pt}
+{\small Frame and bit error rate against range for each environment; solid: $E_{b,\rm tx} = \dFourLvA$\,dB, dashed:
+\dFourLvB\,dB; 20 frames per point.}
+\begin{itemize}
+  \item At \dFourLvB\,dB nearly every link works out to 2\,km; at 5\,km the four isovelocity environments fail for
+  all modems (70--100\% of frames lost; received $E_b/N_0$ 3--15\,dB). Those 4 of 24 channels are why the pooled frame error rate of every
+  modem is about 17\% at that level.
+  \item The summer thermocline ducts the signal: with source and receiver near the sound-speed minimum all
+  modems still work at 5\,km at \dFourLvB\,dB.
+  \item At \dFourLvA\,dB the differences between modems appear; W1 most often survives where the baseline fails
+  (for example 20\,m sand at 2\,km, 20\,m mud at 1--2\,km, summer sand at 5\,km).
+  \item Some failures happen at high SNR (for example 20\,m sand at 1\,km): there the multipath, not the noise,
+  breaks the frames.
+\end{itemize}
+
+\subsection{Goodput}\label{fig:goodput}
+\begin{center}\includegraphics[width=\linewidth]{figures/d4_goodput.pdf}\end{center}
+\vspace{-6pt}
+{\small Goodput (exact frames $\times$ payload bits / airtime) against range, six environments pooled (120 frames
+per point).}
+
+The JANUS-like baseline's goodput ceiling is 50.9\,bit/s against 10.7--13.4\,bit/s for the C2 waveforms. Even where
+it loses more frames, it delivers several times more data per second. Only at 5\,km and the lower level do all
+four fall to about the same few bit/s.
+
+\subsection{Detectability at the second hydrophone}
+\begin{center}\includegraphics[width=\linewidth]{figures/d4_detect.pdf}\end{center}
+\vspace{-6pt}
+{\small Detection probability at a false-alarm rate of 1\%, six environments pooled (120 windows per point).}
+\begin{itemize}
+  \item \textbf{energy\_band detects all four waveforms equally}: about 75\% at 0.5\,km and 35\% at 1\,km at the lower
+  level, 100\% out to 1\,km and about 55\% at 2\,km at the higher level, with overlapping intervals for all
+  modems. Spreading does not hide the signal from an energy detector when the energy per bit, and so the energy
+  per frame, is the same.
+  \item \textbf{energy\_wide stays at the false-alarm rate}: broadband power is dominated by low-frequency ocean
+  noise, so a waveform in 9--14\,kHz does not change it measurably.
+  \item In C3's rooms the energy detectors failed because the real noise level was uncertain; here the model
+  noise is stationary and its level known, the most favourable case for Willie. The band detector is therefore
+  strong. C3's stronger detectors (cyclostationary, CNN) were not run here.
+\end{itemize}
+
+\section{Why}
+\begin{itemize}
+  \item \textbf{Equal energy per bit removes the processing-gain argument.} Spreading gives no SNR advantage against
+  white noise when the energy per bit is fixed; it spends the same energy over a longer time. What separates the
+  modems at low SNR is detection and coding: W1 combines differential phase detection with the C2 code, while the
+  JANUS-like baseline uses non-coherent FSK, which needs more $E_b/N_0$ (D3: about 9\,dB for $10^{-5}$ in AWGN).
+  \item \textbf{Rate:} with $N = 63$ chips per bit at 2000\,chip/s the C2 waveforms send about 32 coded symbols per
+  second; the JANUS-like baseline sends 160. At equal bandwidth the baseline is simply faster.
+  \item \textbf{Multipath floors:} the D2 sand channels have delay spreads of tens of milliseconds; W1 uses a single
+  correlator and W3 finds its RAKE fingers only within 50\,ms of the first arrival (C2 settings, tuned for rooms),
+  so late energy becomes interference. W2's long chirps and non-coherent combining tolerate it better.
+\end{itemize}
+
+\section{Limitations}\label{sec:limits}
+These results come entirely from simulation, and several things that matter at sea are missing. The channels are
+\textbf{static}: there is no Doppler from platform or water motion, no moving sea surface, no internal waves and no
+time variation of the multipath, although real shallow-water channels change within a frame and a summer
+thermocline is a prime site for internal waves. This omission favours the coherent receivers most (W3's coherent
+RAKE, W1's differential phase), because time variation breaks phase tracking first, while JANUS's non-coherent
+frequency hopping was designed partly for such channels; a time-varying channel could reverse the reliability
+ranking at low SNR. The channels are Bellhop ray models of a flat, range-independent seabed without shear or
+layering, for one summer profile at one site and one source/receiver geometry. The noise is a Gaussian, stationary
+Wenz-type model at one shipping and wind setting; it contains no impulsive noise such as snapping shrimp, no ship
+passages and no recorded noise, and its known level makes the energy detector unrealistically strong. The C2
+receivers were moved to the new band but not re-tuned (RAKE fingers and search window chosen for rooms), the
+JANUS-like baseline carries the assumptions of D3 (hop sequence, interleaver map) that affect its multipath
+robustness, and W1/W3 occupy 3.8\% less bandwidth than the others. Each point rests on 20 frames per channel (120
+when pooled), so differences of a few per cent are within the intervals. Willie uses only the energy detectors
+named in the prompt; C3 showed that cyclostationary and CNN detectors are far stronger. The transmit levels are
+design choices, not values from a real modem.
+
+\vspace{4pt}
+{\small\textbf{Reproduce:} from \f{experiment-4/}, \f{uv run python d4_willie.py} (Python 3.12, Bellhop); then from the
+repository root \f{uv run python experiment-4/d4_compare.py} (Python 3.14, C2 modems; checkpointed in
+\f{experiment-4/work/d4cache}).}
+\end{document}

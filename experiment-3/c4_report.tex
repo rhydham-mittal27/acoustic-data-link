@@ -1,0 +1,229 @@
+% =====================================================================
+%  Acoustic Data Link -- Experiment 3 jamming robustness (prompt C4)
+%  Compile from experiment-3/: pdflatex c4_report.tex (twice)
+%  Numbers: jam/analyze_c4.py reading data/c4/awgn.json and data/c4/rooms.json
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{steel}{HTML}{3E6D8E}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{steel}}{\thesubsection}{0.6em}{}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.4em}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Acoustic Data Link \textperiodcentered{} Jamming robustness (C4)}
+\rhead{\small 30 Nov 2026}
+\cfoot{\small\thepage}
+\setlength{\headheight}{13pt}
+\newcommand{\f}[1]{\texttt{\small #1}}
+\input{tables/c4_values.tex}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{navy} How Hard Is the Link to Jam? W1--W3 and the MFSK Baseline\par}
+\vspace{0.2cm}
+{\small Rhydham Mittal \textperiodcentered{} Acoustic Data Link \textperiodcentered{} prompt C4\par}
+\end{center}
+
+\section*{Result}
+\begin{itemize}
+  \item \textbf{Theory check passed.} Without multipath, the measured anti-jam margins (jammer-to-signal
+  ratio, JSR, at uncoded BER $10^{-3}$) agree with theory to within 0.5\,dB for all five
+  waveform--jammer pairs (Table~\ref{tab:margins}). The tone-jam results match theory in both cases:
+  W3 (random code) fails at 10.0\,dB against a predicted 9.5\,dB, and W1 (fixed m-sequence, DBPSK)
+  shows no error in 200\,000 bits at any JSR up to 34\,dB, as the analysis predicts for
+  JSR $< N^2 = 36$\,dB.
+  \item \textbf{C1 under-predicted the margin by 3\,dB} for band noise. C1 used the processing
+  gain $10\log_{10}N = 18.0$\,dB; the jammer, however, spreads its power over the whole occupied band
+  $B = 4.8$\,kHz, twice the chip rate (RRC roll-off $\beta=1$), so only half of it survives
+  despreading. With $B/R_b$ in place of $N$ the prediction matches the measurement (14.2 vs 14.1\,dB
+  for W3, 13.1 vs 13.0\,dB for W1).
+  \item \textbf{In measured rooms spread spectrum is harder to jam than the MFSK baseline} against
+  band noise, both swept tones and both pulsed jammers: every spread-spectrum waveform holds out
+  longer than MFSK against each of these five. Against band noise the gain is 2.9--5.8\,dB (JSR at
+  50\% frame error rate: W3 11.3, W1 10.0, W2 8.4, MFSK 5.5\,dB), against a fast sweep
+  8.1--12.5\,dB, and against pulsed noise 4.9--6.3\,dB for W1 and W3 (2.8--3.0\,dB for W2)
+  (Table~\ref{tab:rooms}).
+  \item \textbf{No single waveform wins everywhere.} W1 is by far the best against a tone at its
+  carrier (17.7\,dB), but W3 is the \emph{easiest} to jam with one or four tones (4.4 and 5.2\,dB, worse than MFSK).
+  \item \textbf{Room margins are 1.5--3.0\,dB below the no-multipath margins} for band noise.
+  Section~\ref{sec:gap} explains the gap (multipath and a single RAKE finger for W1, the short code
+  $N = 63$, background noise, and a different success criterion).
+\end{itemize}
+
+\section{Setup (threat model A4)}
+\begin{itemize}
+  \item \textbf{Waveforms} (C2): W1 m-sequence DSSS-DBPSK, $N=63$, $R_c = 2400$\,chip/s, carrier
+  4\,kHz, band 1.6--6.4\,kHz; W2 chirp binary orthogonal keying (BOK), $T_s = 25$\,ms, same band;
+  W3 keyed noise-like DSSS, coherent BPSK, same chip rate and band; and the 96-MFSK of B3
+  (band 0.87--6.93\,kHz). All at the same goodput ($\approx 13$\,bit/s, C2).
+  \item \textbf{Jammers} (\f{jam/jammers.py}): a tone at the carrier or band centre; 4 equal tones
+  in the band; Gaussian noise filling exactly the occupied band; a swept tone (one sweep per
+  tenth of a frame, or per frame); band noise pulsed on 10\% or 50\% of each symbol period at the
+  same average power; and NOISEX-92-type military recordings (f16, m109, machine gun, Leopard
+  tank), kept local only.
+  \item \textbf{JSR} (A4, J10) $= P_J/P_S$ at Bob, with $P_J$ the jammer's average power over its
+  whole band and $P_S$ the signal power in the occupied band.
+  \item \textbf{Part A, theory check:} no room, background Eb/N0 30\,dB per data bit (negligible),
+  uncoded 500-bit frames, one correlator ($L=1$). W1 and W3 against the tone, W1, W2, W3 against
+  band noise. JSR 0--34\,dB in 2\,dB steps; at least 100 bit errors or 200\,000 bits per point.
+  A frame whose sync fails counts as 500 bit errors.
+  \item \textbf{Part B, rooms:} coded 66-bit frames, all four modems (RAKE fingers as chosen in
+  C2), all eight jammers, \cfourIRs{} measured \emph{tuning} impulse responses (MIT and BUT,
+  1--5\,m; the test rooms stay reserved), JSR $-10$ to 30\,dB in 4\,dB steps, background white
+  noise at Eb/N0 32\,dB per payload bit (C2's highest point). The jammer stands next to Alice, so
+  it passes through the same room response as the signal. Frame error rate (FER) with 95\%
+  Wilson intervals; margin = JSR at FER 50\%.
+\end{itemize}
+
+\section{Part A: theory check without multipath}
+\begin{center}\includegraphics[width=\linewidth]{figures/c4_awgn.pdf}\end{center}
+\vspace{-6pt}
+{\small Dots with bars: BER on frames that kept sync, 95\% Wilson intervals. Triangles: points with
+zero errors, drawn at their 95\% upper bound. Dotted lines: BER counting lost-sync frames as all
+bits wrong. Dashed: theory.}
+
+\begin{table}[h]\centering\small
+\input{tables/c4_margins.tex}
+\caption{Anti-jam margin = JSR (dB) at uncoded BER $10^{-3}$. ``C1 prediction'' is
+$10\log_{10}N - (E_b/N_0)_{\rm req}$ (BOK: $10\log_{10}(BT_s) - (E_b/N_0)_{\rm req}$); ``with band $B$''
+replaces the processing gain by $10\log_{10}(B/R_b)$.}\label{tab:margins}
+\end{table}
+
+\subsection{Tone at the carrier}
+\begin{itemize}
+  \item \textbf{W3 (fresh random code every bit).} After despreading, the tone adds a random term of
+  power $\approx 2\,\mathrm{JSR}\cos^2\!\varphi/N$ relative to the bit energy, with $\varphi$ the
+  tone's phase against the carrier. Averaging $Q(\cdot)$ over $\varphi$ gives a margin of 9.5\,dB;
+  the measurement gives 10.0\,dB (101 errors in 101\,000 bits at 10\,dB, none in 200\,000 at 8\,dB).
+  \item \textbf{W1 (the same m-sequence every bit).} The tone despreads to the \emph{same} complex
+  value in every bit, of power JSR$\cdot E_c$ against the signal's $N^2 E_c$. DBPSK compares
+  consecutive bits, and a constant offset smaller than the signal cannot flip that comparison, so
+  there is no error while JSR $< N^2$ (36\,dB). Measured: 0 errors in 200\,000 bits at every JSR
+  from 0 to 34\,dB (upper 95\% bound $1.9\times10^{-5}$ per point).
+  \item \textbf{W3 loses sync first.} From 12\,dB upwards W3 frames fail to synchronise (one of
+  the two frames at 12\,dB, and the only frame at each higher JSR). Each frame lost counts as 500 errors, so the stopping rule ends these points after
+  1--2 frames. The sync failure beyond 12\,dB is therefore shown by one frame per point here, but
+  the room results (100 rooms per point, Section~\ref{sec:rooms}) confirm that tones hit W3 hardest.
+\end{itemize}
+
+\subsection{Band noise}
+For band noise, $E_b/J_0 = B/(R_b\cdot\mathrm{JSR})$. Measured margins: W3 14.1, W1 13.0, W2 9.9\,dB,
+each within 0.1\,dB of theory. All three margins rest on points with 55--400 frames.
+
+\section{Part B: measured rooms}\label{sec:rooms}
+\begin{center}\includegraphics[width=\linewidth]{figures/c4_rooms.pdf}\end{center}
+\vspace{-6pt}
+{\small Frame error rate against JSR at Bob, \cfourIRs{} measured tuning rooms per point, 95\%
+Wilson intervals. At the lowest JSR the FER is \baseMfsk\% (MFSK), \baseWone\% (W1), \baseWtwo\% (W2)
+and \baseWthree\% (W3) under band noise: the room alone already costs a few frames.}
+
+\begin{table}[h]\centering\small
+\input{tables/c4_rooms_margin.tex}
+\caption{Room margin = JSR (dB) at which the frame error rate reaches 50\% (linear interpolation on
+the 4\,dB grid). ``$>30$'': FER stays below 50\% up to the highest JSR tested.}\label{tab:rooms}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Band noise and pulsed noise:} W3 and W1 lead (10.0--11.5\,dB), W2 follows
+  (8.0--8.4\,dB), MFSK is last (5.2--5.5\,dB). Pulsing the noise at the same average power does not
+  help the jammer much here: the margins change by at most 1.1\,dB against continuous band noise.
+  \item \textbf{Swept tone:} the fast sweep (one sweep per tenth of a frame) is the worst jammer for
+  MFSK ($-2.1$\,dB: it hits many tones in every symbol), while the spread-spectrum modems keep
+  6.0--10.4\,dB.
+  \item \textbf{Tones:} W1 survives a carrier tone to 17.7\,dB, a direct consequence of the
+  fixed-code argument above. W3 is the weakest against one or four tones (4.4 and 5.2\,dB). The keyed
+  random code gives only the factor $N$ against a tone, and the coherent receiver needs a clean
+  pilot to estimate the channel; a strong tone corrupts both.
+  \item \textbf{NOISEX:} MFSK reaches 50\% FER at 22.7\,dB; W1--W3 stay below 50\% up to 30\,dB. This
+  row must be read with care. JSR counts the recording's power over its whole spectrum, and these
+  recordings are mostly low-frequency: only a small share of their power falls inside the modem
+  bands (Table~\ref{tab:noisex}). The MFSK band is wider and catches 2--8\,dB more of it than the
+  1.6--6.4\,kHz band of W1--W3, so this row favours the spread-spectrum modems for a reason that has
+  nothing to do with spreading.
+\end{itemize}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lrr}
+\toprule
+Recording & in MFSK band (0.87--6.93\,kHz) & in W1--W3 band (1.6--6.4\,kHz)\\
+\midrule
+f16 & \nxFsixteenMfsk & \nxFsixteenSs\\
+m109 & \nxMonezeronineMfsk & \nxMonezeronineSs\\
+machine gun & \nxMachinegunMfsk & \nxMachinegunSs\\
+Leopard & \nxLeopardMfsk & \nxLeopardSs\\
+\bottomrule
+\end{tabular}
+\caption{Share of each NOISEX recording's power inside the modem bands, in dB (computed by
+\f{jam/analyze\_c4.py} from the local recordings). A ``30\,dB'' NOISEX jammer is 6--31\,dB weaker
+inside the band.}\label{tab:noisex}
+\end{table}
+
+\section{Why the room margins fall short of the predicted gain}\label{sec:gap}
+Against band noise, W3 keeps 14.1\,dB without multipath but 11.3\,dB in rooms, W1 13.0 against
+10.0\,dB, and W2 9.9 against 8.4\,dB. Four effects contribute. This study did not run a separate ablation for each, so their
+individual shares are not measured.
+\begin{enumerate}
+  \item \textbf{Multipath.} The jammer passes through the same room as the signal, so JSR at Bob is
+  unchanged, but the receiver collects only part of the signal energy: W1 uses a single correlator
+  ($L=1$, C2's RAKE choice) and loses the energy in every other path; W3 combines 8 fingers but
+  must estimate them from a pilot that the jammer also corrupts.
+  \item \textbf{Code length.} With $N = 63$ the processing gain is only 18\,dB (21\,dB counting the
+  full band). Against a tone on a random code the suppression is only $N$, which is why W3 is weak
+  against tones; a longer code would raise the gain but lower the bit rate at a fixed band.
+  \item \textbf{Background noise.} Rooms run at Eb/N0 32\,dB per payload bit; even at JSR $-10$\,dB
+  the room alone costs \baseMfsk--\baseWtwo\% of the frames, so the jammer needs less power to
+  reach 50\%.
+  \item \textbf{A different criterion.} Part A measures uncoded BER $10^{-3}$; Part B measures the
+  JSR at which half of the coded 66-bit frames fail. The two margins are not on the same scale,
+  so the 1.5--3.0\,dB difference is only a rough guide to what multipath and code length cost
+  together.
+\end{enumerate}
+
+\section{Limits of this study}
+\begin{itemize}
+  \item Tuning rooms only, \cfourIRs{} impulse responses at 1--5\,m; the test rooms were not used, so
+  these margins are not a held-out result.
+  \item The room grid is 4\,dB, coarser than the 2\,dB proposed in A4 (T9); margins are interpolated
+  between grid points.
+  \item One jammer position (next to Alice). A jammer next to Bob would face a different room
+  response from the signal's.
+  \item Non-adaptive jammers only. A follower jammer that tracks the hops of the MFSK, or a jammer
+  that knows the W1 code, was not tested (the W3 key is assumed secret).
+  \item NOISEX uses the whole-band JSR of A4 (Table~\ref{tab:noisex}); an in-band JSR would move that
+  row by 6--31\,dB.
+  \item Part A points above the sync-failure JSR rest on one or two frames (see the stopping rule).
+\end{itemize}
+
+\section{What this means for the project}
+\begin{itemize}
+  \item Together with C3, the picture is now consistent. Spread spectrum buys real jamming
+  robustness (about 3--6\,dB over MFSK against broadband jammers in rooms, much more against a fast
+  sweep), but not covertness: the CNN detects every waveform wherever Bob can decode (C3).
+  \item The choice between W1 and W3 is a trade-off: W1 shrugs off a carrier tone but has a fixed,
+  public code; W3's keyed code is secret but tones jam its sync. A W3 variant with a longer or
+  keyed-but-repeated pilot is an open lead.
+  \item C1's processing-gain estimate should use $B/R_b$, not $N$, for band-limited jammers.
+\end{itemize}
+
+\vspace{4pt}
+{\small\textbf{Reproduce:}\\ \f{uv run python experiment-3/jam/run\_c4.py awgn}\\
+\f{uv run python experiment-3/jam/run\_c4.py rooms}\\ \f{uv run python experiment-3/jam/analyze\_c4.py}\\ Data: \f{data/c4/awgn.json}, \f{data/c4/rooms.json}
+and \f{data/c4/summary.json} (each with git commit and package versions). NOISEX recordings are local
+only and not in the repository.}
+\end{document}

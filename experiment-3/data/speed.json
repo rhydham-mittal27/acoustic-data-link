@@ -1,0 +1,35 @@
+{
+ "machine": "HP Laptop 15s-eq2xxx, AMD Ryzen 5 5500U (author's laptop)",
+ "processor": "AMD64 Family 23 Model 104 Stepping 1, AuthenticAMD",
+ "reps": 20,
+ "modems": {
+  "W1": {
+   "name": "W1mseq_N63_Rc2400_fc4000_L1_coded66",
+   "audio_s": 5.920416666666667,
+   "decode_s_median": 0.1750990999998976,
+   "encode_s_median": 0.02904955000008158,
+   "realtime_factor": 0.02957546906888269
+  },
+  "W2": {
+   "name": "W2bok_Ts25ms_1.6-6.4k_L2_coded66",
+   "audio_s": 5.73,
+   "decode_s_median": 0.18644454999980553,
+   "encode_s_median": 0.00231090000011136,
+   "realtime_factor": 0.03253831588129241
+  },
+  "W3": {
+   "name": "W3keyed_N63_Rc2400_fc4000_L8_coded66",
+   "audio_s": 5.920416666666667,
+   "decode_s_median": 0.18037944999969113,
+   "encode_s_median": 0.02898815000025934,
+   "realtime_factor": 0.030467357308695805
+  },
+  "MFSK": {
+   "name": "mfsk96_CC+IL_B6_30/45_pre40_hRS_11ch",
+   "audio_s": 5.755020833333333,
+   "decode_s_median": 0.16936845000054745,
+   "encode_s_median": 0.0048345999998673506,
+   "realtime_factor": 0.02942968494910704
+  }
+ }
+}

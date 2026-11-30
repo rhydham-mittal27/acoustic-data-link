@@ -1,0 +1,25 @@
+Results, figures and documents: Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Rhydham Mittal
+
+The following are licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/):
+
+  * all result files (*.json, *.npz, *.pt) under experiment-2b/data, experiment-3/data,
+    experiment-4/data, security/data and docs/results;
+  * all figures and tables (figures/, tables/, docs/paper/figures/);
+  * all documents (*.tex and *.pdf: reports, charter, threat model, related work, paper, reviews).
+
+Source code is licensed separately under the MIT License (see LICENSE).
+
+Attribution: cite the paper draft "Noise-Like Acoustic Links in Measured Rooms: Reliability,
+Detectability and Jamming" (Rhydham Mittal, 2026) and link to this repository.
+
+THIRD-PARTY DATA IS NOT INCLUDED AND NOT COVERED BY THIS LICENCE.
+The scripts download it from its owners, who set their own terms:
+  * BUT ReverbDB (Brno University of Technology) - CC BY 4.0
+  * MIT IR Survey (McDermott Lab) - no licence stated on the source page
+  * NOISEX-92 noise recordings - copyright TNO, 1990, no licence text; used locally only
+  * FFI Watermark V1.0 benchmark and channels - free download from FFI
+  * NIST CAVP AES-GCM test vectors, NIST SP 800-38A/38D, RFC 4303 - from NIST / RFC Editor
+Derived numbers computed from these sources (e.g. error rates) are results of this project.

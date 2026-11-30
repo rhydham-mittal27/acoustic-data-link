@@ -1,0 +1,168 @@
+{
+ "target_ber": 0.001,
+ "ebn0_required_db": {
+  "bpsk_coherent": 6.78952261240417,
+  "dbpsk": 7.934137466447398,
+  "bok_noncoherent": 10.94443742308721
+ },
+ "designs": {
+  "W1_dsss_audible": {
+   "band_hz": [
+    2000,
+    6000
+   ],
+   "bandwidth_hz": 4000,
+   "carrier_hz": 4000,
+   "raw_bit_rate_bps": 15.748031496062993,
+   "bit_duration_s": 0.0635,
+   "spreading_gain_db": 21.03803720955957,
+   "detection": "dbpsk",
+   "ebn0_required_db": 7.934137466447398,
+   "snr_occupied_required_db": -16.114199699751985,
+   "b_over_rb_db": 24.04833716619938
+  },
+  "W1_dsss_ultra": {
+   "band_hz": [
+    17000,
+    20000
+   ],
+   "bandwidth_hz": 3000,
+   "carrier_hz": 18500,
+   "raw_bit_rate_bps": 11.811023622047244,
+   "bit_duration_s": 0.08466666666666667,
+   "spreading_gain_db": 21.03803720955957,
+   "detection": "dbpsk",
+   "ebn0_required_db": 7.934137466447398,
+   "snr_occupied_required_db": -16.114199699751985,
+   "b_over_rb_db": 24.04833716619938
+  },
+  "W2_bok_audible": {
+   "band_hz": [
+    2000,
+    6000
+   ],
+   "bandwidth_hz": 4000,
+   "carrier_hz": 4000,
+   "raw_bit_rate_bps": 15.625,
+   "bit_duration_s": 0.064,
+   "spreading_gain_db": 24.082399653118497,
+   "detection": "bok_noncoherent",
+   "ebn0_required_db": 10.94443742308721,
+   "snr_occupied_required_db": -13.137962230031286,
+   "b_over_rb_db": 24.082399653118497
+  },
+  "W2_bok_ultra": {
+   "band_hz": [
+    17000,
+    20000
+   ],
+   "bandwidth_hz": 3000,
+   "carrier_hz": 18500,
+   "raw_bit_rate_bps": 15.625,
+   "bit_duration_s": 0.064,
+   "spreading_gain_db": 22.833012287035498,
+   "detection": "bok_noncoherent",
+   "ebn0_required_db": 10.94443742308721,
+   "snr_occupied_required_db": -11.888574863948287,
+   "b_over_rb_db": 22.833012287035498
+  },
+  "W3_noise_audible": {
+   "band_hz": [
+    2000,
+    6000
+   ],
+   "bandwidth_hz": 4000,
+   "carrier_hz": 4000,
+   "raw_bit_rate_bps": 15.748031496062993,
+   "bit_duration_s": 0.0635,
+   "spreading_gain_db": 21.03803720955957,
+   "detection": "bpsk_coherent",
+   "ebn0_required_db": 6.78952261240417,
+   "snr_occupied_required_db": -17.25881455379521,
+   "b_over_rb_db": 24.04833716619938
+  }
+ },
+ "processing_gain_example": {
+  "rc": 2000,
+  "n": 127,
+  "rb": 15.748031496062993,
+  "gp_db": 21.03803720955957
+ },
+ "processing_gain_monte_carlo": {
+  "chip_snr_db": -10.0,
+  "output_snr_db": 10.981834181726668,
+  "measured_gain_db": 20.98183418172667,
+  "theory_gain_db": 21.03803720955957,
+  "n_bits": 4000,
+  "seed": 1
+ },
+ "frame": {
+  "payload_bits": 64,
+  "crc_bits": 16,
+  "conv_rate": 0.5,
+  "tail_bits": 6,
+  "coded_bits": 172,
+  "payload_duration_s": 10.921999999999999,
+  "pilot_chips": 511,
+  "pilot_s": 0.2555
+ },
+ "clock": {
+  "frame_s": 11.177499999999998,
+  "drift_over_frame_us": {
+   "1ppm": 11.177499999999998,
+   "7ppm": 78.24249999999998,
+   "40ppm": 447.09999999999997,
+   "80ppm": 894.1999999999999
+  },
+  "drift_over_frame_chips": {
+   "1ppm": 0.022354999999999996,
+   "7ppm": 0.15648499999999996,
+   "40ppm": 0.8942,
+   "80ppm": 1.7884
+  },
+  "drift_per_bit_chips": {
+   "1ppm": 0.000127,
+   "7ppm": 0.000889,
+   "40ppm": 0.00508,
+   "80ppm": 0.01016
+  },
+  "freq_offset_hz_at_4k": {
+   "1ppm": 0.004,
+   "7ppm": 0.028,
+   "40ppm": 0.16,
+   "80ppm": 0.32
+  },
+  "freq_offset_hz_at_18k5": {
+   "1ppm": 0.0185,
+   "7ppm": 0.1295,
+   "40ppm": 0.7400000000000001,
+   "80ppm": 1.4800000000000002
+  },
+  "estimator_resolution_ppm": 1.8638634160888692,
+  "phase_rotation_per_bit_deg_80ppm": {
+   "W1_dsss_audible": 7.315200000000001,
+   "W1_dsss_ultra": 45.110400000000006
+  }
+ },
+ "doppler": {
+  "speed_of_sound_mps": 343.0,
+  "walking_1mps_ppm": 2915.451895043732,
+  "slow_0p1mps_ppm": 291.5451895043732
+ },
+ "energy_detector": {
+  "band_hz": 4000,
+  "pfa": 0.01,
+  "pd": 0.5,
+  "snr_detectable_db": {
+   "1.00s": -14.343553375234592,
+   "11.18s": -19.58527676793494,
+   "22.35s": -21.090426746254845,
+   "111.77s": -24.58527676793494
+  },
+  "noise_uncertainty_floor_db": {
+   "0.01": -20.0,
+   "0.1": -10.0,
+   "0.25": -6.020599913279624
+  }
+ }
+}

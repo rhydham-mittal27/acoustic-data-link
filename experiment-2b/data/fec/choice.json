@@ -1,0 +1,97 @@
+{
+ "rule": "max Wilson lower bound of exact frames, measured tuning IRs 1-5 m; ties within 0.005 by goodput",
+ "chosen": {
+  "mode": "bits",
+  "rs": false,
+  "conv": true,
+  "interleave": true,
+  "banks": 6,
+  "tone_ms": 30,
+  "gap_ms": 45,
+  "pre_ms": 40,
+  "hdr_rs": true,
+  "name": "CC+IL_B6_30/45_pre40_hRS"
+ },
+ "summary": {
+  "measured_1to5m": {
+   "exact": 303,
+   "n": 307,
+   "p": 0.9869706840390879,
+   "ci95": [
+    0.9669828287942444,
+    0.9949218840884586
+   ],
+   "goodput_bps": 18.332167064744525,
+   "goodput_ci95": [
+    18.10443603837417,
+    18.627527891181344
+   ],
+   "false_accepts": 0
+  },
+  "sim_1to5m": {
+   "exact": 20,
+   "n": 20,
+   "p": 1.0,
+   "ci95": [
+    0.8388698745050667,
+    1.0
+   ],
+   "goodput_bps": 18.613178993146537,
+   "goodput_ci95": [
+    15.614035126121179,
+    18.613178993146537
+   ],
+   "false_accepts": 0
+  },
+  "mit": {
+   "exact": 119,
+   "n": 121,
+   "p": 0.9834710743801653,
+   "ci95": [
+    0.9417321024498186,
+    0.9954555016821374
+   ],
+   "goodput_bps": 18.178799556662305,
+   "goodput_ci95": [
+    17.509220733493407,
+    18.508076834145857
+   ],
+   "false_accepts": 0
+  },
+  "but_all": {
+   "exact": 254,
+   "n": 259,
+   "p": 0.9806949806949807,
+   "ci95": [
+    0.955611950080409,
+    0.99172667516004
+   ],
+   "goodput_bps": 18.215862365348297,
+   "goodput_ci95": [
+    17.79613405218625,
+    18.468689987386607
+   ],
+   "false_accepts": 0
+  },
+  "all": {
+   "exact": 393,
+   "n": 400,
+   "p": 0.9825,
+   "ci95": [
+    0.9643224844820973,
+    0.9914978173392109
+   ],
+   "goodput_bps": 18.22455217900392,
+   "goodput_ci95": [
+    17.949107010781052,
+    18.454926345448843
+   ],
+   "false_accepts": 0
+  }
+ },
+ "tied_with": [
+  "CC+IL_B6_30/45_pre40_hRS",
+  "RS+CC_B6_30/45_pre40_hRS",
+  "RS+CC+IL_B6_30/45_pre40_hRS"
+ ]
+}

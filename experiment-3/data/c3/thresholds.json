@@ -1,0 +1,58 @@
+{
+ "n_windows": 10000,
+ "pfa": 0.01,
+ "thresholds": {
+  "MFSK": {
+   "energy_wide": 0.00021469123927696893,
+   "energy_band": 1.0154083359241488,
+   "flatness": 1.674990348815919,
+   "kurtosis": NaN,
+   "cyclo_chip": 3.029007327248026,
+   "cyclo_carrier": 0.043341978573704955,
+   "cnn": 0.24885899662971536
+  },
+  "W1": {
+   "energy_wide": 0.00021469123927696893,
+   "energy_band": 0.7785813266038896,
+   "flatness": 1.1602491950988778,
+   "kurtosis": NaN,
+   "cyclo_chip": 3.029007327248026,
+   "cyclo_carrier": 0.043341978573704955,
+   "cnn": 1.6891167867183725
+  },
+  "W2": {
+   "energy_wide": 0.00021469123927696893,
+   "energy_band": 0.7785813266038896,
+   "flatness": 1.1602491950988778,
+   "kurtosis": NaN,
+   "cyclo_chip": 3.029007327248026,
+   "cyclo_carrier": 0.043341978573704955,
+   "cnn": -1.2833536005020139
+  },
+  "W3": {
+   "energy_wide": 0.00021469123927696893,
+   "energy_band": 0.7785813266038896,
+   "flatness": 1.1602491950988778,
+   "kurtosis": NaN,
+   "cyclo_chip": 3.029007327248026,
+   "cyclo_carrier": 0.043341978573704955,
+   "cnn": 0.6287100297212619
+  }
+ },
+ "provenance": {
+  "git": {
+   "commit": "ae7f0f07de362926fd47585e8c395ba2d75a2e4f",
+   "dirty": true
+  },
+  "versions": {
+   "python": "3.14.3",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "pyroomacoustics": "0.10.1",
+   "soundfile": "0.14.0",
+   "reedsolo": "1.7.0",
+   "scikit-commpy": "0.8.0",
+   "playwright": "1.65.2"
+  }
+ }
+}

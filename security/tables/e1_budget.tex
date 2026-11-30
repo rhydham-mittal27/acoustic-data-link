@@ -1,0 +1,15 @@
+\begin{tabular}{rrrrrrrll}
+\toprule
+budget & tag & seq & plaintext & overhead & plaintext & forgery per & max.\ decryptions & expected forgeries\\
+(bits) & (bits) & (bits) & (bits) & (bits) & share & attempt $n/2^t$ & per key (Table 1/2) & at that limit\\
+\midrule
+66 & 32 & 16 & 16 & 50 & 24\% & $2^{-30.4}$ & $2^{22}$ & 0.0029\\
+66 & 64 & \multicolumn{7}{l}{does not fit (needs at least 88 bits)}\\
+88 & 32 & 16 & 40 & 48 & 45\% & $2^{-30.4}$ & $2^{22}$ & 0.0029\\
+88 & 64 & 16 & 8 & 80 & 9\% & $2^{-62.4}$ & $2^{32}$ & 7e-10\\
+128 & 32 & 16 & 80 & 48 & 62\% & $2^{-30.4}$ & $2^{22}$ & 0.0029\\
+128 & 64 & 16 & 48 & 80 & 38\% & $2^{-62.4}$ & $2^{32}$ & 7e-10\\
+256 & 32 & 16 & 208 & 48 & 81\% & $2^{-30.0}$ & $2^{22}$ & 0.0039\\
+256 & 64 & 16 & 176 & 80 & 69\% & $2^{-62.0}$ & $2^{32}$ & 9.3e-10\\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,291 @@
+{
+ "cryptography": "50.0.2",
+ "openssl": "OpenSSL 4.0.3 29 Sep 2026",
+ "refs": {
+  "nist_sp800-38d.pdf": {
+   "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf",
+   "bytes": 271960,
+   "sha256": "d99f3921ccebca049e7522426553aba071dae14ec3d5b6041e8c111a6cb57bba"
+  },
+  "nist_sp800-38a.pdf": {
+   "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+   "bytes": 378266,
+   "sha256": "66821162de1e7130c5fb5eedb22140d8d6d013ec51af4550bb095c2a9481a00e"
+  },
+  "rfc4303.txt": {
+   "url": "https://www.rfc-editor.org/rfc/rfc4303.txt",
+   "bytes": 114315,
+   "sha256": "d22f9d4120e5645525b63ac7bbf8ef78c334fe003a2c48bf1e25ac25f6e7dc58"
+  },
+  "gcmtestvectors.zip": {
+   "url": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/mac/gcmtestvectors.zip",
+   "bytes": 9154174,
+   "sha256": "f9fc479e134cde2980b3bb7cddbcb567b2cd96fd753835243ed067699f26a023"
+  }
+ },
+ "cavp": {
+  "gcmDecrypt128.rsp": {
+   "expected_pass": 2582,
+   "run": 5250,
+   "pass": 5250,
+   "iv96_run": 2625,
+   "iv96_pass": 2625,
+   "expected_fail": 2668,
+   "tag64_run": 750,
+   "tag64_pass": 750,
+   "tag32_run": 750,
+   "tag32_pass": 750,
+   "unsupported_by_library": 2625,
+   "unsupported_ivlen_8": 2625
+  },
+  "gcmDecrypt192.rsp": {
+   "expected_pass": 2621,
+   "run": 5250,
+   "pass": 5250,
+   "iv96_run": 2625,
+   "iv96_pass": 2625,
+   "expected_fail": 2629,
+   "tag64_run": 750,
+   "tag64_pass": 750,
+   "tag32_run": 750,
+   "tag32_pass": 750,
+   "unsupported_by_library": 2625,
+   "unsupported_ivlen_8": 2625
+  },
+  "gcmDecrypt256.rsp": {
+   "expected_pass": 2649,
+   "run": 5250,
+   "pass": 5250,
+   "iv96_run": 2625,
+   "iv96_pass": 2625,
+   "expected_fail": 2601,
+   "tag64_run": 750,
+   "tag64_pass": 750,
+   "tag32_run": 750,
+   "tag32_pass": 750,
+   "unsupported_by_library": 2625,
+   "unsupported_ivlen_8": 2625
+  },
+  "gcmEncryptExtIV128.rsp": {
+   "run": 5250,
+   "pass": 5250,
+   "iv96_run": 2625,
+   "iv96_pass": 2625,
+   "tag64_run": 750,
+   "tag64_pass": 750,
+   "tag32_run": 750,
+   "tag32_pass": 750,
+   "unsupported_by_library": 2625,
+   "unsupported_ivlen_8": 2625
+  },
+  "gcmEncryptExtIV192.rsp": {
+   "run": 5250,
+   "pass": 5250,
+   "iv96_run": 2625,
+   "iv96_pass": 2625,
+   "tag64_run": 750,
+   "tag64_pass": 750,
+   "tag32_run": 750,
+   "tag32_pass": 750,
+   "unsupported_by_library": 2625,
+   "unsupported_ivlen_8": 2625
+  },
+  "gcmEncryptExtIV256.rsp": {
+   "run": 5250,
+   "pass": 5250,
+   "iv96_run": 2625,
+   "iv96_pass": 2625,
+   "tag64_run": 750,
+   "tag64_pass": 750,
+   "tag32_run": 750,
+   "tag32_pass": 750,
+   "unsupported_by_library": 2625,
+   "unsupported_ivlen_8": 2625
+  }
+ },
+ "cavp_total": {
+  "run": 31500,
+  "pass": 31500,
+  "mismatch": 0,
+  "iv96_pass": 15750,
+  "tag32_pass": 4500,
+  "tag64_pass": 4500,
+  "expected_fail": 7898,
+  "unsupported": 15750
+ },
+ "budget": [
+  {
+   "budget": 66,
+   "tag": 32,
+   "fits": true,
+   "seq": 16,
+   "plaintext_bits": 16,
+   "spare_bits": 2,
+   "overhead_bits": 50,
+   "plaintext_fraction": 0.24242424242424243,
+   "combined_bytes": 4,
+   "ghash_blocks": 3,
+   "forgery_per_attempt": 6.984919309616089e-10,
+   "table_row_bytes": 32,
+   "max_decryptions": 4194304,
+   "expected_forgeries_at_limit": 0.0029296875
+  },
+  {
+   "budget": 66,
+   "tag": 64,
+   "fits": false
+  },
+  {
+   "budget": 88,
+   "tag": 32,
+   "fits": true,
+   "seq": 16,
+   "plaintext_bits": 40,
+   "spare_bits": 0,
+   "overhead_bits": 48,
+   "plaintext_fraction": 0.45454545454545453,
+   "combined_bytes": 7,
+   "ghash_blocks": 3,
+   "forgery_per_attempt": 6.984919309616089e-10,
+   "table_row_bytes": 32,
+   "max_decryptions": 4194304,
+   "expected_forgeries_at_limit": 0.0029296875
+  },
+  {
+   "budget": 88,
+   "tag": 64,
+   "fits": true,
+   "seq": 16,
+   "plaintext_bits": 8,
+   "spare_bits": 0,
+   "overhead_bits": 80,
+   "plaintext_fraction": 0.09090909090909091,
+   "combined_bytes": 3,
+   "ghash_blocks": 3,
+   "forgery_per_attempt": 1.6263032587282567e-19,
+   "table_row_bytes": 32768,
+   "max_decryptions": 4294967296,
+   "expected_forgeries_at_limit": 6.984919309616089e-10
+  },
+  {
+   "budget": 128,
+   "tag": 32,
+   "fits": true,
+   "seq": 16,
+   "plaintext_bits": 80,
+   "spare_bits": 0,
+   "overhead_bits": 48,
+   "plaintext_fraction": 0.625,
+   "combined_bytes": 12,
+   "ghash_blocks": 3,
+   "forgery_per_attempt": 6.984919309616089e-10,
+   "table_row_bytes": 32,
+   "max_decryptions": 4194304,
+   "expected_forgeries_at_limit": 0.0029296875
+  },
+  {
+   "budget": 128,
+   "tag": 64,
+   "fits": true,
+   "seq": 16,
+   "plaintext_bits": 48,
+   "spare_bits": 0,
+   "overhead_bits": 80,
+   "plaintext_fraction": 0.375,
+   "combined_bytes": 8,
+   "ghash_blocks": 3,
+   "forgery_per_attempt": 1.6263032587282567e-19,
+   "table_row_bytes": 32768,
+   "max_decryptions": 4294967296,
+   "expected_forgeries_at_limit": 6.984919309616089e-10
+  },
+  {
+   "budget": 256,
+   "tag": 32,
+   "fits": true,
+   "seq": 16,
+   "plaintext_bits": 208,
+   "spare_bits": 0,
+   "overhead_bits": 48,
+   "plaintext_fraction": 0.8125,
+   "combined_bytes": 28,
+   "ghash_blocks": 4,
+   "forgery_per_attempt": 9.313225746154785e-10,
+   "table_row_bytes": 32,
+   "max_decryptions": 4194304,
+   "expected_forgeries_at_limit": 0.00390625
+  },
+  {
+   "budget": 256,
+   "tag": 64,
+   "fits": true,
+   "seq": 16,
+   "plaintext_bits": 176,
+   "spare_bits": 0,
+   "overhead_bits": 80,
+   "plaintext_fraction": 0.6875,
+   "combined_bytes": 24,
+   "ghash_blocks": 4,
+   "forgery_per_attempt": 2.168404344971009e-19,
+   "table_row_bytes": 32768,
+   "max_decryptions": 4294967296,
+   "expected_forgeries_at_limit": 9.313225746154785e-10
+  }
+ ],
+ "tamper_replay": {
+  "frames": 200,
+  "single_bit_tampers": 12800,
+  "tampers_accepted": 0,
+  "genuine_opened": 200,
+  "replays": 200,
+  "replays_accepted": 0,
+  "late_replays": 3,
+  "late_replays_accepted": 0,
+  "after_restart_replays": 3,
+  "after_restart_accepted": 0,
+  "random_frames": 20000,
+  "random_accepted": 0
+ },
+ "nonce": {
+  "values": 200000,
+  "crashes": 1004,
+  "distinct_values": 200000,
+  "distinct_ivs": 200000,
+  "highest_value": 355363,
+  "skipped": 155363
+ },
+ "end_to_end": {
+  "modem": "W2bok_Ts25ms_1.6-6.4k_L2_coded64",
+  "frame_seconds": 4.83,
+  "rows": [
+   {
+    "ebn0_db": 8.0,
+    "frames": 60,
+    "crc_passed": 3,
+    "opened": 3,
+    "wrong_plaintext": 0
+   },
+   {
+    "ebn0_db": 10.0,
+    "frames": 60,
+    "crc_passed": 58,
+    "opened": 58,
+    "wrong_plaintext": 0
+   },
+   {
+    "ebn0_db": 12.0,
+    "frames": 60,
+    "crc_passed": 60,
+    "opened": 60,
+    "wrong_plaintext": 0
+   },
+   {
+    "ebn0_db": 14.0,
+    "frames": 60,
+    "crc_passed": 60,
+    "opened": 60,
+    "wrong_plaintext": 0
+   }
+  ]
+ }
+}

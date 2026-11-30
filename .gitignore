@@ -1,0 +1,53 @@
+# Raw third-party datasets: large and/or licence-restricted, never committed
+**/data/raw/
+# NOISEX-92 (copyright TNO, licence unclear): local only, never redistributed
+**/noisex/
+# Derived impulse responses from MIT/BUT (MIT licence not stated): regenerate locally
+**/data/derived/
+
+# Audio
+*.wav
+*.flac
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Tooling and session folders
+*.logger/
+.claude/
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
+
+# C3 checkpoint caches (regenerable)
+experiment-3/data/c3/cache/
+
+# built executables
+tools/dist/
+experiment-3/data/c4/cache/
+
+# Experiment 4: GNU Fortran runtime DLLs fetched by get_runtime.py (third-party binaries)
+experiment-4/runtime/
+experiment-4/work/
+experiment-4/data/d3_coded_cache.json
+experiment-4/data/d3_soft_extra_cache.json
+
+# FFI Watermark benchmark (third-party download, 770 MB; fetch from ffi.no)
+experiment-4/watermark/
+
+# E1 standards and CAVP vectors (fetched by security/fetch_refs.py, SHA-256 in data/e1_results.json)
+security/refs/
+security/__pycache__/
+security/tests/__pycache__/
+
+# A2 re-run: downloaded papers (third-party copyright, not redistributed)
+docs/related_work/cache/

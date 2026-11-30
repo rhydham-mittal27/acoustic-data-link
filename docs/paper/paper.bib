@@ -1,0 +1,85 @@
+% Sources for the paper beyond docs/related_work/refs.bib. All were opened in earlier prompts
+% (A1 charter, B1 channel bank, D1, E1); the note field says where.
+
+@misc{mitir,
+  author       = {{McDermott Lab, MIT}},
+  title        = {{IR} Survey},
+  howpublished = {\url{https://mcdermottlab.mit.edu/Reverb/IR_Survey.html}},
+  note         = {271 impulse responses, 1.5 m spacing; no licence stated on the page. Opened 28 Nov 2026}
+}
+
+@article{traer2016statistics,
+  author  = {Traer, James and McDermott, Josh H.},
+  title   = {Statistics of natural reverberation enable perceptual separation of sound and space},
+  journal = {Proceedings of the National Academy of Sciences},
+  volume  = {113},
+  number  = {48},
+  year    = {2016},
+  doi     = {10.1073/pnas.1612524113}
+}
+
+@article{szoke2019but,
+  author  = {Sz{\"o}ke, Igor and Sk{\'a}cel, Miroslav and Mo{\v{s}}ner, Ladislav and Paliesek, Jakub and {\v{C}}ernock{\'y}, Jan},
+  title   = {Building and Evaluation of a Real Room Impulse Response Dataset},
+  journal = {IEEE Journal of Selected Topics in Signal Processing},
+  year    = {2019},
+  doi     = {10.1109/JSTSP.2019.2917582},
+  note    = {Database licence CC-BY 4.0 per \url{https://speech.fit.vut.cz/software/but-speech-fit-reverb-database}}
+}
+
+@inproceedings{scheibler2018pyroomacoustics,
+  author    = {Scheibler, Robin and Bezzam, Eric and Dokmani{\'c}, Ivan},
+  title     = {Pyroomacoustics: A {Python} package for audio room simulations and array processing algorithms},
+  booktitle = {Proc. IEEE ICASSP},
+  address   = {Calgary},
+  year      = {2018},
+  note      = {arXiv:1710.04196}
+}
+
+@misc{aubellhop,
+  title        = {aubellhop 0.2.1: {Python} interface to the {Bellhop} ray/beam tracer},
+  howpublished = {\url{https://pypi.org/project/aubellhop/}},
+  note         = {Windows wheel with \texttt{bellhop.exe}; used in D1--D4. Opened 30 Nov 2026}
+}
+
+@misc{noisex,
+  author       = {{Signal Processing Information Base}},
+  title        = {Noise data ({NOISE-ROM-0}, copyright {TNO}, 1990)},
+  howpublished = {\url{https://spib.linse.ufsc.br/noise.html}},
+  note         = {No licence text; used locally only. Opened 28 Nov 2026}
+}
+
+@techreport{nist80038d,
+  author      = {Dworkin, Morris},
+  title       = {Recommendation for Block Cipher Modes of Operation: {Galois/Counter Mode (GCM)} and {GMAC}},
+  institution = {NIST},
+  number      = {SP 800-38D},
+  year        = {2007},
+  note        = {Opened and quoted in E1, 30 Nov 2026}
+}
+
+@misc{whoitu2019,
+  author       = {{WHO and ITU}},
+  title        = {Safe listening devices and systems: a {WHO-ITU} standard},
+  year         = {2019},
+  howpublished = {\url{https://www.who.int/publications/i/item/9789241515276}},
+  note         = {Opened 30 Nov 2026}
+}
+
+@article{kerckhoffs1883,
+  author  = {Kerckhoffs, Auguste},
+  title   = {La cryptographie militaire},
+  journal = {Journal des sciences militaires},
+  volume  = {IX},
+  pages   = {5--38, 161--191},
+  year    = {1883},
+  note    = {Part I, section II, item 2, read at https://www.petitcolas.net/kerckhoffs/ (A4, 28 Nov 2026)}
+}
+
+@misc{adlreports,
+  author       = {Mittal, Rhydham},
+  title        = {Acoustic Data Link: technical reports {B1--B4, C1--C4, D1--D5, E1}, result files and code},
+  year         = {2026},
+  howpublished = {Supplementary material, to be released with the code at publication},
+  note         = {Each number in the paper is traced to a result JSON file by docs/results/make_synthesis.py}
+}

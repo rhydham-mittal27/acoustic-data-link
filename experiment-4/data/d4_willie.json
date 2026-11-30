@@ -1,0 +1,149 @@
+{
+ "willie_depth_fraction": 0.8,
+ "channels": [
+  {
+   "id": "D20-iso-sand-0.5km-janus",
+   "willie_depth_m": 16.0,
+   "n_arrivals": 63,
+   "tl_db": 42.32746674249411
+  },
+  {
+   "id": "D20-iso-sand-1km-janus",
+   "willie_depth_m": 16.0,
+   "n_arrivals": 88,
+   "tl_db": 47.644517813754504
+  },
+  {
+   "id": "D20-iso-sand-2km-janus",
+   "willie_depth_m": 16.0,
+   "n_arrivals": 159,
+   "tl_db": 53.471869393147024
+  },
+  {
+   "id": "D20-iso-sand-5km-janus",
+   "willie_depth_m": 16.0,
+   "n_arrivals": 301,
+   "tl_db": 64.52745278214468
+  },
+  {
+   "id": "D20-iso-mud-0.5km-janus",
+   "willie_depth_m": 16.0,
+   "n_arrivals": 15,
+   "tl_db": 48.72734802246457
+  },
+  {
+   "id": "D20-iso-mud-1km-janus",
+   "willie_depth_m": 16.0,
+   "n_arrivals": 14,
+   "tl_db": 55.849276597252015
+  },
+  {
+   "id": "D20-iso-mud-2km-janus",
+   "willie_depth_m": 16.0,
+   "n_arrivals": 19,
+   "tl_db": 60.27693191369667
+  },
+  {
+   "id": "D20-iso-mud-5km-janus",
+   "willie_depth_m": 16.0,
+   "n_arrivals": 30,
+   "tl_db": 72.6381941446673
+  },
+  {
+   "id": "D100-iso-sand-0.5km-janus",
+   "willie_depth_m": 80.0,
+   "n_arrivals": 38,
+   "tl_db": 47.70964168923779
+  },
+  {
+   "id": "D100-iso-sand-1km-janus",
+   "willie_depth_m": 80.0,
+   "n_arrivals": 30,
+   "tl_db": 52.3019617395397
+  },
+  {
+   "id": "D100-iso-sand-2km-janus",
+   "willie_depth_m": 80.0,
+   "n_arrivals": 32,
+   "tl_db": 57.637780987987796
+  },
+  {
+   "id": "D100-iso-sand-5km-janus",
+   "willie_depth_m": 80.0,
+   "n_arrivals": 61,
+   "tl_db": 67.6722313695793
+  },
+  {
+   "id": "D100-iso-mud-0.5km-janus",
+   "willie_depth_m": 80.0,
+   "n_arrivals": 10,
+   "tl_db": 51.78852257008934
+  },
+  {
+   "id": "D100-iso-mud-1km-janus",
+   "willie_depth_m": 80.0,
+   "n_arrivals": 7,
+   "tl_db": 58.20996465494669
+  },
+  {
+   "id": "D100-iso-mud-2km-janus",
+   "willie_depth_m": 80.0,
+   "n_arrivals": 9,
+   "tl_db": 64.75010978229483
+  },
+  {
+   "id": "D100-iso-mud-5km-janus",
+   "willie_depth_m": 80.0,
+   "n_arrivals": 14,
+   "tl_db": 75.4402874370977
+  },
+  {
+   "id": "D100-summer-sand-0.5km-janus",
+   "willie_depth_m": 80.0,
+   "n_arrivals": 38,
+   "tl_db": 48.92696230050386
+  },
+  {
+   "id": "D100-summer-sand-1km-janus",
+   "willie_depth_m": 80.0,
+   "n_arrivals": 41,
+   "tl_db": 50.78217356325268
+  },
+  {
+   "id": "D100-summer-sand-2km-janus",
+   "willie_depth_m": 80.0,
+   "n_arrivals": 39,
+   "tl_db": 61.47468237491737
+  },
+  {
+   "id": "D100-summer-sand-5km-janus",
+   "willie_depth_m": 80.0,
+   "n_arrivals": 290,
+   "tl_db": 66.84785774964239
+  },
+  {
+   "id": "D100-summer-mud-0.5km-janus",
+   "willie_depth_m": 80.0,
+   "n_arrivals": 13,
+   "tl_db": 55.28472718408574
+  },
+  {
+   "id": "D100-summer-mud-1km-janus",
+   "willie_depth_m": 80.0,
+   "n_arrivals": 18,
+   "tl_db": 58.5897625706491
+  },
+  {
+   "id": "D100-summer-mud-2km-janus",
+   "willie_depth_m": 80.0,
+   "n_arrivals": 23,
+   "tl_db": 70.6794081034916
+  },
+  {
+   "id": "D100-summer-mud-5km-janus",
+   "willie_depth_m": 80.0,
+   "n_arrivals": 123,
+   "tl_db": 72.07841272694122
+  }
+ ]
+}

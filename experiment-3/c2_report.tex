@@ -1,0 +1,228 @@
+% =====================================================================
+%  Acoustic Data Link -- Experiment 3 modems and room comparison (prompt C2)
+%  Compile from experiment-3/: pdflatex c2_report.tex (twice)
+%  Numbers: report_c2.py reading data/*.json
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{steel}{HTML}{3E6D8E}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{steel}}{\thesubsection}{0.6em}{}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.4em}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Acoustic Data Link \textperiodcentered{} Experiment 3 modems (C2)}
+\rhead{\small 29 Nov 2026}
+\cfoot{\small\thepage}
+\setlength{\headheight}{13pt}
+\newcommand{\f}[1]{\texttt{\small #1}}
+\input{tables/c2_values.tex}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{navy} Spread-Spectrum Modems: AWGN Check and Room Comparison\par}
+\vspace{0.2cm}
+{\small Rhydham Mittal \textperiodcentered{} Acoustic Data Link \textperiodcentered{} prompt C2\par}
+\end{center}
+
+\section*{Result}
+\begin{itemize}
+  \item \textbf{AWGN gate: passed.} The uncoded BER of each waveform matches its theory curve
+  within 0.5 dB at BER $10^{-3}$. The gaps are W1 \awWonegap, W2 \awWtwogap{} and W3 \awWthreegap{} dB.
+  \item \textbf{Equal goodput.} All four modems carry the same 66-bit payload, at nominal
+  goodputs of \gpMfsk{} (MFSK), \gpWone{} (W1), \gpWtwo{} (W2) and \gpWthree{} (W3) b/s, all within 5\%
+  of each other. They are compared at equal $E_b/N_0$ per payload bit, i.e.\ at equal power.
+  \item \textbf{H2 verdict: \hTwoVerdict.} On the test rooms (measured IRs at 1--5 m) at the
+  pre-declared power point of $E_b/N_0=\hTwoPoint$ dB, the challenger \hTwoChallenger{} has a
+  frame error rate of \hTwoChFer\% [\hTwoChLo, \hTwoChHi], against \hTwoMfFer\%
+  [\hTwoMfLo, \hTwoMfHi] for the B3 MFSK ($n=\hTwoN$ frames each).
+  \item \textbf{The full test curves} (Figure~1 and the tables in Section~\ref{sec:rooms}):
+  \begin{itemize}
+    \item \textbf{8--20 dB:} W1 and W3 deliver more exact frames than the MFSK. At 20 dB, W3
+    reaches 56\% [52, 60] against 38\% [34, 42].
+    \item \textbf{24 dB:} W3 is still ahead (75\% [71, 78] against 66\% [62, 70]).
+    \item \textbf{28--32 dB:} the MFSK is ahead of W1 and W2 and level with W3.
+  \end{itemize}
+  At the pre-declared point the tuning tie-break chose W1, not W3. The test result for W3
+  there overlaps the MFSK's, but under the fixed rule the verdict is decided by W1.
+  \item \textbf{Test rooms are harder than tuning rooms} for every modem: no modem reaches 90\%
+  on measured test IRs at 1--5 m even at 32 dB. In B3, most test losses came from one stairway
+  room (L227).
+  \item \textbf{Speed.} All modems decode about 30 times faster than real time on the Ryzen~5
+  5500U (real-time factor 0.03).
+\end{itemize}
+
+\tableofcontents
+
+% =====================================================================
+\section{Modems}
+% =====================================================================
+The modems live in \f{experiment-3/modems/}: pure numpy/scipy, plus the B3 convolutional-code
+library (\f{scikit-commpy}). Each follows the \f{sifi\_eval} interface.
+\begin{itemize}
+  \item \textbf{W1:} DSSS with a degree-6 m-sequence ($N=63$), chip rate $R_c=2400$/s, root
+  raised cosine $\beta=1$, carrier $f_c=4$ kHz (band 1.6--6.4 kHz), differential BPSK.
+  \item \textbf{W2:} chirp BOK, up-chirp for 0 and down-chirp for 1, $T_s=25$ ms over
+  1.6--6.4 kHz, noncoherent detection.
+  \item \textbf{W3:} DSSS as W1, but the 63 chips of every bit come from a keyed generator
+  (numpy Philox). Detection is coherent maximal-ratio combining, with channel gains
+  interpolated between a start pilot and an end pilot.
+  \item \textbf{Frame (W1/W3):} 511-chip pilot, 100-chip guard, reference bit, 176 coded bits,
+  end pilot (the start pilot reversed in time). The end pilot gives the clock offset, which is
+  corrected in both chip timing and carrier phase.
+  \item \textbf{Frame (W2):} 480 ms sync chirp, 50 ms guard, 176 coded symbols.
+  \item \textbf{Coding:} 66 payload bits, CRC-16, rate-1/2 $K=7$ convolutional code with a
+  block interleaver, unquantised soft-decision Viterbi.
+\end{itemize}
+
+\textbf{Changes from the C1 design, and why:}
+\begin{itemize}
+  \item \textbf{Equal goodput.} C2 requires equal goodput with the B3 MFSK (\gpMfsk{} b/s). The
+  C1 setting ($N=127$, $R_c=2000$) would give only 5.6 b/s. The chosen setting is $N=63$ at
+  $R_c=2400$ (20 samples per chip), giving 12.9 b/s. The band widens to 1.6--6.4 kHz, which is
+  still inside the band where every measured IR in the bank is valid. BOK uses $T_s=25$ ms.
+  \item \textbf{Keyed chips} use numpy Philox rather than ChaCha20/AES, because the C2 rule is
+  ``pure numpy/scipy''. Philox is not a cryptographic generator; E1 replaces it.
+\end{itemize}
+
+\textbf{Bugs found and fixed while building the modems:}
+\begin{enumerate}
+  \item \textbf{End pilot.} It was an identical copy of the start pilot, so sync could lock
+  onto it. Fixed by reversing it in time.
+  \item \textbf{Keyed chips.} The bit index was placed in Philox's lowest counter word, so each
+  bit's stream overlapped the previous one. The unit test caught it: the variance was 75.8
+  instead of 63.
+  \item \textbf{Carrier phase.} The coherent W3 corrected the carrier phase from an integer-sample
+  clock estimate. Over long frames, a 1 ppm error rotated the phase by up to $90^\circ$. Fixed
+  with sub-sample peak refinement plus interpolation of the gains between the two pilots.
+  \item \textbf{Sync acceptance threshold.} In AWGN at $E_b/N_0=7$ dB, correctly located pilot
+  peaks fell as low as 4.6 times the median, while in pure noise the largest ratio reached 5.2.
+  A threshold of 5.5 therefore discarded correctly synchronised frames. The DSSS threshold is
+  now 4.0; the CRC rejects false syncs.
+\end{enumerate}
+
+% =====================================================================
+\section{Unit tests}
+% =====================================================================
+\f{experiment-3/tests/test\_modems.py} contains 19 tests, all passing:
+\begin{itemize}
+  \item \textbf{Zero BER without noise:} all modems, coded and uncoded, 3 random payloads each.
+  \item \textbf{Clock offset:} frames resampled by $-80$, $+40$ and $+80$ ppm decode exactly.
+  \item \textbf{Codes:} the m-sequences of degree 6, 7 and 9 have periodic autocorrelation $N$
+  at zero lag and $-1$ elsewhere. Degree-7 Gold codes have cross-correlation values in
+  $\{-1,-17,15\}$, as theory says for odd $n$. Keyed sequences for different bits have
+  cross-correlation with mean 0 and variance $N$.
+  \item \textbf{Processing gain:} measured in AWGN on W3 (chip SNR in, decision SNR out), it is
+  within 1 dB of $10\log_{10}N$.
+  \item \textbf{FEC:} four flipped coded bits are corrected, and random input is rejected by
+  the CRC.
+\end{itemize}
+
+% =====================================================================
+\section{AWGN BER against theory}
+% =====================================================================
+\begin{itemize}
+  \item \textbf{Setup:} uncoded 500-bit frames, single correlator ($L=1$). $E_b/N_0$ is per
+  data bit, computed from the transmitted data energy.
+  \item \textbf{Stopping rule:} at least 100 errors or 400\,000 bits per point.
+  \item \textbf{Sync failures} count as all bits wrong.
+\end{itemize}
+Each curve is compared with the theory for its own detector (derivations in \f{design.tex},
+Section~7): coherent BPSK for W3, DBPSK for W1, noncoherent binary orthogonal signalling for W2.
+Script: \f{awgn\_ber.py}; data: \f{data/awgn\_ber.json}.
+\begin{center}
+\includegraphics[width=0.62\linewidth]{figures/awgn_ber.pdf}\\[2pt]
+\small
+\begin{tabular}{lrrr}\toprule
+Waveform (theory) & $E_b/N_0$ at $10^{-3}$, measured & theory & gap (dB)\\\midrule
+W1 (DBPSK) & \awWonemeas & \awWoneth & \awWonegap\\
+W2 (noncoherent orthogonal) & \awWtwomeas & \awWtwoth & \awWtwogap\\
+W3 (coherent BPSK) & \awWthreemeas & \awWthreeth & \awWthreegap\\\bottomrule
+\end{tabular}
+\end{center}
+All three gaps are under 0.5 dB, so the gate is passed. An earlier run had W3 at $+0.80$ dB
+because of the sync threshold (bug 4). Per the C2 rule, it was fixed before any room was tested.
+
+% =====================================================================
+\section{Rooms}\label{sec:rooms}
+% =====================================================================
+\subsection{Design (all rules fixed in \f{rooms.py} before any room result)}
+\begin{itemize}
+  \item \textbf{Equal power.} $E_b/N_0$ per payload bit, with every overhead counted. The grid
+  is 8--32 dB in 4 dB steps. Each modem's occupied-band SNR follows from
+  $E_b/N_0=\mathrm{SNR}_\text{occ}\,BT/66$, using its own band $B$ and airtime $T$. Airtimes:
+  MFSK \airMfsk{} s, W1/W3 \airWone{} s, W2 \airWtwo{} s.
+  \item \textbf{Frames} are made and scored by \f{sifi\_eval.harness.run\_frame}. Every modem
+  sees the same noise draws.
+  \item \textbf{Tuning set:} \nTune{} IRs, the same subset as B3 (every simulated and MIT IR,
+  and every 3rd BUT IR).
+  \item \textbf{Test set:} all \nTest{} test IRs, used once. The script refuses a second run.
+  \item \textbf{RAKE fingers:} $L\in\{1,2,4,8\}$, chosen on tuning at 16 dB.
+  \item \textbf{H2 rules:} the power point, the challenger and the verdict rule are as given in
+  the Result section and in \f{rooms.py}.
+\end{itemize}
+
+\subsection{RAKE finger count (tuning, measured IRs 1--5 m, 16 dB, exact frames \%)}
+\begin{center}\small\input{tables/c2_rake.tex}\end{center}
+The chosen values are $L=$ \LWone{} (W1), \LWtwo{} (W2) and \LWthree{} (W3). The number of fingers
+hardly matters. Combining more echo paths does not help, which suggests that these frames are
+limited by echo from earlier bits spilling into later ones (inter-symbol interference). That
+explanation was not tested here.
+
+\subsection{Exact frames against power}
+\begin{center}\includegraphics[width=\linewidth]{figures/c2_rooms.pdf}\end{center}
+The figure shows measured IRs at 1--5 m, with frame-level Wilson 95\% intervals; the dotted line
+is 90\%. Each cell below gives exact frames in \% [95\% Wilson interval]. Goodput is correctly
+delivered payload bits divided by total airtime.
+
+\textbf{Tuning rooms, measured IRs 1--5 m:}
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}\input{tables/c2_tune_measured.tex}\end{center}
+\textbf{Test rooms, measured IRs 1--5 m (used once):}
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}\input{tables/c2_test_measured.tex}\end{center}
+\textbf{Test rooms, simulated rooms 1--5 m:}
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}\input{tables/c2_test_sim.tex}\end{center}
+
+\subsection{H2}
+\begin{itemize}
+  \item \textbf{H2 (charter):} ``at equal duration and power, spread spectrum with a RAKE
+  receiver gives lower BER than MFSK on measured room impulse responses.'' Equal goodput with
+  the same payload means equal frame duration, so this test matches H2's wording. It also
+  matches charter proposal P3.
+  \item \textbf{Point and challenger} (tuning): \hTwoPoint{} dB, the lowest grid point where the
+  MFSK reaches 90\% exact frames, and \hTwoChallenger, the spread-spectrum modem with the
+  lowest frame error rate there.
+  \item \textbf{Test result:} challenger frame error rate \hTwoChFer\% [\hTwoChLo, \hTwoChHi];
+  MFSK \hTwoMfFer\% [\hTwoMfLo, \hTwoMfHi]. Payload BER, with failed frames counted as all bits
+  wrong: \hTwoChBer{} against \hTwoMfBer.
+  \item \textbf{Verdict: H2 is \hTwoVerdict.}
+  \item \textbf{Why the verdict uses frame error rate:} the bits of a failed frame are not
+  independent, so a bit-level interval would overstate certainty.
+  \item \textbf{The full picture is in the curves and tables above.} The pre-declared point is
+  where the MFSK reached 90\% on the tuning rooms. The spread-spectrum advantage appears at
+  lower power (8--24 dB for W3), and disappears at high power. A future hypothesis should name
+  the power level in advance. This verdict is not changed after the fact.
+\end{itemize}
+
+\section*{Still open}
+\begin{itemize}
+  \item \textbf{Why RAKE does not help:} establish whether inter-symbol interference limits the
+  DSSS modems (for example with longer guard symbols or an equaliser), on tuning data only.
+  \item \textbf{Cryptographic keying:} W3's keyed chips need a cryptographic generator (E1).
+  \item \textbf{Near-ultrasonic variants:} not evaluated here; they need simulated rooms and C5.
+\end{itemize}
+\end{document}

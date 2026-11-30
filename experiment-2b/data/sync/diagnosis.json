@@ -1,0 +1,90 @@
+{
+ "threshold": 0.2,
+ "recreated_room_max_abs_diff_vs_saved_wav": 3.322213888168335e-05,
+ "ablation": {
+  "clean": {
+   "ncc_median": 0.9999999999999921,
+   "ncc_min": 0.9999999999999919,
+   "ncc_max": 0.9999999999999921,
+   "above_threshold": 32,
+   "n": 32,
+   "peak_offset_samples_median_abs": 0.0,
+   "peak_offset_samples_max_abs": 0,
+   "matched_filter_at_start_median": 2.6125284591320828,
+   "sqrt_window_energy_median": 2.6125284591320845
+  },
+  "noise only": {
+   "ncc_median": 0.8655349362736013,
+   "ncc_min": 0.8605445845460046,
+   "ncc_max": 0.8711311013964876,
+   "above_threshold": 32,
+   "n": 32,
+   "peak_offset_samples_median_abs": 0.0,
+   "peak_offset_samples_max_abs": 0,
+   "matched_filter_at_start_median": 2.616410735235901,
+   "sqrt_window_energy_median": 3.022017084555345
+  },
+  "reverb only": {
+   "ncc_median": 0.23887122061808702,
+   "ncc_min": 0.2388712206180867,
+   "ncc_max": 0.2388712206180873,
+   "above_threshold": 32,
+   "n": 32,
+   "peak_offset_samples_median_abs": 0.0,
+   "peak_offset_samples_max_abs": 0,
+   "matched_filter_at_start_median": 0.1791873744630988,
+   "sqrt_window_energy_median": 0.7501421644660479
+  },
+  "reverb + fading": {
+   "ncc_median": 0.2386705883503501,
+   "ncc_min": 0.23649070465193914,
+   "ncc_max": 0.24115346845448624,
+   "above_threshold": 32,
+   "n": 32,
+   "peak_offset_samples_median_abs": 0.0,
+   "peak_offset_samples_max_abs": 0,
+   "matched_filter_at_start_median": 0.12971887763835116,
+   "sqrt_window_energy_median": 0.543110380278173
+  },
+  "reverb + fading + noise (= Exp. 2 room)": {
+   "ncc_median": 0.07798074490472749,
+   "ncc_min": 0.04295426738551531,
+   "ncc_max": 0.13246667532112508,
+   "above_threshold": 0,
+   "n": 32,
+   "peak_offset_samples_median_abs": 0.0,
+   "peak_offset_samples_max_abs": 4007,
+   "matched_filter_at_start_median": 0.12645760592732355,
+   "sqrt_window_energy_median": 1.6090993575896477
+  },
+  "direct path + fading + noise": {
+   "ncc_median": 0.7800723041246593,
+   "ncc_min": 0.3309915432258379,
+   "ncc_max": 0.8665036121001324,
+   "above_threshold": 32,
+   "n": 32,
+   "peak_offset_samples_median_abs": 0.0,
+   "peak_offset_samples_max_abs": 0,
+   "matched_filter_at_start_median": 1.885096527227442,
+   "sqrt_window_energy_median": 2.416398118682366
+  }
+ },
+ "block_maxima": {
+  "room_at_chirps": {
+   "n": 20,
+   "max": 0.13247740505554573
+  },
+  "room_elsewhere": {
+   "n": 370,
+   "max": 0.08481127380225535,
+   "p99": 0.07532479877024405
+  },
+  "white_noise": {
+   "minutes": 10,
+   "sigma": 0.02,
+   "n": 3514,
+   "max": 0.07046735690051084,
+   "median": 0.04848369414570652
+  }
+ }
+}

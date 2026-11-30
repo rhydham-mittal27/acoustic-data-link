@@ -1,0 +1,235 @@
+% =====================================================================
+%  F3: three reviews of docs/paper/sifi_paper.tex, response, fix list and change log.
+%  Line numbers refer to sifi_paper.tex at commit 44ffcf3 (before any fix in this document).
+%  Compile from docs/paper/: pdflatex review_f3.tex (twice)
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{steel}{HTML}{3E6D8E}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{steel}}{\thesubsection}{0.6em}{}
+\setlist{itemsep=2pt,topsep=2pt,parsep=0pt,leftmargin=1.6em}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Acoustic Data Link \textperiodcentered{} Internal review (F3)}
+\rhead{\small 30 Nov 2026}
+\cfoot{\small\thepage}
+\setlength{\headheight}{13pt}
+\newcommand{\R}{\raggedright\arraybackslash\hspace{0pt}}
+\newcommand{\Lr}[1]{\textbf{L#1}}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{navy} Internal Review of the Paper Draft\par}
+\vspace{0.2cm}
+{\small Three simulated reviewers, response and fix list \textperiodcentered{} prompt F3\par}
+\end{center}
+
+\textbf{What this is.} An adversarial self-review of \texttt{docs/paper/sifi\_paper.tex} (draft at commit 44ffcf3),
+written as three reviewers for WUWNet or IEEE OCEANS would write it. \Lr{n} is a line of that file; Fig.~1--4 and
+Table~I are the paper's. Each criticism has an ID (R1.1, \dots) used in the response and in the fix list. The facts behind
+each criticism were checked in the repository (path given where it matters).
+
+% =====================================================================
+\section{Reviewer 1: communications theory}
+\textbf{Summary.} A careful, honest comparison with pre-declared rules and intervals. The weaknesses are in how ``equal
+power'' is defined across modems and noise types, how the operating point was chosen, and Doppler.
+\begin{enumerate}[label=R1.\arabic*]
+  \item \textbf{The noise model behind Fig.~1 is mis-described.} \Lr{110} says ``Noise: room recordings''. The reliability
+  runs (C2) add white Gaussian noise scaled to each modem's occupied-band SNR (\texttt{sifi\_eval/harness.py},
+  \texttt{noise\_sigma\_for}); room recordings were used only for detection (C3). Readers will assume Fig.~1 includes real
+  room noise.
+  \item \textbf{$E_b/N_0$ is not defined in the paper.} \Lr{93} and the Fig.~1 axis use ``$E_b/N_0$ per payload bit'' without
+  saying that $E_b/N_0=\mathrm{SNR}_\text{occ}BT/66$ in each modem's own band $B$ and airtime $T$, with every overhead counted.
+  The charter's metric rule also asks for results against SNR in the occupied band, which the paper never shows.
+  \item \textbf{The operating point favours the baseline.} \Lr{130}: the H2 point (28\,dB) is where \emph{MFSK} reached 90\% on
+  the tuning rooms. Choosing the point from one competitor's curve biases the test toward it; Fig.~1 shows spread spectrum
+  ahead at 8--24\,dB. The paper should state this plainly.
+  \item \textbf{H2 asks for a RAKE receiver, but the challenger has none.} \Lr{97} gives W1 ``one correlator'' ($L=1$); \Lr{144}
+  and the H2 wording test ``spread spectrum with a RAKE receiver''. The verdict is about W1 without RAKE.
+  \item \textbf{The difference intervals ignore pairing.} \Lr{119}: all modems see the same impulse responses and noise draws, so
+  a paired analysis (e.g.\ McNemar on frame outcomes) is the natural test; the unpaired square-and-add interval is conservative.
+  \item \textbf{The Watermark noise is not Watermark's.} \Lr{118} presents NOF1/NCS1 results without saying that the noise was
+  added outside Watermark, following \texttt{sfetch}'s definition (D5 report). Watermark's rules require this to be stated.
+  \item \textbf{Doppler and frame length confound the underwater comparison.} \Lr{197}--\Lr{202}: the JANUS-like frame lasts 1.1\,s
+  and W2's about 4.9\,s; neither receiver tracks Doppler. The NCS1 failure may be a frame-length effect as much as a waveform
+  effect; the text attributes it only to W2's receiver.
+  \item \textbf{Minor.} \Lr{176}: give the corrected gain explicitly ($10\log_{10}(B/R_b)$). \Lr{117}: ``two depths'' omits the
+  summer thermocline profile used in D2.
+\end{enumerate}
+\textbf{Scores (1--5):} originality 3, technical quality 3, clarity 4, relevance to WUWNet/OCEANS 2.
+\textbf{Recommendation:} major revision.
+
+% =====================================================================
+\section{Reviewer 2: security}
+\textbf{Summary.} The negative detectability result is valuable and honestly reported. Some claims generalise beyond what
+was tested, and parts of the threat model are not visible in the paper.
+\begin{enumerate}[label=R2.\arabic*]
+  \item \textbf{A promised result is missing.} \Lr{207} says ``results are also given against SNR at Willie'', but no figure or
+  table in the paper shows $P_D$ against SNR at Willie; Fig.~2 uses Bob's $E_b/N_0$ axis.
+  \item \textbf{False-alarm rates rest on two rooms.} \Lr{159}--\Lr{160} report realised $P_{FA}$ on 3000 test windows, but these
+  come from only two rooms (\Lr{206}) and overlapping windows from the same recordings are not independent; the stated
+  rates look more precise than they are.
+  \item \textbf{``None of the links is covert'' is too general.} \Lr{29} and \Lr{54}: the result holds for these detectors, 12\,s
+  windows, two test rooms and no path loss. A Willie farther away, or a waveform without carrier or chip-rate lines, is
+  not covered. The negative claim needs the same care as a positive one.
+  \item \textbf{The security layer's cost is hidden.} \Lr{87}--\Lr{88} mention AES-GCM but not that a 64-bit secured frame leaves
+  16 of the 66 payload bits for the message (E1). A reader comparing goodputs needs this.
+  \item \textbf{Strength of the detector.} The CNN is small (\Lr{112}) and trained on transmissions under other keys; that is a
+  realistic Willie, and since it already wins, a stronger one would only reinforce the result. No change needed beyond
+  saying so; the ideal-radiometer bound from C1 could be cited as the upper limit.
+  \item \textbf{Jammer and Willie are separate.} \Lr{86}--\Lr{87}: a jammer that also listens, or a Willie helped by jamming, is out
+  of scope; this should appear in the limitations.
+\end{enumerate}
+\textbf{Scores (1--5):} originality 3, technical quality 3, clarity 4, relevance 2 (in-air security fits WUWNet/OCEANS poorly).
+\textbf{Recommendation:} minor-to-major revision.
+
+% =====================================================================
+\section{Reviewer 3: experimental practice}
+\textbf{Summary.} Unusually transparent about protocol and deviations, but the title promises commodity devices and the
+paper has no real-hardware result.
+\begin{enumerate}[label=R3.\arabic*]
+  \item \textbf{The title overclaims.} The title says ``on Commodity Devices'', yet \Lr{183}--\Lr{187} state that nothing was
+  transmitted on a real device. Until C5 runs, the title should say what was tested: measured room responses.
+  \item \textbf{Room diversity and clustering.} \Lr{127}: 570 frames per point, but from few rooms (one stairway produced 57 of
+  64 H1 failures, \Lr{134}). Frames from one room are correlated, so Wilson intervals that treat frames as independent
+  (\Lr{119}) are too narrow. A room-level (cluster) bootstrap is needed.
+  \item \textbf{The simulation-to-real gap is under-listed.} \Lr{206} names the device response only. Missing: sample-rate offset
+  between devices (matters for long DSSS frames), automatic gain control and audio processing, loudspeaker
+  non-linearity, motion, and path loss to Willie.
+  \item \textbf{Real-hardware sample size.} The C5 plan (\Lr{184}) is one room, six placements, one laptop and one phone. Even when
+  run, it is a demonstration, not a statistical result; the paper should say so in advance.
+  \item \textbf{Fig.~3 has no uncertainty.} \Lr{171}: the jamming margins are interpolated JSR values with no interval.
+  \item \textbf{Fig.~4 pools away the range.} \Lr{192}: pooling over 24 channels and four ranges hides how each waveform degrades
+  with range, which is what RQ5 asks.
+\end{enumerate}
+\textbf{Scores (1--5):} originality 3, technical quality 2, clarity 4, relevance 2.
+\textbf{Recommendation:} major revision; resubmit after C5.
+
+\textbf{Overall (as a WUWNet or OCEANS committee would see it):} weak reject in the current form, mainly because the
+in-air focus fits these venues only through the underwater section, and because the title promises hardware results that do
+not exist yet. With the text fixes below and C5, a major-revision outcome is realistic; for WUWNet the underwater part
+(Watermark) would need to be the centre of the paper.
+
+% =====================================================================
+\section{Response to the reviewers}
+\begin{longtable}{>{\R}p{1.1cm}>{\R}p{9.6cm}>{\R}p{5.2cm}}
+\toprule\textbf{ID} & \textbf{Response} & \textbf{Action}\\\midrule\endhead
+R1.1 & Agreed; it is an error in the draft. & Fixed: T4\\
+R1.2 & Agreed. & Fixed: T5\\
+R1.3 & Agreed. The point was fixed before the test, but from the baseline's tuning curve. & Fixed: T6 (stated); X2 adds
+a paired test\\
+R1.4 & Agreed. W1 with $L=1$ was the best spread-spectrum modem on tuning rooms; the verdict is now worded for it. & Fixed:
+T7\\
+R1.5 & Agreed; the paired test needs the stored frame outcomes only. & New analysis X2\\
+R1.6 & Agreed; required by Watermark's rules. & Fixed: T3\\
+R1.7 & Partly agreed: the JANUS-like baseline has no Doppler tracking either; frame length is now named as a cause. &
+Fixed: T11; X8, X9\\
+R1.8 & Agreed. & Fixed: T15\\
+R2.1 & Agreed: the data exist (C3) but are not in the paper. & Fixed: T8 (pointer); X3 (figure)\\
+R2.2 & Agreed. & Fixed: T13; X1, X5\\
+R2.3 & Agreed. & Fixed: T2\\
+R2.4 & Agreed. & Fixed: T10\\
+R2.5 & Agreed; one sentence. & Fixed: T14\\
+R2.6 & Agreed. & Fixed: T12\\
+R3.1 & Agreed. & Fixed: T1\\
+R3.2 & Agreed. & Fixed: T9 (stated); X1 (bootstrap)\\
+R3.3 & Agreed. & Fixed: T12; X6\\
+R3.4 & Agreed. & Fixed: T16\\
+R3.5 & Agreed; intervals need a bootstrap over rooms. & Fixed: T9 (stated); X1\\
+R3.6 & Agreed; the range-resolved results exist (D4). & Fixed: T17 (pointer); X11\\
+\bottomrule
+\end{longtable}
+
+% =====================================================================
+\section{Fix list, ordered by value per hour}
+\textbf{Value} is the reviewer impact on a 1--5 scale (5 = changes a verdict's credibility or removes an error);
+\textbf{hours} are the author's estimate. Text fixes T1--T17 need no new data and are applied now
+(Section~\ref{sec:log}).
+
+\subsection{Text fixes (applied)}
+\begin{longtable}{>{\R}p{0.8cm}>{\R}p{8.8cm}>{\R}p{1.2cm}>{\R}p{1.0cm}>{\R}p{1.3cm}>{\R}p{1.4cm}}
+\toprule\textbf{ID} & \textbf{Fix} & \textbf{From} & \textbf{Value} & \textbf{Hours} & \textbf{Value/h}\\\midrule\endhead
+T1 & Title: ``in Measured Rooms'' instead of ``on Commodity Devices'' until C5 & R3.1 & 5 & 0.05 & 100\\
+T2 & Abstract and contribution 1: limit ``not covert'' to these detectors, windows and rooms & R2.3 & 5 & 0.1 & 50\\
+T3 & State that Watermark noise was added following \texttt{sfetch}'s definition, outside Watermark & R1.6 & 5 & 0.1 & 50\\
+T4 & Reliability uses white Gaussian noise; detection uses room recordings & R1.1 & 5 & 0.1 & 50\\
+T5 & Define $E_b/N_0=\mathrm{SNR}_\text{occ}BT/66$ & R1.2 & 4 & 0.1 & 40\\
+T6 & Say the H2 point came from MFSK's tuning curve & R1.3 & 4 & 0.1 & 40\\
+T7 & H2 verdict concerns W1 without RAKE & R1.4 & 4 & 0.1 & 40\\
+T8 & Replace the unshown ``against SNR at Willie'' claim with a pointer to the supplementary results & R2.1 & 3 & 0.1 & 30\\
+T9 & Intervals treat frames as independent; room clustering makes them optimistic & R3.2, R3.5 & 4 & 0.15 & 27\\
+T10 & Security cost: 16 of 66 payload bits remain & R2.4 & 2 & 0.1 & 20\\
+T11 & Underwater: frame length and absent Doppler tracking in both receivers & R1.7 & 3 & 0.15 & 20\\
+T12 & Limitations: sample-rate offset, AGC, loudspeaker non-linearity, motion, cooperating jammer & R3.3, R2.6 & 3 & 0.15 & 20\\
+T13 & Realised $P_{FA}$ from two rooms, overlapping windows & R2.2 & 3 & 0.15 & 20\\
+T14 & A stronger Willie could only reinforce the negative result & R2.5 & 2 & 0.1 & 20\\
+T15 & Corrected processing gain written out; thermocline profile named & R1.8 & 1 & 0.1 & 10\\
+T16 & C5 is a demonstration, not a statistical result & R3.4 & 2 & 0.1 & 20\\
+T17 & Fig.~4: range-resolved results are in the supplementary material & R3.6 & 1 & 0.05 & 20\\
+\bottomrule
+\end{longtable}
+
+\subsection{Fixes that need new analysis or experiments (not done; listed with cost)}
+\begin{longtable}{>{\R}p{0.8cm}>{\R}p{8.4cm}>{\R}p{1.4cm}>{\R}p{1.0cm}>{\R}p{1.3cm}>{\R}p{1.4cm}}
+\toprule\textbf{ID} & \textbf{Work} & \textbf{From} & \textbf{Value} & \textbf{Hours} & \textbf{Value/h}\\\midrule\endhead
+X2 & Paired McNemar test for H2 from stored frame outcomes & R1.5, R1.3 & 3 & 1 & 3.0\\
+X3 & Figure: $P_D$ against SNR at Willie (data in C3) & R2.1 & 3 & 1.5 & 2.0\\
+X11 & Range-resolved underwater figure from D4 data & R3.6 & 2 & 1 & 2.0\\
+X1 & Room-level (cluster) bootstrap intervals for H1--H3 and Fig.~3, from stored rows & R3.2, R3.5, R2.2 & 5 & 3 & 1.7\\
+X4 & C5 real hardware (author, 7 Dec 2026), analysis and paper section & R3.1, R3.4 & 5 & 8 & 0.6\\
+X5 & Silence recordings in more rooms; re-run the C3 test windows & R2.2, R3.2 & 4 & 7 & 0.6\\
+X6 & Simulate sample-rate offset ($\pm$50 ppm), AGC and codec on C2/C3 & R3.3 & 3 & 6 & 0.5\\
+X9 & Underwater comparison at equal airtime & R1.7 & 2 & 5 & 0.4\\
+X10 & Stronger Willie: 10-frame windows and a benign-audio $H_0$ (threat model T3) & R2.5 & 2 & 6 & 0.3\\
+X8 & Doppler- and channel-tracking W2 receiver, re-run on Watermark & R1.7 & 3 & 14 & 0.2\\
+X7 & W1 with RAKE $L>1$ on fresh test rooms (the used test set may not be reused) & R1.4 & 2 & 10 & 0.2\\
+\bottomrule
+\end{longtable}
+\textbf{Rule kept:} no fix re-uses a test set. X7 needs rooms that were never used, and X1--X3 and X11 only re-analyse stored
+results.
+
+% =====================================================================
+\section{Change log of the paper}\label{sec:log}
+Every edit to \texttt{sifi\_paper.tex} made for this review is listed; nothing else was changed. Line numbers are those of
+commit 44ffcf3.
+\begin{longtable}{>{\R}p{0.8cm}>{\R}p{1.2cm}>{\R}p{13.6cm}}
+\toprule\textbf{Fix} & \textbf{Lines} & \textbf{Change}\\\midrule\endhead
+T1 & title & ``\dots on Commodity Devices: \dots in Real Rooms'' $\to$ ``Noise-Like Acoustic Links in Measured Rooms:
+Reliability, Detectability and Jamming''.\\
+T2 & 28--29, 54 & ``so none of the links is covert in these rooms'' $\to$ ``so none of the links is covert against these
+detectors in the tested rooms''; contribution 1 qualified the same way.\\
+T3 & 118 & Added: noise for Watermark channels follows \texttt{sfetch}'s definition but was added outside Watermark, so these
+are not official Watermark results.\\
+T4 & 110 & ``Noise: room recordings, and NOISEX-92 for jamming'' $\to$ reliability with white Gaussian noise in each modem's
+occupied band; detection with room recordings; NOISEX-92 for jamming.\\
+T5 & 93 & Added the definition $E_b/N_0=\mathrm{SNR}_\text{occ}BT/66$.\\
+T6 & 130 & Added: the point was taken from MFSK's tuning curve, which favours the baseline.\\
+T7 & 144 & H2 row: ``(W1, one correlator)'' added.\\
+T8 & 207 & ``which is why results are also given against SNR at Willie'' $\to$ ``results against SNR at Willie are in the
+supplementary material''.\\
+T9 & 119 & Added: intervals treat frames as independent; frames from one room are correlated, so intervals are optimistic.\\
+T10 & 88 & Added: a secured 64-bit frame leaves 16 of the 66 payload bits for the message.\\
+T11 & 202 & Added: the baseline's frames are 1.1\,s against about 4.9\,s, and neither receiver tracks Doppler.\\
+T12 & 206--211 & Limitations extended: sample-rate offset, AGC and audio processing, loudspeaker non-linearity, motion; jammer and
+Willie do not cooperate.\\
+T13 & 160 & Added: realised false-alarm rates come from two rooms.\\
+T14 & 162 & Added: a stronger detector could only reinforce this result.\\
+T15 & 117, 176 & ``two depths'' $\to$ ``two depths and a summer thermocline''; gain written as $10\log_{10}(B/R_b)$.\\
+T16 & 187 & Added: C5 will be a single-room demonstration, not a statistical test.\\
+T17 & 192 & Fig.~4 caption: range-resolved results in the supplementary material.\\
+\bottomrule
+\end{longtable}
+\end{document}

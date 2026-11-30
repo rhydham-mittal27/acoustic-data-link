@@ -1,0 +1,218 @@
+% =====================================================================
+%  Acoustic Data Link -- Experiment 4 underwater channel scenarios (prompt D2)
+%  Compile from experiment-4/: pdflatex d2_report.tex (twice)
+%  Numbers: d2_scenarios.py -> data/d2_scenarios.json, tables/d2_*.tex
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs,array,longtable}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{steel}{HTML}{3E6D8E}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{steel}}{\thesubsection}{0.6em}{}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.4em}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Acoustic Data Link \textperiodcentered{} Underwater scenarios (D2)}
+\rhead{\small 30 Nov 2026}
+\cfoot{\small\thepage}
+\setlength{\headheight}{13pt}
+\DeclareUrlCommand\f{\def\UrlFont{\ttfamily\small}}
+\renewcommand{\cite}[1]{[\textsf{#1}]}
+\input{tables/d2_values.tex}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{navy} Shallow-Water Scenarios and Channels for Experiment 4\par}
+\vspace{0.2cm}
+{\small Rhydham Mittal \textperiodcentered{} Acoustic Data Link \textperiodcentered{} prompt D2 \textperiodcentered{} simulation only\par}
+\end{center}
+
+\section*{Summary}
+\begin{itemize}
+  \item \textbf{\dTwoN{} channels:} 3 environments (20\,m isovelocity, 100\,m isovelocity, 100\,m with a
+  measured summer thermocline) $\times$ 2 seabeds (sand, mud) $\times$ 4 ranges (0.5, 1, 2, 5\,km)
+  $\times$ 2 bands (JANUS-like 9.44--13.6\,kHz and a band of the same width at 25\,kHz).
+  \item \textbf{Every physical parameter is cited} from a source read in this session
+  (Table~\ref{tab:sources}); design choices are marked as such.
+  \item Bellhop (D1) computes the arrivals; \textbf{Thorp absorption is applied per path and per
+  frequency}; the seabed parameters Bellhop actually read are checked in its input file on every run.
+  \item \textbf{Thorp at 11.52\,kHz: \dTwoThorp\,dB/km}, printed by the script and checked by hand
+  (Section~\ref{sec:thorp}).
+  \item \textbf{Static channel:} no Doppler and no time variation (Section~\ref{sec:static}).
+\end{itemize}
+
+\section{Sources}\label{tab:sources}
+\begin{tabular}{@{}p{1.6cm}p{6.4cm}p{8.4cm}@{}}
+\toprule
+Key & Source & Used for\\
+\midrule
+\cite{WOA23-T} & Locarnini et al.\ (2023), \emph{World Ocean Atlas 2023, Vol.\ 1: Temperature}, NOAA Atlas
+NESDIS 89, doi:10.25923/54bh-1613 & August in-situ temperature, 0.25$^\circ$ grid, read from NOAA NCEI's
+OPeNDAP server (variable \f{t_an}).\\
+\cite{WOA23-S} & Reagan et al.\ (2023), \emph{World Ocean Atlas 2023, Vol.\ 2: Salinity}, NOAA Atlas NESDIS 90,
+doi:10.25923/70qt-9574 & August practical salinity, same cell (\f{s_an}).\\
+\cite{TEOS-10} & IOC, SCOR and IAPSO (2010), \emph{The international thermodynamic equation of seawater
+-- 2010}, Manuals and Guides No.\ 56; open implementation \f{gsw} 3.6.23 & Sound speed from temperature,
+salinity and pressure (\f{sound_speed}, \f{SA_from_SP}, \f{CT_from_t}, \f{p_from_z}).\\
+\cite{Snellen} & M.\ Snellen, TU Delft OpenCourseWare reader, ch.\ 4 ``Seafloor mapping -- modelling --
+interaction of sound with the seafloor'', Table 1 (geo-acoustic parameters of unconsolidated
+sediments) & Sand: ``fine sand'' row. Mud: ``clay'' row.\\
+\cite{Lucani} & D.\ E.\ Lucani, M.\ Stojanovic, M.\ M\'edard, arXiv:0801.0426 (2008) (library S6) & Thorp's
+formula, Eq.\ (2); ambient noise, Eqs.\ (4)--(8), which it takes from M.\ Stojanovic, Proc.\
+WUWnet'06, pp.\ 41--47; $s=0.5$, $w=0$ as in its Fig.\ 2.\\
+\cite{JANUS} & Prompt-library fact sheet (Potter et al.) & Band 9.44--13.6\,kHz, centre 11.52\,kHz.\\
+\bottomrule
+\end{tabular}
+
+\section{Scenarios}
+\subsection{Water column}
+\begin{itemize}
+  \item \textbf{Summer profile:} the WOA23 August climatology at the grid cell \dTwoLat$^\circ$N,
+  \dTwoLon$^\circ$W on the New Jersey shelf \cite{WOA23-T,WOA23-S}; the cell's data end at 100\,m, so the
+  site is 100\,m deep. Sound speed from TEOS-10 \cite{TEOS-10}: \dTwoCmax\,m/s at the surface, a minimum of
+  \dTwoCmin\,m/s near 50\,m, below a thermocline at about 10--40\,m.
+  \item \textbf{Isovelocity:} the depth average of the same profile, \dTwoCmean\,m/s.
+  \item \textbf{Depths:} 20\,m and 100\,m (design choice within the prompt's 20--100\,m). The summer profile
+  is used only at its own 100\,m depth; cutting it to 20\,m would invent a water column.
+  \item \textbf{Source and receiver:} both at mid-depth (design choice).
+\end{itemize}
+\begin{center}\includegraphics[width=0.92\linewidth]{figures/d2_profiles.pdf}\end{center}
+
+\subsection{Seabed \cite{Snellen}}
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Seabed & Table row & Density (g/cm$^3$) & Sound speed (m/s) & Attenuation (dB/$\lambda$)\\
+\midrule
+sand & fine sand & 1.95 & 1725 & 0.80\\
+mud & clay & 1.2 & 1470 & 0.08\\
+\bottomrule
+\end{tabular}
+\end{center}
+A fluid half-space (shear neglected, as in the source's reflection figure). The clay is slower than
+the water, so it has no critical angle and no total reflection; the sand reflects totally below its
+critical grazing angle. The reader does not name the primary source of its table; this is a limit
+of the citation (Section~\ref{sec:limits}).
+
+\subsection{Bands and ranges}
+JANUS-like band 9.44--13.6\,kHz \cite{JANUS}; higher band 22.92--27.08\,kHz (design choice: the same
+4.16\,kHz width, centred at 25\,kHz, so the two bands differ only in frequency). Ranges 0.5, 1, 2, 5\,km.
+
+\section{Method}
+\begin{enumerate}
+  \item \textbf{Arrivals:} Bellhop (aubellhop 0.2.1, D1), Gaussian beams, arrivals mode, at the band centre.
+  Ray geometry does not depend on frequency, and a seabed attenuation given in dB per wavelength gives a
+  frequency-independent reflection coefficient, so one run per band serves the whole band.
+  \item \textbf{Seabed check:} on every run the script reads Bellhop's input file and asserts the
+  attenuation units (\texttt{W}, dB per wavelength) and the seabed speed, density and attenuation. D1
+  found that aubellhop otherwise writes a silent default absorption.
+  \item \textbf{Absorption:} Bellhop's volume attenuation is off. Thorp's formula \cite{Lucani} is applied to
+  each arrival $i$ at each frequency: $a_i(f) = a_i\,10^{-\alpha(f) L_i/20}$, with $\alpha$ in dB/km and $L_i$
+  the path length in km. Across the JANUS band $\alpha$ runs from \dTwoThJlo{} to \dTwoThJhi\,dB/km, across
+  the higher band from \dTwoThHlo{} to \dTwoThHhi\,dB/km, so the frequency dependence matters at 5\,km.
+  \item \textbf{Path length:} $L_i = \bar c\,\tau_i$ with $\bar c$ the depth-mean sound speed. In the summer
+  profile the local speed differs from $\bar c$ by at most \dTwoCerr\%, so the absorption error is at most
+  \dTwoAbsErr\,dB (at 5\,km, top of the higher band).
+  \item \textbf{Channel:} $H(f) = \sum_i a_i(f)\,e^{-j2\pi f(\tau_i-\tau_0)}$ on a frequency grid fine enough
+  that its time window covers every arrival. Saved per scenario (\f{data/d2_channels.npz}): delays,
+  complex amplitudes, path lengths, $H(f)$ and the complex-baseband impulse response, for D3 and D4.
+\end{enumerate}
+
+\section{Thorp's formula at 11.52 kHz}\label{sec:thorp}
+\[ 10\log a(f) = \frac{0.11f^2}{1+f^2}+\frac{44f^2}{4100+f^2}+2.75\cdot10^{-4}f^2+0.003
+\quad\text{(dB/km, $f$ in kHz) \cite{Lucani}} \]
+By hand, with $f = 11.52$ and $f^2 = 132.7104$:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Term & Arithmetic & Value\\
+\midrule
+$0.11f^2/(1+f^2)$ & $14.598144 / 133.7104$ & 0.109177\\
+$44f^2/(4100+f^2)$ & $5839.2576 / 4232.7104$ & 1.379555\\
+$2.75\cdot10^{-4}f^2$ & $2.75\cdot10^{-4}\times132.7104$ & 0.036495\\
+constant & & 0.003000\\
+\midrule
+\textbf{Sum} & & \textbf{1.528227\,dB/km}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script prints \texttt{Thorp at 11.52 kHz: 1.528228 dB/km}; the hand value agrees to the sixth decimal
+(rounding). Over 5\,km this is 7.6\,dB of absorption at the JANUS centre, against \dTwoThHc\,dB/km
+(30.5\,dB over 5\,km) at 25\,kHz.
+
+\section{Ambient noise}
+Wenz-type model of \cite{Lucani}, Eqs.\ (4)--(8), power spectral densities in dB re 1\,\textmu Pa$^2$/Hz, $f$ in kHz:
+\begin{align*}
+10\log N_t &= 17 - 30\log f, &
+10\log N_s &= 40 + 20(s-0.5) + 26\log f - 60\log(f+0.03),\\
+10\log N_w &= 50 + 7.5\,w^{1/2} + 20\log f - 40\log(f+0.4), &
+10\log N_{th} &= -15 + 20\log f,
+\end{align*}
+$N = N_t+N_s+N_w+N_{th}$ (the paper prints them as $\log N = 1.7 - 3\log f$ etc.; multiplied by 10 here).
+Shipping activity $s=0.5$ and wind speed $w=0$\,m/s are the values of its Fig.\ 2; $w=10$\,m/s is added as a
+windy case (design choice). At the band centres: \dTwoNJanusWzero\,dB ($w=0$) and \dTwoNJanusWten\,dB
+($w=10$) at 11.52\,kHz; \dTwoNHighWzero{} and \dTwoNHighWten\,dB at 25\,kHz. Recorded ship noise
+(ShipsEar, DeepShip) was not used: its licences were not checked here, and the model suffices for D4.
+\begin{center}\includegraphics[width=0.72\linewidth]{figures/d2_noise.pdf}\end{center}
+
+\section{Time variation: static channel}\label{sec:static}
+\textbf{All channels here are static}: no Doppler from platform or water motion, no moving surface,
+no internal waves. This is a stated limitation. Real shallow-water channels vary in time, and a summer
+thermocline is a prime site for internal waves; results from these channels are therefore upper
+bounds on what a receiver without Doppler or channel tracking would achieve.
+
+\section{All scenarios}
+TL is the transmission loss at the band centre, $-10\log_{10}\sum_i|a_i|^2$ (spreading, boundary losses and
+Thorp absorption). RMS spread is the power-weighted delay spread after the first arrival.
+{\small\input{tables/d2_scenarios.tex}}
+
+\section{Impulse responses}
+\begin{center}\includegraphics[width=\linewidth]{figures/d2_irs.pdf}\end{center}
+\vspace{-6pt}
+{\small Magnitude of the complex-baseband impulse response, dB, against delay after the first arrival; blue:
+JANUS-like band, orange: 25\,kHz band. Rows: environment and seabed; columns: range. A Hann taper across
+the band is used for display only (it removes the sidelobes of a hard band edge); the time axis covers
+99\% of the energy.}
+
+\subsection*{What the channels show}
+\begin{itemize}
+  \item \textbf{Sand gives long multipath} (RMS spreads of about 7--80\,ms): every path below the critical
+  angle is totally reflected. \textbf{Mud gives short responses} (about 0.2--4\,ms): the slow clay absorbs
+  steep paths.
+  \item \textbf{The summer profile ducts the sound:} with the source at mid-depth, near the sound-speed
+  minimum, the loss at 0.5\,km is about 9\,dB lower than in the 100\,m isovelocity case. The first arrival
+  is a weak fast path through warm water; the strong ducted arrivals come later.
+  \item \textbf{The higher band loses much more at long range} through absorption (22.9--23.3\,dB more at
+  5\,km), at a noise level only about 6\,dB lower.
+\end{itemize}
+
+\section{Limits}\label{sec:limits}
+\begin{itemize}
+  \item One summer profile (one site, one month's climatology); one source/receiver geometry.
+  \item The seabed table comes from a course reader that does not name its primary source; Hamilton (1980)
+  and the APL-UW handbook could not be opened from this machine (the hosts refused automated access).
+  \item Fluid seabed without shear or layering; flat surface and seabed; range-independent.
+  \item Thorp's formula is an empirical fit to largely North Atlantic data; regional values differ by up to
+  a factor of two (library S6).
+  \item Static channel (Section~\ref{sec:static}).
+\end{itemize}
+
+\vspace{4pt}
+{\small\textbf{Reproduce} (from \f{experiment-4/}): \f{uv run python get_runtime.py} once, then
+\f{uv run python d2_scenarios.py}. The WOA23 profile is cached in \f{data/woa23_profile.json} with its
+source URLs.}
+\end{document}

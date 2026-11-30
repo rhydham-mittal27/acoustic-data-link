@@ -1,0 +1,225 @@
+% =====================================================================
+%  Acoustic Data Link (code name SiFi) -- Sync diagnosis and redesign (prompt B2)
+%  Compile from experiment-2b/: pdflatex sync_report.tex (twice)
+%  Tables come from sync/report_tables.py reading data/sync/*.json.
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{steel}{HTML}{3E6D8E}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{steel}}{\thesubsection}{0.6em}{}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.4em}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Acoustic Data Link \textperiodcentered{} Sync diagnosis (B2)}
+\rhead{\small 28--29 Nov 2026}
+\cfoot{\small\thepage}
+\setlength{\headheight}{13pt}
+\newcommand{\f}[1]{\texttt{\small #1}}
+\input{tables/sync_values.tex}
+\input{tables/sync_values2.tex}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{navy} Why the Chirp Was Never Detected in the Room, and a Fix\par}
+\vspace{0.2cm}
+{\small Rhydham Mittal \textperiodcentered{} Acoustic Data Link \textperiodcentered{} prompt B2\par}
+\end{center}
+
+\section*{Summary}
+\begin{itemize}
+  \item \textbf{Cause.} The receiver's sync statistic divides the matched-filter output by the
+  energy in the 120 ms window. In the Experiment~2 room, that window is filled with
+  reverberation and noise, while the direct-path chirp is weak. The statistic at the true chirp
+  falls to 0.04--0.13, against a fixed threshold of 0.20.
+  \item \textbf{What it is not.} Fading and smearing of the peak are \emph{not} the cause: the
+  peak stays at the correct sample.
+  \item \textbf{A lower threshold alone does not work.} A threshold set from measured noise-only
+  false alarms recovers about half the legacy-room chirps. But on signal audio it fires many
+  times per frame on the data tones (about 17 spurious events per trial).
+  \item \textbf{Chosen sync: \chosenId}, a 480 ms chirp with a CFAR statistic (correlation
+  divided by the local correlator noise level) and a threshold set from one hour of noise.
+  \begin{itemize}
+    \item False alarms: \chosenFaEvents{} events in \chosenFaHours{} hours of independent
+    noise-only audio (\chosenFaRate{} per hour).
+    \item Legacy room: see Table~\ref{tab:variants}.
+  \end{itemize}
+  \item \textbf{Remaining problem.} On the BUT rooms, every variant leaves about a quarter of
+  frames with timing off by several milliseconds. No preamble fix in this prompt removes it; it
+  is passed to B3.
+\end{itemize}
+Everything was evaluated on the \emph{tuning} rooms of the channel bank and on the legacy
+channel only. The test rooms were not used. All numbers come from \f{data/sync/*.json}.
+
+\tableofcontents
+
+% =====================================================================
+\section{Step 1: a 1:1 Python port of the page's receiver}
+% =====================================================================
+\f{sync/port.py} ports the following parts of \f{si-fi-receiver/mfsk.html} (commit 1750fe7):
+the template, \f{detectBlock} (normalised cross-correlation, 8192-sample hops), the 30 ms
+pending/finalise logic, Goertzel tone detection, the header and CRC checks, and the audio
+loop, which handles 2048-sample chunks and pauses detection while a frame is being decoded.
+Float32 buffers and double-precision sums follow the JavaScript.
+
+\f{sync/check\_port.py} runs the port on the saved WAVs from SiFi
+\f{experiment-2/wav/} and compares the results frame by frame with the page's saved results:
+\begin{center}\small\input{tables/sync_port_check.tex}\end{center}
+\begin{itemize}
+  \item \textbf{Decisions are identical:} the same frames are detected and decoded, with the
+  same text, the same spurious count, and 0/32 in the room.
+  \item \textbf{Only the reported sync value differs.} The page's value is slightly higher in
+  every frame (noise: 0.884 vs 0.866; heavy noise: 0.372 vs 0.339 for the first frame).
+  Low-pass filtering the WAV at 20 kHz before the port gives 0.370 for that heavy-noise frame.
+  So Chrome's fake-capture path probably band-limits the input. This explanation is consistent
+  with the data but not proven, and it changes no decision.
+\end{itemize}
+
+% =====================================================================
+\section{Step 2: the cause, shown}
+% =====================================================================
+\f{sync/diagnose.py} rebuilds the Experiment~2 recording and passes it through the legacy
+room channel one component at a time. The full recreation matches the saved \f{room.wav} to
+within \recreateDiff. For each of the 32 frames it measures, at the true chirp start, the
+page's statistic (NCC), its numerator (matched-filter output divided by
+$\sqrt{E_\text{template}}$) and its denominator ($\sqrt{\text{window energy}}$):
+\begin{center}\small\input{tables/sync_ablation.tex}\end{center}
+\begin{center}
+\includegraphics[width=0.82\linewidth]{figures/sync_ncc_traces.pdf}\\
+\includegraphics[width=0.82\linewidth]{figures/sync_ablation.pdf}
+\end{center}
+\textbf{Reading the figures.}
+\begin{itemize}
+  \item \textbf{Smearing --- no.} The NCC peak stays at the correct sample in every condition:
+  the median absolute offset is 0 samples.
+  \item \textbf{Fading --- no.} Adding fading to the reverberation leaves the NCC unchanged
+  (``reverb only'' vs ``reverb + fading'').
+  \item \textbf{Normalisation --- yes.} With reverberation, the matched-filter output at the
+  chirp drops by more than 20 dB. The legacy channel rescales the reverberant signal back to
+  the original peak, so the direct sound becomes small. The window energy, however, stays large
+  because it is mostly echo. Reverberation alone therefore caps the NCC near 0.24. Noise then
+  adds window energy but no correlation, which pushes the NCC down to
+  0.04--0.13.
+  \item \textbf{Threshold --- also involved.} The fixed threshold of 0.20 is above every
+  room value. It cannot simply be lowered, though. In the room recording the page's per-block
+  maximum at true chirps reaches at most \roomChirpMax{}, but elsewhere it reaches
+  \roomElseMax{}. In \noiseMinutes{} minutes of pure noise it reaches \noiseBlockMax{}. The
+  ranges overlap.
+\end{itemize}
+
+% =====================================================================
+\section{Steps 3--4: candidate fixes, one at a time}
+% =====================================================================
+\subsection{Protocol}
+\begin{itemize}
+  \item \textbf{One change at a time.} V0 is the page as it is. V1 changes only the threshold
+  rule. V2--V6 each change one thing relative to V1. V7 (round~2) changes one thing relative to
+  the best round-1 variant, V3.
+  \item \textbf{Threshold.} From 1 hour of white noise (calibration seed), set so that at most
+  one false alarm occurs in that hour. False alarms are then counted on a second, independent
+  hour. Both statistics are scale-invariant, so the noise level does not matter.
+  \item \textbf{Trials.} Every tuning IR of the bank is used: 20 simulated, 121 MIT, 775 BUT.
+  Each trial plays a previous frame, a 0.6 s pause, then the target frame
+  (\f{"HELLO WORLD"} at 30/15 ms), with white noise at broadband SNR 0, 5 and 10 dB.
+  \item \textbf{Legacy.} The Experiment~2 recording (8 speeds $\times$ 4 messages) with each
+  preamble, through the exact legacy \f{channel()}.
+  \item \textbf{Hit.} An event within $\pm$2 ms of the true start: transmit time plus the IR's
+  strongest-tap delay, fixed before any results. Events are runs of 30 ms bins above the
+  threshold.
+  \item \textbf{Spurious.} Any other event, excluding events within 20 ms of the previous
+  frame's real preamble, which are counted separately.
+\end{itemize}
+
+\subsection{Results}
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}
+\input{tables/sync_variants.tex}
+\end{center}
+\label{tab:variants}
+\begin{center}\small
+\input{tables/sync_fa.tex}
+\end{center}
+\label{tab:fa}
+$P_D$ (\%) at all three SNRs:
+\begin{center}\small\input{tables/sync_snr.tex}\end{center}
+
+\subsection{What the table shows}
+\begin{itemize}
+  \item \textbf{Threshold only (V1).} It recovers about half the legacy-room chirps and raises
+  BUT $P_D$, but it fires many times per frame on the data tones (spurious per trial). In the
+  real receiver, a spurious trigger before the preamble starts a bogus frame and blocks the
+  real one, so V1 is not usable on its own.
+  \item \textbf{CFAR normalisation (V2, V7).} It keeps the threshold's gain in $P_D$ and cuts
+  spurious triggers on signal audio by more than a factor of ten (V1 $\to$ V2, V3 $\to$ V7). It
+  does \emph{not} remove them entirely: about one per trial remains. Why CFAR behaves better
+  was not investigated.
+  \item \textbf{Longer and repeated chirps (V3, V4).} These recover the most legacy-room chirps.
+  Repeated chirps (V4) give the most spurious events of all variants. A likely cause, not
+  checked, is the side peaks between the repeats.
+  \item \textbf{Up+down chirp and PN preamble (V5, V6).} Neither helps. The PN preamble is the
+  worst calibrated variant in the legacy room.
+  \item \textbf{SNR does not matter here.} For the calibrated variants (V1--V7), $P_D$ barely
+  changes between 0 and 10 dB, so on these channels noise is not the limit
+  (Section~\ref{sec:timing}).
+\end{itemize}
+
+\subsection{The remaining BUT timing problem}\label{sec:timing}
+\f{sync/miss\_analysis.py} looks at every tuning trial for V1 and V7.
+\begin{itemize}
+  \item \textbf{V1:} \missButB{} BUT trials miss. \missButNoEventB{} of these have no event at
+  all. In \missButLateB{} the IR's strongest tap arrives more than 2 ms after its first
+  arrival. With a $\pm$20 ms tolerance the hit count would be \hitsButTwentyB.
+  \item \textbf{V7:} \missButH{} miss, \missButNoEventH{} without any event, and
+  \hitsButTwentyH{} hits at $\pm$20 ms.
+\end{itemize}
+So the preamble is found, but its timing jumps between several strong arrivals. For V1 the
+median offset of a missed trial's nearest event is about 10 ms (\f{miss\_analysis\_V1.json}). That is more than the page's 6 ms guard at the start of each tone. This is a timing
+ambiguity of measured rooms, not a detection failure. No candidate in this prompt fixes it,
+including the up+down chirp that was meant to. The pre-registered $\pm$2 ms metric was
+\emph{not} relaxed after the fact. The $\pm$20 ms numbers are reported only as an explanation.
+B3 (guard times, interleaving) has to absorb this ambiguity.
+
+% =====================================================================
+\section{Chosen sync}
+% =====================================================================
+\begin{itemize}
+  \item \textbf{Design:} \chosenId: a 480 ms linear chirp (0.9--6.9 kHz), a matched filter, and
+  CFAR normalisation, i.e.\ the correlation divided by the RMS of the correlator output over
+  $\pm$250 ms, excluding $\pm$5 ms around the lag being tested. The threshold comes from one
+  calibration hour.
+  \item \textbf{False alarms:} measured on \chosenFaHours{} independent hours of white noise:
+  \chosenFaEvents{} events (per hour: \chosenFaExtra{} on the extra hours, plus the first test
+  hour), i.e.\ \chosenFaRate{} per hour. This meets the target of 1 per hour, but single hours
+  vary from 0 to 2, so a one-hour calibration is itself noisy.
+  \item \textbf{Spurious triggers on signal audio:} about one per trial remains
+  (Table~\ref{tab:fa}). In the receiver, each one can start a bogus frame.
+  \item \textbf{Cost:} the preamble takes 360 ms more airtime per frame than the 120 ms chirp.
+  \item \textbf{Why not V3:} without CFAR it is unusable because of the spurious triggers on
+  data tones.
+\end{itemize}
+
+\section*{Still open}
+\begin{itemize}
+  \item Timing ambiguity in measured rooms (Section~\ref{sec:timing}), for B3.
+  \item About one spurious trigger per trial on signal audio for V7. Its cost in lost frames is
+  measured only once the decoder is in the loop (B3/B4).
+  \item The false-alarm rate is measured on white noise only. Ambient recordings (BUT
+  ``silence'', NOISEX, the author's own) are a harder test and are not yet run.
+  \item The browser page is unchanged: SiFi is read-only. Porting the chosen sync to
+  JavaScript is not part of this prompt.
+\end{itemize}
+\end{document}

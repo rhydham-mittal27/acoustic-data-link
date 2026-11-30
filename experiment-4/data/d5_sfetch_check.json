@@ -1,0 +1,122 @@
+[
+  {
+    "signal": "w2_bok",
+    "channel": "NOF1",
+    "packet": 1,
+    "ebn0_db": 6,
+    "record_minus_packet_s": 10,
+    "start_s": 4.8340208333333337,
+    "noise_var_measured": 448.41240772024781,
+    "noise_var_sfetch_definition": 447.4727550584625
+  },
+  {
+    "signal": "w2_bok",
+    "channel": "NOF1",
+    "packet": 1,
+    "ebn0_db": 14,
+    "record_minus_packet_s": 10,
+    "start_s": 4.8340208333333337,
+    "noise_var_measured": 71.068577241091788,
+    "noise_var_sfetch_definition": 70.919652330397668
+  },
+  {
+    "signal": "w2_bok",
+    "channel": "NOF1",
+    "packet": 50,
+    "ebn0_db": 6,
+    "record_minus_packet_s": 10,
+    "start_s": 4.9891875,
+    "noise_var_measured": 1252.1838665032085,
+    "noise_var_sfetch_definition": 1250.86657301712
+  },
+  {
+    "signal": "w2_bok",
+    "channel": "NOF1",
+    "packet": 50,
+    "ebn0_db": 14,
+    "record_minus_packet_s": 10,
+    "start_s": 4.9891875,
+    "noise_var_measured": 198.45776857305717,
+    "noise_var_sfetch_definition": 198.24899162519961
+  },
+  {
+    "signal": "w2_bok",
+    "channel": "NOF1",
+    "packet": 200,
+    "ebn0_db": 6,
+    "record_minus_packet_s": 10,
+    "start_s": 5.89525,
+    "noise_var_measured": 1119.9178835430012,
+    "noise_var_sfetch_definition": 1122.5426830179456
+  },
+  {
+    "signal": "w2_bok",
+    "channel": "NOF1",
+    "packet": 200,
+    "ebn0_db": 14,
+    "record_minus_packet_s": 10,
+    "start_s": 5.89525,
+    "noise_var_measured": 177.49502297427591,
+    "noise_var_sfetch_definition": 177.91102565621759
+  },
+  {
+    "signal": "w2_bok",
+    "channel": "NCS1",
+    "packet": 1,
+    "ebn0_db": 6,
+    "record_minus_packet_s": 10,
+    "start_s": 4.8340208333333337,
+    "noise_var_measured": 442.88079987191975,
+    "noise_var_sfetch_definition": 441.91248300113972
+  },
+  {
+    "signal": "w2_bok",
+    "channel": "NCS1",
+    "packet": 1,
+    "ebn0_db": 14,
+    "record_minus_packet_s": 10,
+    "start_s": 4.8340208333333337,
+    "noise_var_measured": 70.191876478873766,
+    "noise_var_sfetch_definition": 70.0384085972094
+  },
+  {
+    "signal": "w2_bok",
+    "channel": "NCS1",
+    "packet": 50,
+    "ebn0_db": 6,
+    "record_minus_packet_s": 10,
+    "start_s": 4.9891875,
+    "noise_var_measured": 445.6099809406262,
+    "noise_var_sfetch_definition": 445.14531597733293
+  },
+  {
+    "signal": "w2_bok",
+    "channel": "NCS1",
+    "packet": 50,
+    "ebn0_db": 14,
+    "record_minus_packet_s": 10,
+    "start_s": 4.9891875,
+    "noise_var_measured": 70.624422528552486,
+    "noise_var_sfetch_definition": 70.550778094842642
+  },
+  {
+    "signal": "w2_bok",
+    "channel": "NCS1",
+    "packet": 200,
+    "ebn0_db": 6,
+    "record_minus_packet_s": 10,
+    "start_s": 5.89525,
+    "noise_var_measured": 371.73034351288135,
+    "noise_var_sfetch_definition": 372.60661938272938
+  },
+  {
+    "signal": "w2_bok",
+    "channel": "NCS1",
+    "packet": 200,
+    "ebn0_db": 14,
+    "record_minus_packet_s": 10,
+    "start_s": 5.89525,
+    "noise_var_measured": 58.915289086479717,
+    "noise_var_sfetch_definition": 59.054169452563706
+  }
+]

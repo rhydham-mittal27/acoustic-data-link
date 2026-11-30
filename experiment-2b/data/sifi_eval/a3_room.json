@@ -1,0 +1,323 @@
+{
+ "channel": "legacy:room",
+ "detected": 0,
+ "exact": 0,
+ "exact_ci95": [
+  0.0,
+  0.1071827151
+ ],
+ "false_accepts": 0,
+ "frames": 32,
+ "harness_version": "1.0",
+ "kind": "session",
+ "modem": "exp2_browser_30/15_11ch",
+ "provenance": {
+  "git": {
+   "commit": "dc58562159b81b840991f9dce544945eb57ff5fa",
+   "dirty": false
+  },
+  "versions": {
+   "numpy": "2.5.5",
+   "playwright": "1.65.2",
+   "pyroomacoustics": "0.10.1",
+   "python": "3.14.3",
+   "reedsolo": "1.7.0",
+   "scikit-commpy": "0.8.0",
+   "scipy": "1.18.1",
+   "soundfile": "0.14.0"
+  }
+ },
+ "quantized_int16": true,
+ "rows": [
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 20,
+   "ok": false,
+   "received": "",
+   "sent": "HELLO WORLD",
+   "tone": 60
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 20,
+   "ok": false,
+   "received": "",
+   "sent": "Hello, World! 123",
+   "tone": 60
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 20,
+   "ok": false,
+   "received": "",
+   "sent": "AAAA bbbb LLLL ~~~~",
+   "tone": 60
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 20,
+   "ok": false,
+   "received": "",
+   "sent": "The quick brown fox jumps over the lazy dog.",
+   "tone": 60
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 15,
+   "ok": false,
+   "received": "",
+   "sent": "HELLO WORLD",
+   "tone": 40
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 15,
+   "ok": false,
+   "received": "",
+   "sent": "Hello, World! 123",
+   "tone": 40
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 15,
+   "ok": false,
+   "received": "",
+   "sent": "AAAA bbbb LLLL ~~~~",
+   "tone": 40
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 15,
+   "ok": false,
+   "received": "",
+   "sent": "The quick brown fox jumps over the lazy dog.",
+   "tone": 40
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 15,
+   "ok": false,
+   "received": "",
+   "sent": "HELLO WORLD",
+   "tone": 30
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 15,
+   "ok": false,
+   "received": "",
+   "sent": "Hello, World! 123",
+   "tone": 30
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 15,
+   "ok": false,
+   "received": "",
+   "sent": "AAAA bbbb LLLL ~~~~",
+   "tone": 30
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 15,
+   "ok": false,
+   "received": "",
+   "sent": "The quick brown fox jumps over the lazy dog.",
+   "tone": 30
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 10,
+   "ok": false,
+   "received": "",
+   "sent": "HELLO WORLD",
+   "tone": 25
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 10,
+   "ok": false,
+   "received": "",
+   "sent": "Hello, World! 123",
+   "tone": 25
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 10,
+   "ok": false,
+   "received": "",
+   "sent": "AAAA bbbb LLLL ~~~~",
+   "tone": 25
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 10,
+   "ok": false,
+   "received": "",
+   "sent": "The quick brown fox jumps over the lazy dog.",
+   "tone": 25
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 10,
+   "ok": false,
+   "received": "",
+   "sent": "HELLO WORLD",
+   "tone": 20
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 10,
+   "ok": false,
+   "received": "",
+   "sent": "Hello, World! 123",
+   "tone": 20
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 10,
+   "ok": false,
+   "received": "",
+   "sent": "AAAA bbbb LLLL ~~~~",
+   "tone": 20
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 10,
+   "ok": false,
+   "received": "",
+   "sent": "The quick brown fox jumps over the lazy dog.",
+   "tone": 20
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 5,
+   "ok": false,
+   "received": "",
+   "sent": "HELLO WORLD",
+   "tone": 15
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 5,
+   "ok": false,
+   "received": "",
+   "sent": "Hello, World! 123",
+   "tone": 15
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 5,
+   "ok": false,
+   "received": "",
+   "sent": "AAAA bbbb LLLL ~~~~",
+   "tone": 15
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 5,
+   "ok": false,
+   "received": "",
+   "sent": "The quick brown fox jumps over the lazy dog.",
+   "tone": 15
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 4,
+   "ok": false,
+   "received": "",
+   "sent": "HELLO WORLD",
+   "tone": 12
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 4,
+   "ok": false,
+   "received": "",
+   "sent": "Hello, World! 123",
+   "tone": 12
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 4,
+   "ok": false,
+   "received": "",
+   "sent": "AAAA bbbb LLLL ~~~~",
+   "tone": 12
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 4,
+   "ok": false,
+   "received": "",
+   "sent": "The quick brown fox jumps over the lazy dog.",
+   "tone": 12
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 3,
+   "ok": false,
+   "received": "",
+   "sent": "HELLO WORLD",
+   "tone": 10
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 3,
+   "ok": false,
+   "received": "",
+   "sent": "Hello, World! 123",
+   "tone": 10
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 3,
+   "ok": false,
+   "received": "",
+   "sent": "AAAA bbbb LLLL ~~~~",
+   "tone": 10
+  },
+  {
+   "detected": false,
+   "false_accept": false,
+   "gap": 3,
+   "ok": false,
+   "received": "",
+   "sent": "The quick brown fox jumps over the lazy dog.",
+   "tone": 10
+  }
+ ],
+ "seed": 0,
+ "spurious_frames": 0
+}

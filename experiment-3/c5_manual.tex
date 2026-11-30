@@ -1,0 +1,516 @@
+% =====================================================================
+%  Acoustic Data Link -- C5 real-hardware run: the complete operator manual
+%  Compile from experiment-3/: pdflatex c5_manual.tex (twice)
+%  Durations and file names: data/c5/manifest.json (c5/make_playback.py);
+%  log questions: c5/log.py (quoted word for word).
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage[margin=1.7cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{steel}{HTML}{3E6D8E}
+\definecolor{warn}{HTML}{B35900}
+\definecolor{okg}{HTML}{2E7D32}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{steel}}{\thesubsection}{0.6em}{}
+\setlist{itemsep=2pt,topsep=3pt,parsep=0pt,leftmargin=1.6em}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Acoustic Data Link \textperiodcentered{} C5 operator manual}
+\rhead{\small 30 Nov 2026}
+\cfoot{\small\thepage}
+\setlength{\headheight}{13pt}
+\DeclareUrlCommand\file{\def\UrlFont{\ttfamily\small}}
+\newcommand{\chk}{$\square$\ }
+\newcommand{\menu}[1]{\textsf{#1}}
+\newcommand{\then}{\,$\rightarrow$\,}
+\newtcolorbox{cmdbox}{colback=black!5,colframe=black!25,boxrule=0.4pt,arc=1pt,left=4pt,right=4pt,top=2pt,bottom=2pt,fontupper=\ttfamily\small}
+\newtcolorbox{warnbox}{colback=warn!8,colframe=warn,boxrule=0.6pt,arc=1pt,left=5pt,right=5pt,top=3pt,bottom=3pt}
+\newtcolorbox{okbox}{colback=okg!7,colframe=okg,boxrule=0.6pt,arc=1pt,left=5pt,right=5pt,top=3pt,bottom=3pt}
+\newtcolorbox{notebox}{colback=steel!7,colframe=steel,boxrule=0.6pt,arc=1pt,left=5pt,right=5pt,top=3pt,bottom=3pt}
+\newcommand{\cmd}[1]{\begin{cmdbox}\detokenize{#1}\end{cmdbox}}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{navy} C5 Real-Hardware Run\par}
+\vspace{0.1cm}
+{\Large\color{steel} Operator Manual: every step, every input, where to find it\par}
+\vspace{0.2cm}
+{\small Acoustic Data Link \textperiodcentered{} your own laptop and phone, in your own room \textperiodcentered{} synthetic data only\par}
+\end{center}
+
+\tableofcontents
+\clearpage
+
+% =====================================================================
+\section{What you are doing, in one paragraph}
+The laptop plays test sounds through its speakers; your phone records them. Later, the
+computer decodes those recordings and counts how many of the 900 test messages (``frames'')
+arrive perfectly at 1, 3 and 5\,metres. You also measure the speaker and microphone themselves
+(a ``sweep''), check the loudness with a sound-level-meter app, and record one hour of normal room
+noise. Nothing has to work live: you only record; all decoding happens afterwards. All sounds are
+audible chirps and soft hiss between 0.87 and 6.9\,kHz; no ultrasound is played.
+
+\subsection*{Total time}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Part & What & Time\\
+\midrule
+\ref{sec:prep} & Preparation of phone, laptop and room (once) & 30--40 min\\
+\ref{sec:level} & Step 1: level check & 5 min\\
+\ref{sec:sweep} & Step 2: sweep at 1\,m & 5 min\\
+\ref{sec:grid} & Step 3: six placements, 16.6 min of recording each & about 2 h\\
+\ref{sec:noise} & Step 4: one hour of room noise (any time, e.g.\ another day) & 1 h\\
+\ref{sec:copy} & Step 5: copy and rename the files & 15 min\\
+\bottomrule
+\end{tabular}
+
+\subsection*{What you need}
+\begin{itemize}
+  \item[\chk] The laptop with this project (\file{C:\Users\Rhydham\Desktop\researches\acoustic-data-link}).
+  \item[\chk] Your phone, charged to 100\%, with at least \textbf{1.5\,GB free} (each placement recording is
+  about 96\,MB as WAV, the noise hour about 350\,MB).
+  \item[\chk] A measuring tape of at least 5\,m.
+  \item[\chk] A USB cable for the phone (or Google Drive). \textbf{Not} WhatsApp or Telegram.
+  \item[\chk] A pen and the printed log sheet (Section~\ref{sec:sheet}).
+  \item[\chk] A quiet slot of about 2.5 hours in which the room can stay quiet.
+\end{itemize}
+
+\subsection*{Safety rules (threat model A4) -- they apply to every recording}
+\begin{itemize}
+  \item[\chk] Only \textbf{your own} laptop and phone are used (rule H4). No one else's device is a target or a receiver.
+  \item[\chk] Anyone in the room knows what is happening, or you are alone (H2). Stop at once if anyone is bothered.
+  \item[\chk] The sound at 1\,m stays at or below the limit \textbf{you} choose in Section~\ref{sec:limits} (H1).
+  The logging script refuses to log a session above it.
+  \item[\chk] Every session is logged (H5).
+\end{itemize}
+
+% =====================================================================
+\section{Preparation (do once)}\label{sec:prep}
+
+\subsection{Phone: a recorder that saves WAV}\label{sec:recorder}
+\begin{warnbox}
+\textbf{Why WAV matters.} Phone recorders usually save M4A/AAC or MP3. These formats throw away
+parts of the sound they think you cannot hear, and our test signals are exactly the kind of
+quiet, noise-like sound they remove. The analysis scripts read only WAV (and FLAC).
+\end{warnbox}
+
+\textbf{Your built-in recorder cannot save WAV}, so install a free recorder app that can:
+\begin{enumerate}
+  \item Open \menu{Play Store} (Android) or \menu{App Store} (iPhone) and search for \textbf{``WAV recorder''}.
+  \item Pick a free app whose description says it records \textbf{WAV} or \textbf{PCM}. Examples often
+  mentioned for Android are \emph{ASR Voice Recorder} and \emph{RecForge II}; this manual has not
+  checked their current versions, so confirm in the app's settings that WAV is offered.
+  \item In the app's \menu{Settings}, set:
+  \begin{itemize}
+    \item \textbf{Format / encoder:} WAV (PCM, 16-bit or 24-bit). Not MP3, not AAC/M4A, not OGG.
+    \item \textbf{Sample rate:} 48000\,Hz (44100\,Hz is also fine; nothing lower).
+    \item \textbf{Channels:} mono (stereo also works; the scripts use the first channel).
+    \item \textbf{Turn OFF} anything called noise suppression, noise reduction, echo cancellation,
+    automatic gain control (AGC), voice enhancement, ``meeting'' or ``interview'' mode, and silence
+    skipping / auto-pause.
+    \item \textbf{Microphone source} (if offered): ``Default'', ``Camcorder'' or ``Unprocessed'', not ``Voice call''.
+  \end{itemize}
+  \item \textbf{Test it} (2 minutes): record 5 seconds of talking, copy the file to the laptop (Section~\ref{sec:copy}),
+  right-click it \then \menu{Properties} \then \menu{Details}. You should see the type \textbf{WAV} and a
+  sample rate of 44.1 or 48\,kHz. Write the app's name and the settings you chose on the log sheet.
+\end{enumerate}
+\begin{notebox}
+\textbf{If no app on your phone can save WAV,} do not start the experiment. Tell Claude. A conversion
+step can be added (the free tool \emph{ffmpeg}), but because M4A/AAC changes the sound, Claude would
+first test how much the compression alone damages the frames, and the report would say so.
+\end{notebox}
+
+\subsection{Phone: a sound-level-meter app}
+\begin{enumerate}
+  \item Search the store for \textbf{``sound level meter''} and install a free one that shows
+  \textbf{dB(A)} (for example \emph{NIOSH SLM} on iPhone, or \emph{Sound Meter} on Android; not
+  checked here, confirm it shows dB(A)).
+  \item Set it to \textbf{A-weighting (dBA)} and, if offered, \textbf{Slow} response. Note the app name and
+  version (store page or the app's \menu{About}) for the log.
+  \item A phone is not a calibrated instrument: the reading is \textbf{approximate}. That is fine;
+  the report states it.
+\end{enumerate}
+
+\subsection{Phone: the morning of the run}
+\begin{itemize}
+  \item[\chk] Battery 100\%; charger nearby. Storage: at least 1.5\,GB free
+  (\menu{Settings}\then\menu{Storage}).
+  \item[\chk] \textbf{Do Not Disturb on} (Android: swipe down \then \menu{Do not disturb}; iPhone:
+  \menu{Control Centre}\then\menu{Focus}\then\menu{Do Not Disturb}). This stops ringtones and
+  notification sounds from landing in a recording.
+  \item[\chk] Alarms off for the next 3 hours.
+\end{itemize}
+
+\subsection{Laptop settings (Windows 11)}
+\begin{enumerate}
+  \item \textbf{Audio enhancements off:} \menu{Start}\then\menu{Settings}\then\menu{System}\then\menu{Sound}
+  \then click your output device (usually \menu{Speakers}) \then \menu{Audio enhancements} \then \textbf{Off}.
+  On the same page: \menu{Spatial sound} \then \textbf{Off}. (Enhancements change the sound in ways
+  we cannot measure.)
+  \item \textbf{Do not disturb:} \menu{Settings}\then\menu{System}\then\menu{Notifications}\then
+  \menu{Do not disturb}\then \textbf{On}.
+  \item \textbf{No sleep:} plug in the charger; \menu{Settings}\then\menu{System}\then\menu{Power \& battery}
+  \then \menu{Screen and sleep} \then set ``when plugged in, put my device to sleep after'' to \textbf{Never}.
+  \item \textbf{Close} every program that can make a sound (browsers, WhatsApp Desktop, Teams, Discord, games).
+  \item \textbf{Show file extensions} (needed for renaming later): open File Explorer \then
+  \menu{View}\then\menu{Show}\then tick \menu{File name extensions}.
+  \item \textbf{Player volume:} the WAVs will be played with \menu{Media Player} (or Windows Media Player):
+  set the player's own volume slider to \textbf{100\%} once, and from then on change loudness only with the
+  Windows volume (taskbar speaker icon).
+\end{enumerate}
+
+\subsection{Laptop: open the terminal in the project folder}
+\begin{enumerate}
+  \item \menu{Start} \then type \textbf{Terminal} \then open \menu{Terminal} (Windows Terminal / PowerShell).
+  \item Type this and press \textbf{Enter}:
+\end{enumerate}
+\begin{cmdbox}cd \file{C:\Users\Rhydham\Desktop\researches\acoustic-data-link}\end{cmdbox}
+Every command in this manual is typed in this window, from this folder, followed by Enter.
+Optional check that the kit works on this laptop (about 3--5 minutes; it ends with \texttt{ALL PASS}):
+\cmd{uv run python experiment-3/c5/selftest.py}
+The playback files are in \file{experiment-3\c5\playback} (\file{level.wav}, \file{sweep.wav},
+\file{session.wav}). If that folder is empty or missing, recreate the files (identical every time):
+\cmd{uv run python experiment-3/c5/make_playback.py}
+
+\subsection{How the log questions work}
+The logging script asks one question at a time. Type the answer and press \textbf{Enter}.
+\begin{itemize}
+  \item A value in \texttt{[square brackets]} is already stored: press \textbf{Enter} to keep it.
+  \item Numbers: type only the number (\texttt{4.2}, not \texttt{4.2 m}). Decimal point, not comma.
+  \item Yes/no questions: type \texttt{y} or \texttt{n}.
+  \item Date and times are pre-filled with ``now''. Times use 24-hour \texttt{HH:MM} (e.g.\ \texttt{14:05}).
+  \item You can rerun any command later to correct an answer; earlier answers appear in brackets.
+  \item To see everything stored: \texttt{uv run python experiment-3/c5/log.py show}
+\end{itemize}
+
+\subsection{Device information}\label{sec:devices}
+Run:
+\cmd{uv run python experiment-3/c5/log.py devices}
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{8.0cm}>{\raggedright\arraybackslash}p{3.6cm}}
+\toprule
+\textbf{Question on screen} & \textbf{Where to find the answer} & \textbf{Example}\\
+\midrule\endhead
+\texttt{laptop model (playback)} & Laptop: \menu{Settings}\then\menu{System}\then\menu{About}: the line under the device name, or the sticker underneath the laptop. & HP Laptop 15s-eq2xxx\\
+\texttt{laptop OS and version} & Same page, \menu{Windows specifications}: \menu{Edition} and \menu{Version}. & Windows 11 Home 25H2\\
+\texttt{Windows audio enhancements switched off? (yes/no)} & You switched them off in the laptop settings above. & yes\\
+\texttt{player app used for the WAVs} & The program that opens when you double-click a WAV. & Media Player\\
+\texttt{phone model (H4)} & Android: \menu{Settings}\then\menu{About phone}\then\menu{Model}. iPhone: \menu{Settings}\then\menu{General}\then\menu{About}\then\menu{Model Name}. & (as shown)\\
+\texttt{phone OS and version (H4)} & Android: \menu{About phone}\then\menu{Android version} (and the maker's skin, e.g.\ One UI 7). iPhone: \menu{About}\then\menu{iOS Version}. & Android 15\\
+\texttt{recorder app} & Name of the WAV recorder app (Section~\ref{sec:recorder}), version from its store page or \menu{About}. & (app name 3.2)\\
+\texttt{recording format (WAV, sample rate, mono/stereo)} & The settings you chose in the recorder app. & WAV 16-bit 48 kHz mono\\
+\texttt{recorder noise suppression / AGC setting} & What the app allowed you to switch off. & NS off, AGC off\\
+\texttt{browser and version (live decode, if used)} & Not used in this run (live decoding is skipped, Section~\ref{sec:live}). Press Enter or type \texttt{not used}. & not used\\
+\texttt{sound-level-meter app (name, version)} & The SLM app's store page or \menu{About}. & NIOSH SLM 1.2\\
+\bottomrule
+\end{longtable}
+
+\subsection{The room}\label{sec:room}
+\begin{enumerate}
+  \item Choose \textbf{one floor corner} of the room as the origin $(0,0,0)$. Remember which one
+  (write ``origin = corner by the door'' on the sheet).
+  \item \textbf{x} runs along the \textbf{longer} wall from that corner, \textbf{y} along the shorter wall,
+  \textbf{z} is height above the floor. All in metres.
+  \item Measure with the tape: length (x direction, wall to wall), width (y direction), ceiling height.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05,>=stealth]
+  \draw[thick] (0,0) rectangle (6,4);
+  \fill (0,0) circle (2pt) node[below left] {\small origin $(0,0,0)$};
+  \draw[->,thick,steel] (0,0) -- (1.2,0) node[below] {\small x};
+  \draw[->,thick,steel] (0,0) -- (0,1.2) node[left] {\small y};
+  \node[below] at (3,-0.25) {\small length (x)};
+  \node[rotate=90,above] at (-0.3,2) {\small width (y)};
+  % position A at 3 m
+  \draw[fill=navy!20] (1.2,2.4) rectangle (1.7,2.9); \node[above] at (1.45,2.9) {\scriptsize laptop};
+  \draw[fill=okg!25] (4.15,2.55) rectangle (4.35,2.75); \node[above] at (4.25,2.75) {\scriptsize phone (A)};
+  \draw[<->,dashed] (1.7,2.65) -- (4.15,2.65) node[midway,below] {\scriptsize 3\,m, facing};
+  % position B
+  \draw[fill=navy!20] (1.0,0.6) rectangle (1.5,1.1); \node[below] at (1.25,0.6) {\scriptsize laptop};
+  \draw[fill=okg!25,rotate around={90:(4.15,0.85)}] (4.05,0.75) rectangle (4.25,0.95);
+  \node[below] at (4.15,0.6) {\scriptsize phone (B), turned 90$^\circ$};
+  \draw[<->,dashed] (1.5,0.85) -- (4.0,0.85) node[midway,above] {\scriptsize 3\,m};
+\end{tikzpicture}
+\end{center}
+
+Run:
+\cmd{uv run python experiment-3/c5/log.py room}
+\begin{longtable}{>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{7.4cm}>{\raggedright\arraybackslash}p{3.6cm}}
+\toprule
+\textbf{Question on screen} & \textbf{Where to find the answer} & \textbf{Example}\\
+\midrule\endhead
+\texttt{room length (tape), m} & Tape, wall to wall along x, at floor level. & 4.20\\
+\texttt{room width (tape), m} & Tape, wall to wall along y. & 3.10\\
+\texttt{ceiling height, m} & Tape, floor to ceiling. & 2.75\\
+\texttt{floor (tiles, wood, carpet ...)} & Look at the floor; mention a rug. & marble tiles, small rug\\
+\texttt{walls (painted plaster, ...)} & Look at the walls. & painted plaster\\
+\texttt{furniture (bed, table, shelves, curtains ...)} & List the big items: they absorb and reflect sound. & bed, desk, cupboard, curtains\\
+\texttt{windows / doors (open or closed)} & Close them for the run if you can, and write so. & 1 window closed, door closed\\
+\bottomrule
+\end{longtable}
+
+\subsection{Your limits (your decision)}\label{sec:limits}
+Run:
+\cmd{uv run python experiment-3/c5/log.py limit}
+\begin{longtable}{>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{10.6cm}}
+\toprule
+\textbf{Question on screen} & \textbf{How to decide}\\
+\midrule\endhead
+\texttt{H1 maximum sound level at 1 m, dB(A), approximate (author's choice)} & Your choice: the loudest level you are comfortable with at 1\,m from the laptop, in your home, for 2 hours. There is no prescribed value (threat model A4, H1). Choose it before playing anything; the scripts will not let you exceed it.\\
+\texttt{H2 maximum session length, minutes (author's choice)} & How long you are willing to run one sitting before a break. One placement takes about 17 minutes, so choose at least \textbf{20}.\\
+\bottomrule
+\end{longtable}
+
+% =====================================================================
+\section{Step 1: level check (5 minutes)}\label{sec:level}
+\textbf{Goal:} find the laptop volume at which the session sounds stay at or below your limit, then
+freeze it. Here the phone is used as a \textbf{sound-level meter}, not as a recorder.
+\begin{enumerate}
+  \item Put the laptop on a table. Put the phone \textbf{1\,m} from the laptop's speakers (use the tape),
+  at the same height, microphone (bottom edge of the phone) pointing at the laptop. Write down the
+  x, y, z of the laptop speakers and of the phone microphone (Section~\ref{sec:coords}).
+  \item Open the sound-level-meter app on the phone (dB(A), slow).
+  \item On the laptop set the Windows volume to about \textbf{40\%} (taskbar speaker icon; the number shows
+  while you drag the slider).
+  \item Double-click \file{level.wav} in \file{experiment-3\c5\playback}. It plays 30\,s of MFSK, 2\,s
+  pause, 30\,s of W1, 2\,s pause, 30\,s of W2 (96\,s in total).
+  \item Watch the reading and write the \textbf{highest} dB(A) value on the sheet.
+  \item If it is \textbf{above your limit}, lower the volume by 10 points and play it again. If it is far
+  below and you want more signal, raise it, but never above the limit.
+  \item \textbf{Write down the final volume (\%)}. This is \textbf{$V_{\text{session}}$}: do not touch the volume again
+  until Step 3 is finished.
+\end{enumerate}
+Log it straight away:
+\cmd{uv run python experiment-3/c5/log.py session level}
+For the questions, see the table in Section~\ref{sec:sessionq}. For this session the volume is
+$V_{\text{session}}$ and the sound level is the highest reading you just wrote down.
+
+% =====================================================================
+\section{Step 2: the sweep at 1\,m (5 minutes)}\label{sec:sweep}
+\textbf{Goal:} measure how the laptop speaker and phone microphone colour the sound.
+\begin{warnbox}
+The sweep is louder than the session (it is a pure tone at a higher digital level, about 9\,dB
+above the session's average). Check its level first. Its absolute level does not matter for the
+analysis, so you may lower the volume for the sweep only.
+\end{warnbox}
+\begin{enumerate}
+  \item Keep the same 1\,m set-up as Step 1.
+  \item \textbf{Dry run:} with the sound-level-meter app open, double-click \file{sweep.wav} (46\,s: three
+  rising tones of 10\,s with pauses). Note the highest dB(A).
+  \item If that is above your limit, lower the Windows volume until the sweep stays below it. Write
+  this volume down as \textbf{$V_{\text{sweep}}$} (it may equal $V_{\text{session}}$).
+  \item \textbf{Real recording:} close the meter app, open the \textbf{recorder} app, press \textbf{Record}.
+  Write the start time on the sheet.
+  \item On the laptop double-click \file{sweep.wav}. Stay silent.
+  \item When the third tone has ended, wait 3 seconds and press \textbf{Stop}. Note which file this was
+  (the app's file name or time stamp); you will rename it \file{sweep_1m.wav} later.
+  \item \textbf{Set the laptop volume back to $V_{\text{session}}$} before Step 3.
+\end{enumerate}
+Log it:
+\cmd{uv run python experiment-3/c5/log.py session sweep_1m}
+Volume = $V_{\text{sweep}}$, sound level = the sweep's dry-run reading.
+
+% =====================================================================
+\section{Step 3: the six placements (about 2 hours)}\label{sec:grid}
+\begin{center}
+\begin{tabular}{@{}clll@{}}
+\toprule
+Order & Name & Distance & Position\\
+\midrule
+1 & \file{d1_A} & 1\,m & A: facing each other, clear line of sight\\
+2 & \file{d1_B} & 1\,m & B: a different spot in the room, phone turned 90$^\circ$ away from the laptop\\
+3 & \file{d3_A} & 3\,m & A\\
+4 & \file{d3_B} & 3\,m & B\\
+5 & \file{d5_A} & 5\,m & A\\
+6 & \file{d5_B} & 5\,m & B\\
+\bottomrule
+\end{tabular}
+\end{center}
+If the room is too small for 5\,m, use the longest distance that fits (the diagonal helps), keep
+the names \file{d5_A}/\file{d5_B}, and type the real positions in the log (the distance follows
+from them).
+
+\textbf{For every placement:}
+\begin{enumerate}
+  \item Check the laptop volume is $V_{\text{session}}$.
+  \item Place the laptop and the phone. Measure the distance between the laptop's speakers and the
+  phone's microphone with the tape.
+  \item Measure and write down the x, y, z of both (Section~\ref{sec:coords}).
+  \item Phone: recorder app \then \textbf{Record}. Write the start time.
+  \item Laptop: double-click \file{session.wav} (16.6 minutes; it starts and ends with a short burst of
+  hiss, which the decoder uses to line the recording up; in between are 50 MFSK, 50 W1 and 50 W2 frames).
+  \item Stay quiet and still. Do not move the phone or laptop, do not switch fans on or off, no talking.
+  \item When playback has ended (the final hiss burst), wait 3 seconds, press \textbf{Stop}. Write the end
+  time and which recorder file this is.
+  \item Log it (replace \file{d1_A} by the placement's name):
+\end{enumerate}
+\cmd{uv run python experiment-3/c5/log.py session d1_A}
+The sound level to enter is the Step 1 reading at 1\,m (the volume has not changed, and the
+question asks for the level at 1\,m, not at the placement distance).
+\begin{notebox}
+\textbf{Interrupted?} A loud noise, a call, someone entering: stop, and redo that placement from the
+start. Breaks between placements are fine and follow your session-length limit.
+\end{notebox}
+
+\subsection{Live browser decoding}\label{sec:live}
+Prompt C5 asks for live decoding in a browser only if a browser receiver exists. Only the MFSK has
+one (the page \file{mfsk.html} in \file{si-fi-receiver}, prompt B4), and it has not been published to
+the web, so it cannot run on the phone. This check is skipped unless you decide to publish the page.
+
+% =====================================================================
+\section{Step 4: one hour of room noise}\label{sec:noise}
+\begin{enumerate}
+  \item Same room, normal everyday conditions: fan, traffic, people in the house are all fine. The
+  laptop plays \textbf{nothing}.
+  \item Put the phone where a listener might be (on the desk or a shelf). Recorder app \then \textbf{Record}.
+  Write the start time.
+  \item After \textbf{60 minutes} press \textbf{Stop}. Write the end time.
+\end{enumerate}
+\cmd{uv run python experiment-3/c5/log.py session noise_hour}
+(No volume or position questions for this session.)
+
+% =====================================================================
+\section{Step 5: copy and rename the files}\label{sec:copy}
+\begin{enumerate}
+  \item Create the folder \file{C:\Users\Rhydham\Desktop\researches\acoustic-data-link\experiment-3\data\c5\raw}
+  (File Explorer \then right-click \then \menu{New}\then\menu{Folder}).
+  \item Copy the recordings from the phone:
+  \begin{itemize}
+    \item \textbf{Android:} USB cable \then on the phone choose \menu{File transfer} \then in File Explorer open the
+    phone \then the recorder app's folder (often \file{Recordings} or a folder with the app's name)
+    \then copy the WAVs into \file{raw}.
+    \item \textbf{iPhone:} the recorder app's \menu{Share}/\menu{Export} \then \menu{Save to Files}, then connect the
+    phone by USB (or use iCloud Drive) and copy into \file{raw}.
+    \item \textbf{Google Drive} also works (upload on the phone, download on the laptop).
+    \item \textbf{Never} WhatsApp, Telegram or e-mail ``reduced size'': they compress the audio.
+  \end{itemize}
+  \item Rename each file (click once, \textbf{F2}) to exactly:
+\end{enumerate}
+\begin{center}
+\file{sweep_1m.wav} \quad \file{d1_A.wav} \quad \file{d1_B.wav} \quad \file{d3_A.wav} \quad \file{d3_B.wav}
+\quad \file{d5_A.wav} \quad \file{d5_B.wav} \quad \file{noise_hour.wav}
+\end{center}
+Capital A and B; underscore, not a dash; the ending must be \file{.wav} once (not \file{.wav.wav}: that is why
+file extensions are shown).
+
+\section{Step 6: hand over}
+Tell Claude: \textbf{``files are in place''}. Claude runs the checksums, the device response, the
+decoding of all 900 frames, the detector false alarms, the matching-room simulation and writes the
+C5 report. If you prefer to run them yourself, in this order:
+\cmd{uv run python experiment-3/c5/checksums.py}
+\cmd{uv run python experiment-3/c5/analyze_sweep.py}
+\cmd{uv run python experiment-3/c5/decode.py}
+\cmd{uv run python experiment-3/c5/noise_hour.py}
+\cmd{uv run python experiment-3/c5/simulate_room.py}
+\begin{okbox}
+What \file{decode.py} prints for each recording: the clock drift between laptop and phone (a few to a
+few tens of ppm is normal), then, per waveform, how many of the 50 frames were exact and the measured
+SNR. Low numbers at 5\,m are a result, not an error.
+\end{okbox}
+
+% =====================================================================
+\section{Reference: every session question}\label{sec:sessionq}
+\file{log.py session NAME} asks these, in this order. NAME is one of \file{level}, \file{sweep_1m},
+\file{d1_A} \dots{} \file{d5_B}, \file{noise_hour}.
+\begin{longtable}{>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{7.8cm}>{\raggedright\arraybackslash}p{3.4cm}}
+\toprule
+\textbf{Question on screen} & \textbf{Where to get the answer} & \textbf{Example}\\
+\midrule\endhead
+\texttt{date} & Pre-filled with today: press Enter. If logging another day, type the recording's date. & 2026-12-02\\
+\texttt{start time} & The start time on your sheet (written when you pressed Record). & 14:05\\
+\texttt{end time} & The end time on your sheet. & 14:22\\
+\texttt{room temperature, deg C (approximate)} & A room thermometer or the AC/thermostat display. If you have neither, estimate and keep it approximate (an outdoor weather-app value is not the room temperature). & 27\\
+\texttt{laptop volume setting (\%)} & The Windows volume: taskbar speaker icon, the number shown on the slider. Step 3: $V_{\text{session}}$. Sweep: $V_{\text{sweep}}$. & 40\\
+\texttt{sound level at 1 m from the SLM app, dB(A) (approximate)} & The highest reading from Step 1 (sessions and level) or the sweep dry run (sweep). Above your limit, the script refuses and you redo the session at a lower volume. & 62\\
+\texttt{laptop speaker position as x,y,z in metres from the room corner} & Tape, Section~\ref{sec:coords}. Three numbers with commas, no spaces needed. & 1.2,2.6,0.75\\
+\texttt{phone microphone position as x,y,z \dots} & Tape, Section~\ref{sec:coords}. & 4.2,2.6,0.75\\
+\texttt{position (e.g. facing each other, phone on the shelf ...)} & Your words for the placement. & A: facing, 3 m\\
+\texttt{who was in the room (e.g. 'author only')} & Who was present during the recording. Roles are enough; no names needed. & author only\\
+\texttt{any pets in the room? (y/n)} & & n\\
+\texttt{were only the author's own devices used? (y/n)} & Must be \texttt{y}, otherwise the session is not logged. & y\\
+\texttt{no other people's devices nearby as targets? (y/n)} & Must be \texttt{y}, otherwise the session is not logged. & y\\
+\texttt{phone recording file name} & Pre-filled with the final name (e.g.\ \file{d1_A.wav}): press Enter. & \file{d1_A.wav}\\
+\texttt{notes (anything unusual: noise, interruptions)} & Anything that happened: a car horn, a door, the fan. Empty is fine. & dog barked at 14:12\\
+\bottomrule
+\end{longtable}
+
+\subsection{Measuring positions}\label{sec:coords}
+\begin{itemize}
+  \item \textbf{x:} tape from the wall that contains the origin and runs along y, perpendicular to it,
+  to the point. \textbf{y:} the same from the other wall at the origin. \textbf{z:} floor to the point.
+  \item \textbf{Laptop speaker point:} where the sound comes out. On most laptops the speaker grilles are
+  at the front edge underneath or on both sides of the keyboard; use the middle between them.
+  \item \textbf{Phone microphone point:} the small hole on the bottom edge of the phone (the main
+  microphone), not the screen centre.
+  \item A precision of 5\,cm is plenty.
+\end{itemize}
+
+% =====================================================================
+\section{Troubleshooting}
+\begin{longtable}{>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{10.6cm}}
+\toprule
+\textbf{You see} & \textbf{What it means / what to do}\\
+\midrule\endhead
+\texttt{ABOVE the volume limit ... Not logged.} & The level you entered is above your H1 limit. Lower the Windows volume, redo that recording, log again.\\
+\texttt{set the volume limit first:  log.py limit} & Run \file{uv run python experiment-3/c5/log.py limit} first (Section~\ref{sec:limits}).\\
+\texttt{This breaks the C5 rules ... Not logged.} & You answered \texttt{n} to an own-devices question. Such a session must not be part of C5.\\
+\texttt{please enter a number} & Type only digits and a decimal point, e.g.\ \texttt{4.2}.\\
+\texttt{'uv' is not recognized} & The terminal is not set up for this project. Tell Claude.\\
+\texttt{no recordings found in ...} & The files are not in \file{experiment-3\data\c5\raw} or are not named exactly \file{d1_A.wav} etc.\\
+\texttt{recording too short for the search window} & The recording started after the playback, or stopped early: the start or end hiss burst is missing. Redo that placement (start recording first, stop after the end).\\
+\texttt{Error opening ... Format not recognised} & The file is not WAV (probably M4A renamed to .wav). Check the recorder's format (Section~\ref{sec:recorder}).\\
+The player does not open \file{.wav} & Right-click \then \menu{Open with}\then\menu{Media Player}.\\
+A placement got a loud interruption & Redo it; the new recording replaces the old one (same name).\\
+\bottomrule
+\end{longtable}
+
+% =====================================================================
+\clearpage
+\section{Log sheet (print this page)}\label{sec:sheet}
+Origin corner: \rule{6cm}{0.4pt} \qquad Recorder app / format: \rule{4.5cm}{0.4pt}\\[4pt]
+Volume limit H1: \rule{2cm}{0.4pt} dB(A) \qquad Session limit H2: \rule{2cm}{0.4pt} min\\[4pt]
+$V_{\text{session}}$: \rule{1.5cm}{0.4pt}\,\% \qquad $V_{\text{sweep}}$: \rule{1.5cm}{0.4pt}\,\%
+
+\vspace{6pt}
+\renewcommand{\arraystretch}{2.0}
+\begin{tabular}{|p{1.85cm}|p{1.0cm}|p{1.0cm}|p{1.05cm}|p{2.2cm}|p{2.2cm}|p{1.6cm}|p{1.6cm}|}
+\hline
+\textbf{Name} & \textbf{Start} & \textbf{End} & \textbf{dB(A)} & \textbf{Laptop x,y,z} & \textbf{Phone x,y,z} & \textbf{Phone file} & \textbf{Notes}\\\hline
+level & & & & & & -- & \\\hline
+sweep\_1m & & & & & & & \\\hline
+d1\_A & & & & & & & \\\hline
+d1\_B & & & & & & & \\\hline
+d3\_A & & & & & & & \\\hline
+d3\_B & & & & & & & \\\hline
+d5\_A & & & & & & & \\\hline
+d5\_B & & & & & & & \\\hline
+noise\_hour & & & -- & -- & & & \\\hline
+\end{tabular}
+\renewcommand{\arraystretch}{1.0}
+
+\vspace{8pt}
+Room: length \rule{1.5cm}{0.4pt}\,m \quad width \rule{1.5cm}{0.4pt}\,m \quad height \rule{1.5cm}{0.4pt}\,m
+\quad temperature \rule{1.2cm}{0.4pt}\,$^\circ$C \quad people present \rule{3cm}{0.4pt}
+
+\vspace{8pt}
+\begin{tabular}{@{}ll@{}}
+\chk Audio enhancements off, spatial sound off & \chk Phone Do Not Disturb on, alarms off\\
+\chk Laptop Do not disturb on, sleep: never & \chk Recorder: WAV, 48 kHz, noise suppression/AGC off\\
+\chk Only my own devices; no one else's device as a target & \chk Files copied by cable/Drive, renamed exactly\\
+\end{tabular}
+\end{document}

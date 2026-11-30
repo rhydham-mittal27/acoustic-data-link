@@ -1,0 +1,1020 @@
+{
+ "profile": {
+  "lat": 39.625,
+  "lon": -72.375,
+  "depth_m": [
+   0.0,
+   5.0,
+   10.0,
+   15.0,
+   20.0,
+   25.0,
+   30.0,
+   35.0,
+   40.0,
+   45.0,
+   50.0,
+   55.0,
+   60.0,
+   65.0,
+   70.0,
+   75.0,
+   80.0,
+   85.0,
+   90.0,
+   95.0,
+   100.0
+  ],
+  "sound_speed_ms": [
+   1528.081600652369,
+   1527.4924525551758,
+   1525.4558641273059,
+   1519.9677386727294,
+   1512.3940917541895,
+   1505.369977227257,
+   1499.871942368546,
+   1495.9867778389862,
+   1492.9063718098541,
+   1491.1942886737788,
+   1490.5260664899324,
+   1490.7958803460544,
+   1490.3841538436263,
+   1491.6413193590497,
+   1494.0540068067369,
+   1496.6816624468263,
+   1499.291316661734,
+   1499.074972193932,
+   1500.3885520537879,
+   1500.9546731561818,
+   1501.5574437325474
+  ],
+  "mean_sound_speed_ms": 1501.962581528907
+ },
+ "sediments": {
+  "sand": {
+   "row": "Fine sand",
+   "density": 1.95,
+   "speed": 1725.0,
+   "atten_db_per_wl": 0.8
+  },
+  "mud": {
+   "row": "Clay",
+   "density": 1.2,
+   "speed": 1470.0,
+   "atten_db_per_wl": 0.08
+  }
+ },
+ "bands_hz": {
+  "janus": [
+   9440.0,
+   13600.0
+  ],
+  "high": [
+   22920.0,
+   27080.0
+  ]
+ },
+ "ranges_km": [
+  0.5,
+  1.0,
+  2.0,
+  5.0
+ ],
+ "noise_params": {
+  "s": 0.5,
+  "w_cited": 0.0,
+  "w_windy": 10.0
+ },
+ "noise_psd_db_at_band_centre": {
+  "janus": {
+   "w0": 28.221726695671524,
+   "w10": 51.89526855091535
+  },
+  "high": {
+   "w0": 22.30703375991125,
+   "w10": 45.48498411821893
+  }
+ },
+ "thorp_db_per_km_at_11p52khz": 1.528227876500051,
+ "time_variation": "static channel",
+ "scenarios": [
+  {
+   "id": "D20-iso-sand-0.5km-janus",
+   "depth_m": 20.0,
+   "ssp": "iso",
+   "bottom": "sand",
+   "range_km": 0.5,
+   "band": "janus",
+   "band_hz": [
+    9440.0,
+    13600.0
+   ],
+   "n_arrivals": 62,
+   "first_arrival_s": 0.332897455,
+   "rms_delay_spread_ms": 10.238603696647589,
+   "max_delay_ms": 77.31038299999999,
+   "tl_db_fc": 43.3537299308027,
+   "thorp_db_per_km_fc": 1.528227876500051,
+   "seabed_line": "20.0 1725.0 0.0 1.95 0.8"
+  },
+  {
+   "id": "D20-iso-sand-0.5km-high",
+   "depth_m": 20.0,
+   "ssp": "iso",
+   "bottom": "sand",
+   "range_km": 0.5,
+   "band": "high",
+   "band_hz": [
+    22920.0,
+    27080.0
+   ],
+   "n_arrivals": 37,
+   "first_arrival_s": 0.332897723,
+   "rms_delay_spread_ms": 10.957266599414092,
+   "max_delay_ms": 77.31014499999999,
+   "tl_db_fc": 44.944573185650036,
+   "thorp_db_per_km_fc": 6.10480510125598,
+   "seabed_line": "20.0 1725.0 0.0 1.95 0.8"
+  },
+  {
+   "id": "D20-iso-sand-1km-janus",
+   "depth_m": 20.0,
+   "ssp": "iso",
+   "bottom": "sand",
+   "range_km": 1.0,
+   "band": "janus",
+   "band_hz": [
+    9440.0,
+    13600.0
+   ],
+   "n_arrivals": 89,
+   "first_arrival_s": 0.665795386,
+   "rms_delay_spread_ms": 14.7334463328051,
+   "max_delay_ms": 110.64881100000001,
+   "tl_db_fc": 47.862295384484696,
+   "thorp_db_per_km_fc": 1.528227876500051,
+   "seabed_line": "20.0 1725.0 0.0 1.95 0.8"
+  },
+  {
+   "id": "D20-iso-sand-1km-high",
+   "depth_m": 20.0,
+   "ssp": "iso",
+   "bottom": "sand",
+   "range_km": 1.0,
+   "band": "high",
+   "band_hz": [
+    22920.0,
+    27080.0
+   ],
+   "n_arrivals": 61,
+   "first_arrival_s": 0.665795505,
+   "rms_delay_spread_ms": 16.39926292726305,
+   "max_delay_ms": 110.64881100000001,
+   "tl_db_fc": 52.293627946727426,
+   "thorp_db_per_km_fc": 6.10480510125598,
+   "seabed_line": "20.0 1725.0 0.0 1.95 0.8"
+  },
+  {
+   "id": "D20-iso-sand-2km-janus",
+   "depth_m": 20.0,
+   "ssp": "iso",
+   "bottom": "sand",
+   "range_km": 2.0,
+   "band": "janus",
+   "band_hz": [
+    9440.0,
+    13600.0
+   ],
+   "n_arrivals": 159,
+   "first_arrival_s": 1.33159101,
+   "rms_delay_spread_ms": 19.372213399601677,
+   "max_delay_ms": 188.11560000000017,
+   "tl_db_fc": 53.82667232986593,
+   "thorp_db_per_km_fc": 1.528227876500051,
+   "seabed_line": "20.0 1725.0 0.0 1.95 0.8"
+  },
+  {
+   "id": "D20-iso-sand-2km-high",
+   "depth_m": 20.0,
+   "ssp": "iso",
+   "bottom": "sand",
+   "range_km": 2.0,
+   "band": "high",
+   "band_hz": [
+    22920.0,
+    27080.0
+   ],
+   "n_arrivals": 111,
+   "first_arrival_s": 1.33159113,
+   "rms_delay_spread_ms": 20.35286290816759,
+   "max_delay_ms": 188.11548,
+   "tl_db_fc": 63.01776475732637,
+   "thorp_db_per_km_fc": 6.10480510125598,
+   "seabed_line": "20.0 1725.0 0.0 1.95 0.8"
+  },
+  {
+   "id": "D20-iso-sand-5km-janus",
+   "depth_m": 20.0,
+   "ssp": "iso",
+   "bottom": "sand",
+   "range_km": 5.0,
+   "band": "janus",
+   "band_hz": [
+    9440.0,
+    13600.0
+   ],
+   "n_arrivals": 301,
+   "first_arrival_s": 3.32897782,
+   "rms_delay_spread_ms": 19.45160464459397,
+   "max_delay_ms": 329.77319000000006,
+   "tl_db_fc": 64.6305832238778,
+   "thorp_db_per_km_fc": 1.528227876500051,
+   "seabed_line": "20.0 1725.0 0.0 1.95 0.8"
+  },
+  {
+   "id": "D20-iso-sand-5km-high",
+   "depth_m": 20.0,
+   "ssp": "iso",
+   "bottom": "sand",
+   "range_km": 5.0,
+   "band": "high",
+   "band_hz": [
+    22920.0,
+    27080.0
+   ],
+   "n_arrivals": 229,
+   "first_arrival_s": 3.32897782,
+   "rms_delay_spread_ms": 18.79716684397459,
+   "max_delay_ms": 329.77319000000006,
+   "tl_db_fc": 87.59453561185481,
+   "thorp_db_per_km_fc": 6.10480510125598,
+   "seabed_line": "20.0 1725.0 0.0 1.95 0.8"
+  },
+  {
+   "id": "D20-iso-mud-0.5km-janus",
+   "depth_m": 20.0,
+   "ssp": "iso",
+   "bottom": "mud",
+   "range_km": 0.5,
+   "band": "janus",
+   "band_hz": [
+    9440.0,
+    13600.0
+   ],
+   "n_arrivals": 13,
+   "first_arrival_s": 0.332897455,
+   "rms_delay_spread_ms": 0.4961636764034239,
+   "max_delay_ms": 6.592959000000009,
+   "tl_db_fc": 50.86561689091157,
+   "thorp_db_per_km_fc": 1.528227876500051,
+   "seabed_line": "20.0 1470.0 0.0 1.2 0.08"
+  },
+  {
+   "id": "D20-iso-mud-0.5km-high",
+   "depth_m": 20.0,
+   "ssp": "iso",
+   "bottom": "mud",
+   "range_km": 0.5,
+   "band": "high",
+   "band_hz": [
+    22920.0,
+    27080.0
+   ],
+   "n_arrivals": 10,
+   "first_arrival_s": 0.332897723,
+   "rms_delay_spread_ms": 0.46442096071838146,
+   "max_delay_ms": 6.592661,
+   "tl_db_fc": 52.57613221929812,
+   "thorp_db_per_km_fc": 6.10480510125598,
+   "seabed_line": "20.0 1470.0 0.0 1.2 0.08"
+  },
+  {
+   "id": "D20-iso-mud-1km-janus",
+   "depth_m": 20.0,
+   "ssp": "iso",
+   "bottom": "mud",
+   "range_km": 1.0,
+   "band": "janus",
+   "band_hz": [
+    9440.0,
+    13600.0
+   ],
+   "n_arrivals": 14,
+   "first_arrival_s": 0.665795386,
+   "rms_delay_spread_ms": 0.436972554315287,
+   "max_delay_ms": 6.493091000000062,
+   "tl_db_fc": 55.711470885052805,
+   "thorp_db_per_km_fc": 1.528227876500051,
+   "seabed_line": "20.0 1470.0 0.0 1.2 0.08"
+  },
+  {
+   "id": "D20-iso-mud-1km-high",
+   "depth_m": 20.0,
+   "ssp": "iso",
+   "bottom": "mud",
+   "range_km": 1.0,
+   "band": "high",
+   "band_hz": [
+    22920.0,
+    27080.0
+   ],
+   "n_arrivals": 14,
+   "first_arrival_s": 0.665795505,
+   "rms_delay_spread_ms": 0.43653099033204334,
+   "max_delay_ms": 6.49315100000003,
+   "tl_db_fc": 60.29024428695149,
+   "thorp_db_per_km_fc": 6.10480510125598,
+   "seabed_line": "20.0 1470.0 0.0 1.2 0.08"
+  },
+  {
+   "id": "D20-iso-mud-2km-janus",
+   "depth_m": 20.0,
+   "ssp": "iso",
+   "bottom": "mud",
+   "range_km": 2.0,
+   "band": "janus",
+   "band_hz": [
+    9440.0,
+    13600.0
+   ],
+   "n_arrivals": 19,
+   "first_arrival_s": 1.33159101,
+   "rms_delay_spread_ms": 0.42413323543934667,
+   "max_delay_ms": 5.382060000000077,
+   "tl_db_fc": 61.8186148520886,
+   "thorp_db_per_km_fc": 1.528227876500051,
+   "seabed_line": "20.0 1470.0 0.0 1.2 0.08"
+  },
+  {
+   "id": "D20-iso-mud-2km-high",
+   "depth_m": 20.0,
+   "ssp": "iso",
+   "bottom": "mud",
+   "range_km": 2.0,
+   "band": "high",
+   "band_hz": [
+    22920.0,
+    27080.0
+   ],
+   "n_arrivals": 19,
+   "first_arrival_s": 1.33159113,
+   "rms_delay_spread_ms": 0.4237054969286285,
+   "max_delay_ms": 5.382059999999855,
+   "tl_db_fc": 70.97387108918325,
+   "thorp_db_per_km_fc": 6.10480510125598,
+   "seabed_line": "20.0 1470.0 0.0 1.2 0.08"
+  },
+  {
+   "id": "D20-iso-mud-5km-janus",
+   "depth_m": 20.0,
+   "ssp": "iso",
+   "bottom": "mud",
+   "range_km": 5.0,
+   "band": "janus",
+   "band_hz": [
+    9440.0,
+    13600.0
+   ],
+   "n_arrivals": 30,
+   "first_arrival_s": 3.32897782,
+   "rms_delay_spread_ms": 0.41668272495779846,
+   "max_delay_ms": 5.98668999999985,
+   "tl_db_fc": 72.41026043173753,
+   "thorp_db_per_km_fc": 1.528227876500051,
+   "seabed_line": "20.0 1470.0 0.0 1.2 0.08"
+  },
+  {
+   "id": "D20-iso-mud-5km-high",
+   "depth_m": 20.0,
+   "ssp": "iso",
+   "bottom": "mud",
+   "range_km": 5.0,
+   "band": "high",
+   "band_hz": [
+    22920.0,
+    27080.0
+   ],
+   "n_arrivals": 30,
+   "first_arrival_s": 3.32897782,
+   "rms_delay_spread_ms": 0.4163059781421698,
+   "max_delay_ms": 5.98668999999985,
+   "tl_db_fc": 95.29518740576896,
+   "thorp_db_per_km_fc": 6.10480510125598,
+   "seabed_line": "20.0 1470.0 0.0 1.2 0.08"
+  },
+  {
+   "id": "D100-iso-sand-0.5km-janus",
+   "depth_m": 100.0,
+   "ssp": "iso",
+   "bottom": "sand",
+   "range_km": 0.5,
+   "band": "janus",
+   "band_hz": [
+    9440.0,
+    13600.0
+   ],
+   "n_arrivals": 37,
+   "first_arrival_s": 0.332897455,
+   "rms_delay_spread_ms": 23.4085375678451,
+   "max_delay_ms": 471.586078,
+   "tl_db_fc": 48.54930894215344,
+   "thorp_db_per_km_fc": 1.528227876500051,
+   "seabed_line": "100.0 1725.0 0.0 1.95 0.8"
+  },
+  {
+   "id": "D100-iso-sand-0.5km-high",
+   "depth_m": 100.0,
+   "ssp": "iso",
+   "bottom": "sand",
+   "range_km": 0.5,
+   "band": "high",
+   "band_hz": [
+    22920.0,
+    27080.0
+   ],
+   "n_arrivals": 24,
+   "first_arrival_s": 0.332897723,
+   "rms_delay_spread_ms": 21.73151008026952,
+   "max_delay_ms": 471.5859290000001,
+   "tl_db_fc": 50.21058167176694,
+   "thorp_db_per_km_fc": 6.10480510125598,
+   "seabed_line": "100.0 1725.0 0.0 1.95 0.8"
+  },
+  {
+   "id": "D100-iso-sand-1km-janus",
+   "depth_m": 100.0,
+   "ssp": "iso",
+   "bottom": "sand",
+   "range_km": 1.0,
+   "band": "janus",
+   "band_hz": [
+    9440.0,
+    13600.0
+   ],
+   "n_arrivals": 26,
+   "first_arrival_s": 0.665795386,
+   "rms_delay_spread_ms": 29.32719884610637,
+   "max_delay_ms": 426.19031399999994,
+   "tl_db_fc": 52.258299423235655,
+   "thorp_db_per_km_fc": 1.528227876500051,
+   "seabed_line": "100.0 1725.0 0.0 1.95 0.8"
+  },
+  {
+   "id": "D100-iso-sand-1km-high",
+   "depth_m": 100.0,
+   "ssp": "iso",
+   "bottom": "sand",
+   "range_km": 1.0,
+   "band": "high",
+   "band_hz": [
+    22920.0,
+    27080.0
+   ],
+   "n_arrivals": 26,
+   "first_arrival_s": 0.665795505,
+   "rms_delay_spread_ms": 28.39871352086528,
+   "max_delay_ms": 426.19031500000017,
+   "tl_db_fc": 57.019033303361226,
+   "thorp_db_per_km_fc": 6.10480510125598,
+   "seabed_line": "100.0 1725.0 0.0 1.95 0.8"
+  },
+  {
+   "id": "D100-iso-sand-2km-janus",
+   "depth_m": 100.0,
+   "ssp": "iso",
+   "bottom": "sand",
+   "range_km": 2.0,
+   "band": "janus",
+   "band_hz": [
+    9440.0,
+    13600.0
+   ],
+   "n_arrivals": 33,
+   "first_arrival_s": 1.33159101,
+   "rms_delay_spread_ms": 46.95307952162227,
+   "max_delay_ms": 373.67773000000005,
+   "tl_db_fc": 57.64293614162789,
+   "thorp_db_per_km_fc": 1.528227876500051,
+   "seabed_line": "100.0 1725.0 0.0 1.95 0.8"
+  },
+  {
+   "id": "D100-iso-sand-2km-high",
+   "depth_m": 100.0,
+   "ssp": "iso",
+   "bottom": "sand",
+   "range_km": 2.0,
+   "band": "high",
+   "band_hz": [
+    22920.0,
+    27080.0
+   ],
+   "n_arrivals": 33,
+   "first_arrival_s": 1.33159113,
+   "rms_delay_spread_ms": 44.662207593068,
+   "max_delay_ms": 373.6774899999999,
+   "tl_db_fc": 67.07481787821075,
+   "thorp_db_per_km_fc": 6.10480510125598,
+   "seabed_line": "100.0 1725.0 0.0 1.95 0.8"
+  },
+  {
+   "id": "D100-iso-sand-5km-janus",
+   "depth_m": 100.0,
+   "ssp": "iso",
+   "bottom": "sand",
+   "range_km": 5.0,
+   "band": "janus",
+   "band_hz": [
+    9440.0,
+    13600.0
+   ],
+   "n_arrivals": 61,
+   "first_arrival_s": 3.32897782,
+   "rms_delay_spread_ms": 81.34126541748248,
+   "max_delay_ms": 553.2438800000001,
+   "tl_db_fc": 67.83868850793768,
+   "thorp_db_per_km_fc": 1.528227876500051,
+   "seabed_line": "100.0 1725.0 0.0 1.95 0.8"
+  },
+  {
+   "id": "D100-iso-sand-5km-high",
+   "depth_m": 100.0,
+   "ssp": "iso",
+   "bottom": "sand",
+   "range_km": 5.0,
+   "band": "high",
+   "band_hz": [
+    22920.0,
+    27080.0
+   ],
+   "n_arrivals": 61,
+   "first_arrival_s": 3.32897782,
+   "rms_delay_spread_ms": 72.1901098678978,
+   "max_delay_ms": 553.2438800000001,
+   "tl_db_fc": 91.12266200380046,
+   "thorp_db_per_km_fc": 6.10480510125598,
+   "seabed_line": "100.0 1725.0 0.0 1.95 0.8"
+  },
+  {
+   "id": "D100-iso-mud-0.5km-janus",
+   "depth_m": 100.0,
+   "ssp": "iso",
+   "bottom": "mud",
+   "range_km": 0.5,
+   "band": "janus",
+   "band_hz": [
+    9440.0,
+    13600.0
+   ],
+   "n_arrivals": 10,
+   "first_arrival_s": 0.332897455,
+   "rms_delay_spread_ms": 3.734971525351746,
+   "max_delay_ms": 55.324344999999994,
+   "tl_db_fc": 52.47613278392813,
+   "thorp_db_per_km_fc": 1.528227876500051,
+   "seabed_line": "100.0 1470.0 0.0 1.2 0.08"
+  },
+  {
+   "id": "D100-iso-mud-0.5km-high",
+   "depth_m": 100.0,
+   "ssp": "iso",
+   "bottom": "mud",
+   "range_km": 0.5,
+   "band": "high",
+   "band_hz": [
+    22920.0,
+    27080.0
+   ],
+   "n_arrivals": 6,
+   "first_arrival_s": 0.332897723,
+   "rms_delay_spread_ms": 3.68418679655296,
+   "max_delay_ms": 55.32437500000004,
+   "tl_db_fc": 54.10857631281316,
+   "thorp_db_per_km_fc": 6.10480510125598,
+   "seabed_line": "100.0 1470.0 0.0 1.2 0.08"
+  },
+  {
+   "id": "D100-iso-mud-1km-janus",
+   "depth_m": 100.0,
+   "ssp": "iso",
+   "bottom": "mud",
+   "range_km": 1.0,
+   "band": "janus",
+   "band_hz": [
+    9440.0,
+    13600.0
+   ],
+   "n_arrivals": 6,
+   "first_arrival_s": 0.665795386,
+   "rms_delay_spread_ms": 1.9963725814837026,
+   "max_delay_ms": 29.315411999999984,
+   "tl_db_fc": 58.28631133953894,
+   "thorp_db_per_km_fc": 1.528227876500051,
+   "seabed_line": "100.0 1470.0 0.0 1.2 0.08"
+  },
+  {
+   "id": "D100-iso-mud-1km-high",
+   "depth_m": 100.0,
+   "ssp": "iso",
+   "bottom": "mud",
+   "range_km": 1.0,
+   "band": "high",
+   "band_hz": [
+    22920.0,
+    27080.0
+   ],
+   "n_arrivals": 6,
+   "first_arrival_s": 0.665795505,
+   "rms_delay_spread_ms": 1.990756450591804,
+   "max_delay_ms": 29.315472000000064,
+   "tl_db_fc": 62.87551570696553,
+   "thorp_db_per_km_fc": 6.10480510125598,
+   "seabed_line": "100.0 1470.0 0.0 1.2 0.08"
+  },
+  {
+   "id": "D100-iso-mud-2km-janus",
+   "depth_m": 100.0,
+   "ssp": "iso",
+   "bottom": "mud",
+   "range_km": 2.0,
+   "band": "janus",
+   "band_hz": [
+    9440.0,
+    13600.0
+   ],
+   "n_arrivals": 9,
+   "first_arrival_s": 1.33159101,
+   "rms_delay_spread_ms": 2.318297313931822,
+   "max_delay_ms": 26.37064000000011,
+   "tl_db_fc": 65.00783347158512,
+   "thorp_db_per_km_fc": 1.528227876500051,
+   "seabed_line": "100.0 1470.0 0.0 1.2 0.08"
+  },
+  {
+   "id": "D100-iso-mud-2km-high",
+   "depth_m": 100.0,
+   "ssp": "iso",
+   "bottom": "mud",
+   "range_km": 2.0,
+   "band": "high",
+   "band_hz": [
+    22920.0,
+    27080.0
+   ],
+   "n_arrivals": 9,
+   "first_arrival_s": 1.33159113,
+   "rms_delay_spread_ms": 2.304512641070254,
+   "max_delay_ms": 26.370639999999888,
+   "tl_db_fc": 74.17184540595218,
+   "thorp_db_per_km_fc": 6.10480510125598,
+   "seabed_line": "100.0 1470.0 0.0 1.2 0.08"
+  },
+  {
+   "id": "D100-iso-mud-5km-janus",
+   "depth_m": 100.0,
+   "ssp": "iso",
+   "bottom": "mud",
+   "range_km": 5.0,
+   "band": "janus",
+   "band_hz": [
+    9440.0,
+    13600.0
+   ],
+   "n_arrivals": 14,
+   "first_arrival_s": 3.32897782,
+   "rms_delay_spread_ms": 2.181889177723423,
+   "max_delay_ms": 32.46546000000006,
+   "tl_db_fc": 75.80670714884216,
+   "thorp_db_per_km_fc": 1.528227876500051,
+   "seabed_line": "100.0 1470.0 0.0 1.2 0.08"
+  },
+  {
+   "id": "D100-iso-mud-5km-high",
+   "depth_m": 100.0,
+   "ssp": "iso",
+   "bottom": "mud",
+   "range_km": 5.0,
+   "band": "high",
+   "band_hz": [
+    22920.0,
+    27080.0
+   ],
+   "n_arrivals": 14,
+   "first_arrival_s": 3.32897782,
+   "rms_delay_spread_ms": 2.171414083594722,
+   "max_delay_ms": 32.46569999999993,
+   "tl_db_fc": 98.70016304336252,
+   "thorp_db_per_km_fc": 6.10480510125598,
+   "seabed_line": "100.0 1470.0 0.0 1.2 0.08"
+  },
+  {
+   "id": "D100-summer-sand-0.5km-janus",
+   "depth_m": 100.0,
+   "ssp": "summer",
+   "bottom": "sand",
+   "range_km": 0.5,
+   "band": "janus",
+   "band_hz": [
+    9440.0,
+    13600.0
+   ],
+   "n_arrivals": 38,
+   "first_arrival_s": 0.335451424,
+   "rms_delay_spread_ms": 8.333030008681352,
+   "max_delay_ms": 468.86247399999996,
+   "tl_db_fc": 39.50450597185529,
+   "thorp_db_per_km_fc": 1.528227876500051,
+   "seabed_line": "100.0 1725.0 0.0 1.95 0.8"
+  },
+  {
+   "id": "D100-summer-sand-0.5km-high",
+   "depth_m": 100.0,
+   "ssp": "summer",
+   "bottom": "sand",
+   "range_km": 0.5,
+   "band": "high",
+   "band_hz": [
+    22920.0,
+    27080.0
+   ],
+   "n_arrivals": 31,
+   "first_arrival_s": 0.335451424,
+   "rms_delay_spread_ms": 6.5553844759900795,
+   "max_delay_ms": 468.86235500000004,
+   "tl_db_fc": 39.19769916352005,
+   "thorp_db_per_km_fc": 6.10480510125598,
+   "seabed_line": "100.0 1725.0 0.0 1.95 0.8"
+  },
+  {
+   "id": "D100-summer-sand-1km-janus",
+   "depth_m": 100.0,
+   "ssp": "summer",
+   "bottom": "sand",
+   "range_km": 1.0,
+   "band": "janus",
+   "band_hz": [
+    9440.0,
+    13600.0
+   ],
+   "n_arrivals": 39,
+   "first_arrival_s": 0.663241267,
+   "rms_delay_spread_ms": 10.136926453947732,
+   "max_delay_ms": 428.54809299999994,
+   "tl_db_fc": 44.09388584994965,
+   "thorp_db_per_km_fc": 1.528227876500051,
+   "seabed_line": "100.0 1725.0 0.0 1.95 0.8"
+  },
+  {
+   "id": "D100-summer-sand-1km-high",
+   "depth_m": 100.0,
+   "ssp": "summer",
+   "bottom": "sand",
+   "range_km": 1.0,
+   "band": "high",
+   "band_hz": [
+    22920.0,
+    27080.0
+   ],
+   "n_arrivals": 36,
+   "first_arrival_s": 0.663811207,
+   "rms_delay_spread_ms": 10.00273471173316,
+   "max_delay_ms": 427.97815299999996,
+   "tl_db_fc": 48.09783536779287,
+   "thorp_db_per_km_fc": 6.10480510125598,
+   "seabed_line": "100.0 1725.0 0.0 1.95 0.8"
+  },
+  {
+   "id": "D100-summer-sand-2km-janus",
+   "depth_m": 100.0,
+   "ssp": "summer",
+   "bottom": "sand",
+   "range_km": 2.0,
+   "band": "janus",
+   "band_hz": [
+    9440.0,
+    13600.0
+   ],
+   "n_arrivals": 57,
+   "first_arrival_s": 1.33228922,
+   "rms_delay_spread_ms": 21.863830443114978,
+   "max_delay_ms": 331.8463599999999,
+   "tl_db_fc": 50.67629728416677,
+   "thorp_db_per_km_fc": 1.528227876500051,
+   "seabed_line": "100.0 1725.0 0.0 1.95 0.8"
+  },
+  {
+   "id": "D100-summer-sand-2km-high",
+   "depth_m": 100.0,
+   "ssp": "summer",
+   "bottom": "sand",
+   "range_km": 2.0,
+   "band": "high",
+   "band_hz": [
+    22920.0,
+    27080.0
+   ],
+   "n_arrivals": 68,
+   "first_arrival_s": 1.33207011,
+   "rms_delay_spread_ms": 23.842524894927127,
+   "max_delay_ms": 373.31534,
+   "tl_db_fc": 59.90274979400807,
+   "thorp_db_per_km_fc": 6.10480510125598,
+   "seabed_line": "100.0 1725.0 0.0 1.95 0.8"
+  },
+  {
+   "id": "D100-summer-sand-5km-janus",
+   "depth_m": 100.0,
+   "ssp": "summer",
+   "bottom": "sand",
+   "range_km": 5.0,
+   "band": "janus",
+   "band_hz": [
+    9440.0,
+    13600.0
+   ],
+   "n_arrivals": 294,
+   "first_arrival_s": 3.32254529,
+   "rms_delay_spread_ms": 33.64450093879949,
+   "max_delay_ms": 492.39612,
+   "tl_db_fc": 61.382495265897006,
+   "thorp_db_per_km_fc": 1.528227876500051,
+   "seabed_line": "100.0 1725.0 0.0 1.95 0.8"
+  },
+  {
+   "id": "D100-summer-sand-5km-high",
+   "depth_m": 100.0,
+   "ssp": "summer",
+   "bottom": "sand",
+   "range_km": 5.0,
+   "band": "high",
+   "band_hz": [
+    22920.0,
+    27080.0
+   ],
+   "n_arrivals": 443,
+   "first_arrival_s": 3.32307053,
+   "rms_delay_spread_ms": 31.918162936888262,
+   "max_delay_ms": 460.3910400000002,
+   "tl_db_fc": 84.59183642753281,
+   "thorp_db_per_km_fc": 6.10480510125598,
+   "seabed_line": "100.0 1725.0 0.0 1.95 0.8"
+  },
+  {
+   "id": "D100-summer-mud-0.5km-janus",
+   "depth_m": 100.0,
+   "ssp": "summer",
+   "bottom": "mud",
+   "range_km": 0.5,
+   "band": "janus",
+   "band_hz": [
+    9440.0,
+    13600.0
+   ],
+   "n_arrivals": 11,
+   "first_arrival_s": 0.335451424,
+   "rms_delay_spread_ms": 0.48898466952522307,
+   "max_delay_ms": 52.26525700000001,
+   "tl_db_fc": 39.759663565789445,
+   "thorp_db_per_km_fc": 1.528227876500051,
+   "seabed_line": "100.0 1470.0 0.0 1.2 0.08"
+  },
+  {
+   "id": "D100-summer-mud-0.5km-high",
+   "depth_m": 100.0,
+   "ssp": "summer",
+   "bottom": "mud",
+   "range_km": 0.5,
+   "band": "high",
+   "band_hz": [
+    22920.0,
+    27080.0
+   ],
+   "n_arrivals": 9,
+   "first_arrival_s": 0.335451424,
+   "rms_delay_spread_ms": 0.25071030115433535,
+   "max_delay_ms": 52.265196999999986,
+   "tl_db_fc": 39.369924627320245,
+   "thorp_db_per_km_fc": 6.10480510125598,
+   "seabed_line": "100.0 1470.0 0.0 1.2 0.08"
+  },
+  {
+   "id": "D100-summer-mud-1km-janus",
+   "depth_m": 100.0,
+   "ssp": "summer",
+   "bottom": "mud",
+   "range_km": 1.0,
+   "band": "janus",
+   "band_hz": [
+    9440.0,
+    13600.0
+   ],
+   "n_arrivals": 15,
+   "first_arrival_s": 0.663241267,
+   "rms_delay_spread_ms": 0.25788599043841226,
+   "max_delay_ms": 30.693770000000065,
+   "tl_db_fc": 44.3316758724787,
+   "thorp_db_per_km_fc": 1.528227876500051,
+   "seabed_line": "100.0 1470.0 0.0 1.2 0.08"
+  },
+  {
+   "id": "D100-summer-mud-1km-high",
+   "depth_m": 100.0,
+   "ssp": "summer",
+   "bottom": "mud",
+   "range_km": 1.0,
+   "band": "high",
+   "band_hz": [
+    22920.0,
+    27080.0
+   ],
+   "n_arrivals": 16,
+   "first_arrival_s": 0.663811207,
+   "rms_delay_spread_ms": 0.24907926634786834,
+   "max_delay_ms": 30.123830000000073,
+   "tl_db_fc": 48.313996163168696,
+   "thorp_db_per_km_fc": 6.10480510125598,
+   "seabed_line": "100.0 1470.0 0.0 1.2 0.08"
+  },
+  {
+   "id": "D100-summer-mud-2km-janus",
+   "depth_m": 100.0,
+   "ssp": "summer",
+   "bottom": "mud",
+   "range_km": 2.0,
+   "band": "janus",
+   "band_hz": [
+    9440.0,
+    13600.0
+   ],
+   "n_arrivals": 40,
+   "first_arrival_s": 1.33228922,
+   "rms_delay_spread_ms": 0.33113728609246074,
+   "max_delay_ms": 24.41977999999989,
+   "tl_db_fc": 50.991075336716285,
+   "thorp_db_per_km_fc": 1.528227876500051,
+   "seabed_line": "100.0 1470.0 0.0 1.2 0.08"
+  },
+  {
+   "id": "D100-summer-mud-2km-high",
+   "depth_m": 100.0,
+   "ssp": "summer",
+   "bottom": "mud",
+   "range_km": 2.0,
+   "band": "high",
+   "band_hz": [
+    22920.0,
+    27080.0
+   ],
+   "n_arrivals": 51,
+   "first_arrival_s": 1.33207011,
+   "rms_delay_spread_ms": 0.21176248509108897,
+   "max_delay_ms": 24.638769999999923,
+   "tl_db_fc": 60.51448059007302,
+   "thorp_db_per_km_fc": 6.10480510125598,
+   "seabed_line": "100.0 1470.0 0.0 1.2 0.08"
+  },
+  {
+   "id": "D100-summer-mud-5km-janus",
+   "depth_m": 100.0,
+   "ssp": "summer",
+   "bottom": "mud",
+   "range_km": 5.0,
+   "band": "janus",
+   "band_hz": [
+    9440.0,
+    13600.0
+   ],
+   "n_arrivals": 125,
+   "first_arrival_s": 3.32254529,
+   "rms_delay_spread_ms": 1.3590163671837578,
+   "max_delay_ms": 35.46928999999999,
+   "tl_db_fc": 61.71285921016181,
+   "thorp_db_per_km_fc": 1.528227876500051,
+   "seabed_line": "100.0 1470.0 0.0 1.2 0.08"
+  },
+  {
+   "id": "D100-summer-mud-5km-high",
+   "depth_m": 100.0,
+   "ssp": "summer",
+   "bottom": "mud",
+   "range_km": 5.0,
+   "band": "high",
+   "band_hz": [
+    22920.0,
+    27080.0
+   ],
+   "n_arrivals": 185,
+   "first_arrival_s": 3.32307053,
+   "rms_delay_spread_ms": 1.548774837273601,
+   "max_delay_ms": 32.63735000000034,
+   "tl_db_fc": 84.8017848676908,
+   "thorp_db_per_km_fc": 6.10480510125598,
+   "seabed_line": "100.0 1470.0 0.0 1.2 0.08"
+  }
+ ],
+ "versions": {
+  "python": "3.12.13",
+  "aubellhop": "0.2.1",
+  "gsw": "3.6.23",
+  "numpy": "2.5.5"
+ }
+}

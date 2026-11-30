@@ -1,0 +1,221 @@
+% =====================================================================
+%  Acoustic Data Link -- Experiment 3 detectability study (prompt C3)
+%  Compile from experiment-3/: pdflatex c3_report.tex (twice)
+%  Numbers: detect/analyze_c3.py reading data/c3/*.json and data/rooms_test.json
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{steel}{HTML}{3E6D8E}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{steel}}{\thesubsection}{0.6em}{}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.4em}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Acoustic Data Link \textperiodcentered{} Detectability (C3)}
+\rhead{\small 29 Nov 2026}
+\cfoot{\small\thepage}
+\setlength{\headheight}{13pt}
+\newcommand{\f}[1]{\texttt{\small #1}}
+\newcommand{\q}[1]{\textit{``#1''}}
+\input{tables/c3_values.tex}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{navy} Can Willie Detect the Link? Detectability of W1--W3 and the MFSK Baseline\par}
+\vspace{0.2cm}
+{\small Rhydham Mittal \textperiodcentered{} Acoustic Data Link \textperiodcentered{} prompt C3\par}
+\end{center}
+
+\section*{Result: the detector wins}
+\begin{itemize}
+  \item \textbf{No covert operating point.} No waveform has a transmit power at which Bob
+  decodes most frames while Willie stays near chance. At every power where Bob's frame error
+  rate is at most 50\%, the CNN detects every waveform in at least 85\% of the windows, at a
+  false-alarm rate of $P_{FA}=0.01$.
+  \item \textbf{The strongest detectors} are the CNN on log-spectrograms and, for the DSSS
+  waveforms, the cyclostationary detectors (chip-rate line and carrier doubling).
+  \item \textbf{Low power hides the signal, but from Bob too.} The waveforms are hard to detect
+  only at powers where Bob fails as well. For example, W3 at 12 dB: CNN $P_D$ 28\%, Bob's
+  frame error rate 90\%.
+  \item \textbf{Energy, flatness and kurtosis detectors fail} in real room noise: their $P_D$
+  stays close to $P_{FA}$ except at the highest powers. This confirms the C1 analysis that
+  uncertainty about the noise level defeats energy detection; it does not stop the structured
+  detectors.
+  \item \textbf{Sanity check passed:} the MFSK baseline is easy to detect (CNN $P_D$ 70\% even
+  at 8 dB, where Bob decodes nothing).
+  \item \textbf{Rustle's ``$>80\%$ eavesdropper error'' is not reproduced} for these waveforms
+  (Section~\ref{sec:rustle}).
+\end{itemize}
+
+\tableofcontents
+
+% =====================================================================
+\section{Setup (threat model A4)}
+% =====================================================================
+\textbf{Willie.} Passive. He knows the band, the waveform family and its public parameters, but
+not the key (W1). For W3 the CNN was trained on transmissions with random keys other than the
+true key (W2), and Willie does not know the timing (W3).
+
+\textbf{Rooms and noise.}
+\begin{itemize}
+  \item \textbf{BUT ReverbDB only.} It is the only part of the channel bank with real
+  noise-only recordings (``silence'', 60 s per microphone position, 16 kHz).
+  \item \textbf{Recordings available:} \silTune{} in the tuning rooms, but only \silTest{} in
+  the test rooms. Only 2 of the 4 BUT test rooms (D105, Q301) have them, so test windows come
+  from those 2 rooms.
+  \item \textbf{Noise level:} each recording keeps its natural level (one global gain), so Willie
+  faces real differences in noise level between rooms.
+\end{itemize}
+
+\textbf{Windows} (threat model W8--W9; proposal T2 used as the default):
+\begin{itemize}
+  \item \textbf{Length:} 12 s, at least two frames for every modem.
+  \item \textbf{$H_0$:} a random segment of a silence recording.
+  \item \textbf{$H_1$:} the same kind of segment plus one frame at a random offset. The frame
+  passes through a \emph{different} BUT impulse response of the same room than Bob's.
+  \item \textbf{No path loss:} the bank's impulse responses are unit-energy, so path loss is not
+  modelled. Results are therefore also given against SNR at Willie. Only one microphone class is
+  modelled (W-ideal); the device response comes in C5.
+\end{itemize}
+
+\textbf{Transmit power.} $E_b/N_0$ per payload bit relative to the median room-noise floor in
+each modem's band, on the same grid as C2. Bob's frame error rate and BER are taken from C2's
+test rows for the BUT test rooms at 1--5 m ($n=503$ frames per point).
+
+\textbf{Detection} (D1--D4):
+\begin{itemize}
+  \item \textbf{Threshold:} the 0.99 quantile of 10\,000 tuning-room $H_0$ windows (proposal
+  T4).
+  \item \textbf{$P_D$:} measured on \nHonePoint{} test $H_1$ windows per power, with Wilson
+  intervals.
+  \item \textbf{Realised $P_{FA}$:} measured on \nHzeroTest{} test $H_0$ windows.
+  \item \textbf{ROC curves} come from the test windows.
+\end{itemize}
+No detector, threshold or model saw a test room before the single test stage.
+
+\subsection{Detectors}
+\begin{enumerate}
+  \item \textbf{Energy:} wideband mean power (0--8 kHz), and the ratio of in-band to
+  out-of-band power.
+  \item \textbf{Spectrogram:} negative log spectral flatness of the time-averaged in-band
+  spectrum, and the maximum temporal kurtosis over in-band frequency bins.
+  \item \textbf{Cyclostationary:} the envelope line at the chip rate ($R_c=2400$ Hz), and BPSK
+  carrier doubling (the conjugate cyclic feature at $2f_c$). Both use the DSSS parameters for
+  every waveform.
+  \item \textbf{CNN:} three $3\times3$ convolution layers with global average and max pooling,
+  on a 64-band log spectrogram. It has \cnnParams{} parameters (\cnnKB{} KB on disk), and was
+  trained on CPU with PyTorch 2.15.0 on \nTrainHone{} $H_1$ and \nTrainHzero{} $H_0$
+  tuning windows per waveform (12 epochs).
+\end{enumerate}
+
+% =====================================================================
+\section{Key figure: Bob and Willie on one transmit-power axis}
+% =====================================================================
+\begin{center}\includegraphics[width=\linewidth]{figures/c3_key.pdf}\end{center}
+The coloured lines are Willie's $P_D$ for each detector; the dashed and dotted black lines are
+Bob's frame error rate and BER. Wherever Bob's curves are low, the CNN curve is near 1.
+
+% =====================================================================
+\section{Detection probability per waveform}
+% =====================================================================
+Each table gives $P_D$ (\%) at $P_{FA}=0.01$ against $E_b/N_0$ per payload bit (dB). The last
+column is the false-alarm rate actually reached on test-room noise.
+
+\textbf{96-MFSK (B3)}
+\begin{center}\scriptsize\input{tables/c3_MFSK.tex}\end{center}
+\textbf{W1 DSSS (m-sequence)}
+\begin{center}\scriptsize\input{tables/c3_W1.tex}\end{center}
+\textbf{W2 chirp BOK}
+\begin{center}\scriptsize\input{tables/c3_W2.tex}\end{center}
+\textbf{W3 keyed DSSS}
+\begin{center}\scriptsize\input{tables/c3_W3.tex}\end{center}
+
+\textbf{Observations:}
+\begin{itemize}
+  \item \textbf{Realised false alarms:} the rates on test-room noise lie between 0 and 1.4\%,
+  close to the 1\% design value.
+  \item \textbf{Kurtosis never fires:} its threshold is set by transient sounds in the real
+  recordings.
+  \item \textbf{The chip-rate detector also flags BOK} (W2), though BOK has no chips. Its 25 ms
+  symbols repeat at 40 Hz, and the 60th harmonic of that falls exactly on 2400 Hz. This
+  coincidence comes from the C2 dimensioning.
+  \item \textbf{The key does not hide W3.} W3's fresh per-bit keyed chips do not hide it from the
+  CNN or the cyclostationary detectors. A key hides \emph{which} chips are sent, not the band,
+  the BPSK structure or the chip rate.
+\end{itemize}
+
+% =====================================================================
+\section{Against SNR at Willie, and ROC curves}
+% =====================================================================
+\begin{center}\includegraphics[width=\linewidth]{figures/c3_pd_vs_snr.pdf}\end{center}
+\begin{center}\includegraphics[width=\linewidth]{figures/c3_roc20.pdf}\end{center}
+The ROC curves are at $E_b/N_0=20$ dB, where the mean SNR at Willie is about $-1.5$ dB in the
+band. There, the CNN's area under the curve is 0.98 or more for every waveform.
+
+% =====================================================================
+\section{Comparison with Rustle}\label{sec:rustle}
+% =====================================================================
+\begin{itemize}
+  \item \textbf{Rustle's claim} (Jin et al., IEEE/ACM ToN 2024): \q{the eavesdropper's error
+  rate on detecting the signal is higher than 80\%}. Their error is misses plus false alarms,
+  at the eavesdropper's best threshold (paper, p.~10).
+  \item \textbf{The same quantity here,} $\min_\tau(P_\text{miss}+P_{FA})$ over all
+  thresholds and all our detectors, is in the last row of each table. At powers where Bob
+  decodes most frames it is 0--9\%. Even at 8 dB, where Bob decodes almost nothing, it is at
+  most 70\% (W1).
+  \item \textbf{Why the numbers differ:}
+  \begin{itemize}
+    \item \textbf{Different detector.} Rustle's eavesdropper is a correlation detector that
+    does not know the key, so it looks for the one thing the key hides. Ours include detectors
+    that ignore the key altogether: they look for band-limited energy structure, a chip-rate
+    line, carrier doubling, or anything a CNN can learn from examples made with other keys.
+    \item \textbf{Different waveform.} Rustle's sequences are designed so that their key
+    correlation is the only distinguishing feature. W1--W3 are conventional BPSK DSSS and chirp
+    signals at about 13 b/s.
+    \item \textbf{Different scale.} An error of 80\% means $P_D-P_{FA}\le0.2$ at every
+    threshold, i.e.\ near chance.
+  \end{itemize}
+  \item \textbf{Conclusion:} these results do not contradict Rustle, which defined its
+  eavesdropper differently. They show that against keyless structured detectors these
+  waveforms are not covert.
+\end{itemize}
+
+% =====================================================================
+\section{What this means for the project}
+% =====================================================================
+\begin{itemize}
+  \item \textbf{H3 does not hold} for W1--W3 in these rooms. H3 says that at the SNR where Bob
+  reaches BER $\le10^{-3}$, an energy detector and a trained detector both perform close to
+  chance. The energy detector is near chance, but the trained detector (CNN) is not. Bob never
+  reaches BER $10^{-3}$ on these test rooms, even at 32 dB (C2), and at every power where he
+  decodes most frames the CNN detects $\ge85\%$ of windows. Charter proposal P4 (a numerical
+  threshold for ``close to chance'') is still open; under the H3 wording the trained detector
+  already fails it.
+  \item \textbf{What a covert design would need:} a waveform without BPSK carrier and chip-rate
+  features (for example noise-like shaping without a fixed carrier, as in Rustle), and lower
+  power with longer integration at Bob. That means a lower data rate.
+  \item \textbf{Limits of this study:}
+  \begin{itemize}
+    \item only 2 test rooms (silence recordings exist only there);
+    \item no path loss, and one microphone class;
+    \item Willie's windows each contain exactly one frame;
+    \item Willie knows the waveform family (Kerckhoffs). A Willie without that knowledge would
+    be weaker.
+  \end{itemize}
+\end{itemize}
+\end{document}

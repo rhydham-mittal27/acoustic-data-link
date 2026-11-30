@@ -1,0 +1,177 @@
+% =====================================================================
+%  Acoustic Data Link -- Experiment 4 toolchain gate (prompt D1)
+%  Compile from experiment-4/: pdflatex toolchain.tex (twice)
+%  Numbers: d1_gate.py -> data/d1_arrivals.json, tables/d1_values.tex
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{steel}{HTML}{3E6D8E}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{steel}}{\thesubsection}{0.6em}{}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.4em}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Acoustic Data Link \textperiodcentered{} Experiment 4 toolchain (D1)}
+\rhead{\small 30 Nov 2026}
+\cfoot{\small\thepage}
+\setlength{\headheight}{13pt}
+\DeclareUrlCommand\f{\def\UrlFont{\ttfamily\small}}
+\input{tables/d1_values.tex}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{navy} Can Bellhop Run Here? The Experiment 4 Toolchain Gate\par}
+\vspace{0.2cm}
+{\small Rhydham Mittal \textperiodcentered{} Acoustic Data Link \textperiodcentered{} prompt D1\par}
+\end{center}
+
+\section*{Result: the gate passes with option 1}
+\begin{itemize}
+  \item \textbf{Bellhop runs natively on this Windows~11 laptop}, with no paid tools, no WSL and no
+  change to the system: the pre-compiled \f{bellhop.exe} in the \f{aubellhop} 0.2.1 Windows wheel,
+  plus four GNU Fortran runtime DLLs that it needs and Windows lacks. The DLLs come from signed MSYS2
+  packages and live only in \f{experiment-4/runtime/}; they are put on \f{PATH} for the Bellhop
+  process alone.
+  \item \textbf{Reproduced and checked against an exact solution.} aubellhop's own example
+  (isovelocity shallow water over a fluid seabed) gives \dOneNarr{} arrivals. For this case the
+  method of images is exact; Bellhop matches it to within \dOneDelayErr\,\textmu s in delay on every
+  arrival and to within \dOneMagErr\,dB in amplitude on every one of the \dOnePaths{} eigenpaths.
+  \item \textbf{Two pitfalls found} that matter for D2: aubellhop silently adds a seabed absorption
+  of \dOneAbsorp\,dB/(m\,kHz) when none is given, and Bellhop fails on long working-file paths.
+  \item Options 2 (WSL) and 3 (own ray model) were not needed, as the prompt says to stop at the
+  first option that works. No WSL was installed.
+\end{itemize}
+
+\section{Every attempt, in order}
+\begin{tabular}{@{}p{0.6cm}p{5.2cm}p{10.6cm}@{}}
+\toprule
+& Attempt & Outcome\\
+\midrule
+1a & \f{aubellhop==0.2.1} on the project's Python 3.14 & \textbf{Failed.} The release has a Windows
+wheel only for CPython 3.12 (\f{cp312-win_amd64}); on 3.14 pip builds the source distribution, which
+stops with \emph{``RuntimeError: gfortran compiler not found''}.\\
+1b & The Windows wheel on Python 3.12 (fetched by \f{uv} into the user's profile; no administrator
+rights) & \textbf{Failed.} The package imports and contains \f{bin/bellhop.exe} (\dOneExeMB\,MB) and
+\f{bellhop3d.exe}, but \f{aubellhop.demo()} ends with exit code 3221225781 $=$ \texttt{0xC0000135},
+\emph{STATUS\_DLL\_NOT\_FOUND}. Its import table lists \f{libgcc_s_seh-1.dll}, \f{libgfortran-5.dll},
+\f{KERNEL32.dll} and \f{msvcrt.dll}. \f{libgfortran-5.dll} is not on the machine; \f{libgcc_s_seh-1.dll}
+was found only because Git for Windows happens to ship one.\\
+1c & 1b plus the GNU Fortran runtime from MSYS2 & \textbf{Works.} \f{aubellhop.demo()}:
+\dOneNarr{} arrivals in 0.62\,s. Details in Section~\ref{sec:runtime}.\\
+-- & Long working-file path & \textbf{Pitfall.} With \f{fname_base} set to a path of about 110
+characters, \f{bellhop.exe} stops with \emph{``ERROR STOP Fatal Error''} in
+\f{ReadEnvironmentBell.f90}; the same run with the short relative path \f{work/d1} works. The cause
+was not traced further (a fixed-length file-name buffer in the Fortran code is likely but not
+verified); all scripts use short relative paths.\\
+2 & WSL2 Ubuntu, build the Acoustics Toolbox & \textbf{Not attempted}: option 1 worked, and the prompt
+forbids installing WSL without asking.\\
+3 & Own image / ray model & \textbf{Not needed as a replacement}; the image method is used below as the
+exact reference for the check.\\
+\bottomrule
+\end{tabular}
+
+\section{The runtime DLLs}\label{sec:runtime}
+\begin{itemize}
+  \item \textbf{Packages} (\url{https://repo.msys2.org/mingw/mingw64/}): \f{libgfortran}, \f{libquadmath}
+  and \f{libgcc} 16.2.0-7 (published 13 Nov 2026), and \f{libwinpthread} 14.0.0.r598 (3 Nov 2026).
+  Only versions at least two weeks old were taken. \f{libquadmath-0.dll} is needed by
+  \f{libgfortran-5.dll}; \f{libwinpthread-1.dll} by the GCC runtime.
+  \item \textbf{Authenticity.} Each package's detached GPG signature was verified: good signatures by
+  key \texttt{5F94 4B02 7F7F E209 1985 AA2E FA11 531A A0AA 7F57} (``MSYS2 development key''). That
+  key is itself signed by three of the five MSYS2 master keys listed in \f{msys2-trusted} of the
+  official keyring (\url{https://github.com/msys2/MSYS2-keyring}). The check used a temporary keyring;
+  the author's own GPG configuration was not touched.
+  \item \textbf{Reproducible fetch.} \f{get_runtime.py} downloads the same four files, refuses to unpack
+  any whose SHA-256 differs from the verified download, and extracts only the DLLs into
+  \f{experiment-4/runtime/} (git-ignored: third-party binaries are not committed).
+  \item \textbf{No system change.} \f{bh.py} sets \f{PATH} for the current process only to
+  \f{runtime/}, the Python folder and the Windows system folders, so that no other program's copy of a
+  DLL (such as Git's) is picked up by accident.
+\end{itemize}
+
+\section{Reproduction and check}
+\subsection{Case}
+aubellhop's own example (\f{aubellhop.demo()}): water depth 25\,m, sound speed 1500\,m/s everywhere,
+pressure-release surface, fluid seabed with sound speed 1600\,m/s and density 1600\,kg/m$^3$ (water
+1000\,kg/m$^3$), source at 5\,m, receiver at 10\,m depth and 1000\,m range, 25\,kHz, Gaussian beams,
+arrivals mode.
+
+\subsection{Exact reference}
+In an isovelocity layer every ray path is a straight line from an image of the source. With $D$ the
+depth and $z_s$, $z_r$, $r$ the source depth, receiver depth and range, the images lie at $2kD\pm z_s$;
+a path with $n_s$ surface and $n_b$ bottom reflections has length $L=\sqrt{r^2+(z_r-z_{\rm img})^2}$,
+delay $L/c$ and amplitude
+\[ |p| = \frac{1}{L}\,|R_s|^{n_s}\,|R_b(\theta)|^{n_b}, \qquad |R_s| = 1, \]
+with $R_b$ the Rayleigh reflection coefficient of the fluid--fluid seabed at the path's grazing angle
+$\theta$. The seabed absorption that aubellhop writes into Bellhop's input (below) is included as a
+complex sound speed with the Acoustics Toolbox conversion (dB/(m\,kHz) $\rightarrow$ dB per wavelength
+$\rightarrow$ loss tangent).
+
+\subsection{Result}
+\begin{center}\includegraphics[width=\linewidth]{figures/d1_arrivals.pdf}\end{center}
+\vspace{-6pt}
+{\small Left: Bellhop arrivals (stems) and the exact image-method amplitudes (crosses). Middle: the
+impulse response built by \f{aubellhop.arrivals_to_impulse_response} at 96\,kHz. Right: Bellhop minus
+exact, per eigenpath, against the grazing angle at the seabed.}
+\begin{itemize}
+  \item \textbf{Delays:} all \dOneNarr{} arrivals within \dOneDelayErr\,\textmu s of $L/c$.
+  \item \textbf{Amplitudes:} the \dOneNfar{} arrivals more than 2$^\circ$ from the critical grazing angle
+  ($\arccos(1500/1600) = \dOneCrit^\circ$) agree within \dOneMagErrFar\,dB.
+  \item \textbf{Near the critical angle} Bellhop lists \dOneSplit{} eigenpaths twice (neighbouring beams
+  that straddle the abrupt change of $R_b$); each entry alone is off by up to \dOneMagErrRaw\,dB, but the
+  complex sum of the two entries matches the exact path. Summed per path, all \dOnePaths{} eigenpaths
+  agree within \dOneMagErr\,dB. Anyone using single arrival entries near a critical angle must merge
+  such pairs.
+\end{itemize}
+
+\subsection{The silent seabed absorption}
+Bellhop's input file written by aubellhop (kept with \f{debug=True}) contains, on the seabed line,
+\texttt{25.0 1600 0.0 1.6 0.1}: an absorption of \dOneAbsorp\,dB/(m\,kHz), although the environment
+did not set one (\f{bottom_attenuation} is \texttt{None}). Ignoring it, the comparison would show
+errors of up to \dOneLossless\,dB away from the critical angle, growing with every bottom bounce; with
+it, they vanish. \textbf{D2 must set the seabed absorption explicitly} and state its source.
+
+\section{Versions}
+\begin{tabular}{@{}lp{12.6cm}@{}}
+\toprule
+Python & 3.12.13 (uv-managed, in the user profile; Experiment 4 has its own \f{pyproject.toml} and
+\f{uv.lock})\\
+aubellhop & 0.2.1 (\f{bellhop.exe} SHA-256 begins \texttt{\dOneExeSha})\\
+Bellhop & aubellhop's build; its print file names itself ``BELLHOP/BELLHOP3D'' without a version\\
+numpy / scipy / pandas & 2.5.5 / 1.18.1 / 3.1.1\\
+matplotlib / zstandard & 3.11.2 / 0.23.0\\
+GNU Fortran runtime & MSYS2 \f{libgfortran}, \f{libquadmath}, \f{libgcc} 16.2.0-7; \f{libwinpthread}
+14.0.0.r598\\
+\bottomrule
+\end{tabular}
+
+\section{Limits and notes for D2}
+\begin{itemize}
+  \item The check covers one isovelocity case. It confirms that the binary runs and computes what
+  Bellhop should; it does not test refracting sound-speed profiles, range-dependent bathymetry or
+  transmission-loss mode, which D2 will use.
+  \item Experiment 4 needs Python 3.12 (the only Windows wheel), so it is a separate project from the
+  Python 3.14 code of Experiments 2b and 3; data move between them as files.
+  \item aubellhop's licence is not stated in its PyPI metadata; nothing from it is redistributed here.
+  \item Working-file paths must stay short (\f{work/...}).
+\end{itemize}
+
+\vspace{4pt}
+{\small\textbf{Reproduce} (from \f{experiment-4/}): \f{uv sync}, then \f{uv run python get_runtime.py},
+then \f{uv run python d1_gate.py}.}
+\end{document}

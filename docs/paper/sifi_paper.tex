@@ -1,0 +1,245 @@
+% =====================================================================
+%  F2: paper draft (IEEEtran conference). Compile from docs/paper/:
+%    pdflatex sifi_paper; bibtex sifi_paper; pdflatex sifi_paper; pdflatex sifi_paper
+%  Numbers: macros from ../results/synthesis_values.tex (made from the result JSON files by
+%  docs/results/make_synthesis.py). Figures: make_figures.py (from the same JSON files).
+% =====================================================================
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{cite}
+\input{../results/synthesis_values.tex}
+\newcommand{\ci}[2]{[#1,\,#2]}
+
+\begin{document}
+\title{Noise-Like Acoustic Links in Measured Rooms:\\Reliability, Detectability and Jamming}
+\author{\IEEEauthorblockN{Rhydham Mittal}
+\IEEEauthorblockA{Chandigarh University, India\\
+rhydham937@gmail.com}}
+\maketitle
+
+\begin{abstract}
+Short-range acoustic links between laptops and phones are often proposed as hard to notice. We test three
+spread-spectrum waveforms (m-sequence DSSS, chirp binary orthogonal keying, and keyed noise-like DSSS) against a
+tuned 96-tone MFSK baseline on measured room impulse responses split by room, against seven detectors including a
+trained CNN, and against eight jammers. The trained detector finds every spread-spectrum waveform wherever the
+intended receiver decodes most frames, so none of the links is covert against these detectors in the tested rooms. At the pre-declared
+operating point, MFSK loses fewer frames than the best spread-spectrum modem; spread spectrum is, however, about
+3--6\,dB harder to jam with band noise and pulsed noise, and more against fast sweeps. Over simulated and measured shallow-water channels, a
+JANUS-like FH-BFSK baseline beats the same waveforms. All code and results are released.
+\end{abstract}
+
+\begin{IEEEkeywords}
+acoustic communication, covert communication, spread spectrum, signal detection, jamming, reproducibility
+\end{IEEEkeywords}
+
+% =====================================================================
+\section{Introduction}
+Speakers and microphones on commodity devices can carry data through the air~\cite{hanspach2013covert,putz2026evaluating},
+and several systems claim that such links are hard for a third party to notice~\cite{jin2024rustle,shi2021covert}.
+Information theory bounds what is possible: over AWGN channels only $O(\sqrt{n})$ bits can be sent covertly in $n$
+channel uses~\cite{bash2015hiding}. Real rooms add strong multipath, and real devices add band limits; recent work
+shows that many published acoustic schemes fail indoors~\cite{putz2026evaluating}. The same questions matter for
+underwater links, where an open standard, JANUS, exists~\cite{potter2014janus}.
+
+We ask whether a noise-like or spread-spectrum acoustic link can be reliable, hard to detect and hard to jam at the
+same time, using a protocol fixed before the results: hypotheses, metrics and a split by room were frozen first,
+and every deviation is reported. Our contributions are:
+\begin{enumerate}
+  \item \textbf{A detector-centred evaluation on one power axis.} We measure the receiver's frame error rate and
+  the detection probability $P_D$ at $P_{FA}=0.01$ of seven detectors on the same rooms (Fig.~\ref{fig:det}).
+  The result is negative: in the tested rooms, a small CNN detects all spread-spectrum waveforms wherever they are
+  usable.
+  \item \textbf{Jamming curves in measured rooms with a theory check} (Fig.~\ref{fig:jam}). Spread spectrum resists
+  band, swept and pulsed jammers better than MFSK, but a keyed noise-like code is the easiest to jam with tones.
+  \item \textbf{A cross-medium comparison.} The same waveforms lose to a JANUS-like baseline in Bellhop-simulated
+  and in measured underwater channels (Fig.~\ref{fig:uw}), and their ranking reverses between the two.
+\end{enumerate}
+
+% =====================================================================
+\section{Related Work}
+\textbf{In air.} Hanspach and Goetz built a covert acoustic mesh network of laptops~\cite{hanspach2013covert};
+air-gap attacks leak data through screens and smartwatches~\cite{guri2024pixhell,guri2025smartattack}. Chirp-based
+phone links reach tens of metres~\cite{lee2015chirp,shi2023longrange,shi2021covert}. Rustle hides data in
+noise-like signals on commodity hardware and reports an eavesdropper detection error above 80\%~\cite{jin2024rustle};
+its eavesdropper is a single correlation detector with the best threshold. Putz et~al.\ re-implemented published
+schemes on smartphones and found that none of 31 studies released accessible code~\cite{putz2026evaluating}.
+\textbf{Underwater.} JANUS uses FH-BFSK over 13 tone pairs~\cite{potter2014janus}; recent work adds faster
+modes~\cite{lizheng2026janusfast} and authentication~\cite{teglasy2024authentication}. Covert schemes mimic marine
+animals~\cite{kim2023dolphin,bilal2026pseudorca} or hide data in ambient noise~\cite{liu2024ambient}; Casari et~al.\
+show that projector distortion exposes biomimicry~\cite{casari2023projectors}. Watermark replays measured channels for
+fair comparison~\cite{vanwalree2017watermark}.
+\textbf{Gap.} In the papers above, no in-air study evaluates more than one detector class, none reports $P_D$ at a
+fixed $P_{FA}$ against the receiver's error rate on one power axis, none reports jamming curves, and none carries one
+waveform family from air to a JANUS-like underwater comparison. A covert noise-like link on commodity devices is
+\emph{not} new~\cite{jin2024rustle}; our contribution is the evaluation.
+
+% =====================================================================
+\section{System and Threat Model}
+Alice sends to Bob through one room; both share a key out of band. \textbf{Willie}, a passive eavesdropper in the same
+room, knows the band, waveform family and every parameter except the key, following Kerckhoffs' principle~\cite{kerckhoffs1883}, and does not
+know when a frame starts. He may generate unlimited training transmissions with other keys and has noise recordings
+from rooms of the same kind, but never from the test rooms. He decides on 12\,s windows, each holding at least two
+frames; a detector's threshold is set to $P_{FA}=\thrPfa$ on 10\,000 noise windows from tuning rooms, and the
+false-alarm rate it actually achieves on test rooms is reported. The \textbf{jammer} knows the same, is not reactive and
+is simulated only; it is measured by the jammer-to-signal ratio (JSR) at Bob. Confidentiality and integrity of the
+payload are a separate layer (AES-GCM~\cite{nist80038d}) and outside this paper's results; with a 32-bit tag, a
+secured 64-bit frame leaves \eOnePt{} of the \eOneBudget{} payload bits for the message~\cite{adlreports}.
+
+% =====================================================================
+\section{Waveforms and Receivers}
+All modems carry the same 66-bit payload with CRC-16, a rate-1/2 $K=7$ convolutional code and an interleaver, at about
+13\,bit/s goodput, so they are compared at equal goodput and equal energy per payload bit: $E_b/N_0 =
+\mathrm{SNR}_\text{occ}\,BT/66$, with each modem's own occupied band $B$, airtime $T$ and every overhead counted.
+\begin{itemize}
+  \item \textbf{MFSK-B3:} 96-MFSK (0.9--6.9\,kHz) with a 480\,ms chirp preamble and CFAR detection, 30\,ms tones,
+  45\,ms gaps and six-bank tone cycling, tuned on tuning rooms only.
+  \item \textbf{W1:} m-sequence DSSS-DBPSK, $N=63$ chips at 2400\,chip/s, carrier 4\,kHz, 1.6--6.4\,kHz, one correlator.
+  \item \textbf{W2:} chirp binary orthogonal keying, 25\,ms up/down chirps over the same band, two RAKE fingers.
+  \item \textbf{W3:} keyed noise-like DSSS: every bit uses fresh chips from a keyed generator; coherent RAKE with eight
+  fingers.
+\end{itemize}
+The number of RAKE fingers was chosen on tuning rooms. In AWGN, the uncoded BER of each waveform matched theory to
+within 0.5\,dB at $10^{-3}$ before any room was used~\cite{adlreports}.
+
+% =====================================================================
+\section{Channel Bank and Method}
+\textbf{Rooms.} Measured responses from the MIT IR Survey (1.5\,m spacing)~\cite{mitir,traer2016statistics} and
+BUT ReverbDB~\cite{szoke2019but}, and simulated shoebox rooms~\cite{scheibler2018pyroomacoustics}, split \emph{by room}
+(\devSplit{} of rooms for tuning) with a fixed seed before any modem ran. Test rooms were used once per final
+configuration. Noise: reliability (Fig.~\ref{fig:rel}) uses white Gaussian noise in each modem's occupied band;
+detection uses recorded room noise; jamming adds NOISEX-92 recordings~\cite{noisex}.
+\textbf{Detectors.} Wide-band and in-band energy, spectral flatness, spectrogram kurtosis, cyclostationary chip-rate and
+carrier-doubling features, and a 6\,k-parameter CNN on log-spectrograms, trained on tuning rooms with transmissions
+under other keys.
+\textbf{Jammers.} Tone at the carrier, 4 tones, band noise, sweeps with period $T_\text{frame}$ and $T_\text{frame}/10$,
+pulsed noise at 10\% and 50\% duty, and NOISEX recordings, all at equal average power.
+\textbf{Underwater.} The same waveforms moved into the JANUS band, against a JANUS-like FH-BFSK baseline built from the
+standard~\cite{potter2014janus}, over Bellhop channels~\cite{aubellhop} (two depths and a summer thermocline, sand and
+mud, 0.5--5\,km) at equal energy per bit, and over Watermark's measured channels NOF1 and NCS1~\cite{vanwalree2017watermark}.
+Watermark's own code replays the channels; the noise follows Watermark's \texttt{sfetch} definition but was added
+outside it, so these are not official Watermark results.
+\textbf{Statistics.} 95\% Wilson intervals for every proportion; differences use the square-and-add combination of
+the two intervals. Verdicts use frame error rates, because bit errors in coded frames are not independent. The
+intervals treat frames as independent; frames from one room are correlated, so the intervals are optimistic.
+
+% =====================================================================
+\section{Results}
+\subsection{Reliability}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_reliability.pdf}
+\caption{Frame error rate on the measured test rooms (1--5\,m), \hTwoN{} frames per point, 95\% Wilson intervals.}
+\label{fig:rel}\end{figure}
+Fig.~\ref{fig:rel} shows the frame error rate on the measured test rooms. Spread spectrum loses fewer frames than MFSK
+at low and middle energy, but not at the operating point fixed in advance from the tuning rooms (\hTwoPoint\,dB, where
+MFSK reached 90\% on tuning rooms; a point taken from the baseline's curve favours the baseline): there, W1 loses \hTwoChFer\% \ci{\hTwoChLo}{\hTwoChHi} of frames and MFSK-B3
+\hTwoMfFer\% \ci{\hTwoMfLo}{\hTwoMfHi}, a difference of \hTwoD{} points \ci{\hTwoDLo}{\hTwoDHi}. The MFSK fix for
+reverberation itself delivers \hOneP\% exact frames \ci{\hOneLo}{\hOneHi} on these rooms, just short of the 90\% we
+set as the target (Table~\ref{tab:verdicts}). Of the \hOneFailAll{} lost frames, \hOneFailLtwo{} come from one room,
+a stairway in BUT ReverbDB, and \hOneFailLtwoNotSynced{} of those were never synchronised: the preamble was not
+detected~\cite{adlreports}.
+
+\begin{table}[t]\centering\footnotesize
+\caption{Pre-registered hypotheses and verdicts (test rooms, 95\% intervals)}\label{tab:verdicts}
+\begin{tabular}{@{}p{3.1cm}p{1.6cm}p{2.9cm}@{}}
+\toprule
+Hypothesis & Verdict & Effect size\\\midrule
+H1: MFSK fix gives $>$90\% exact frames & inconclusive$^\ast$ & \hOneP\% \ci{\hOneLo}{\hOneHi}\\
+H2: spread spectrum has a lower error rate than MFSK (W1, one correlator) & not supported & \hTwoD{} points \ci{\hTwoDLo}{\hTwoDHi}\\
+H3: detectors near chance where Bob decodes & not supported & CNN $P_D\ge$\hThreeCnnWoneLo\%\\
+\bottomrule
+\end{tabular}\\[2pt]
+{\scriptsize $^\ast$Not supported under the original wording (point estimate below 90\%).}
+\end{table}
+
+\subsection{Detectability}
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{figures/fig_detectability.pdf}
+\caption{Willie's detection probability at $P_{FA}=\thrPfa$ (three of seven detectors) and Bob's share of decoded
+frames, against $E_b/N_0$, test rooms. Each Willie point uses \hThreeNone{} windows.}
+\label{fig:det}\end{figure*}
+Fig.~\ref{fig:det} answers the central question. Wherever Bob decodes most frames, the CNN detects nearly every
+window: at the highest level, \hThreeCnnWone\% \ci{\hThreeCnnWoneLo}{\hThreeCnnWoneHi} for W1,
+\hThreeCnnWtwo\% for W2 and \hThreeCnnWthree\% for W3, at false-alarm rates of at most \hThreePfaCnnWtwo\% on
+\hThreeNzero{} test noise windows (from only two rooms, so these rates are less certain than their count suggests),
+while Bob still loses \hThreeBobWthree--\hThreeBobWtwo\% of frames. The cyclostationary
+chip-rate detector is almost as strong; the wide-band energy detector stays at chance (\hThreeEwWone\%), because
+real room noise varies in level. The keyed waveform W3 is detected as easily as the fixed-code W1: a key hides which
+chips are sent, not the band, the BPSK structure or the chip rate. The CNN is small; a stronger detector could only
+reinforce this result. As a sanity check, MFSK is easy to detect (CNN
+$P_D$ \hThreeMfskCnnEight\% even at 8\,dB). Bob never reaches BER $10^{-3}$ in these rooms (his frame error rate at the
+highest level is still \hThreeBobWthree--\hThreeBobWtwo\%, Fig.~\ref{fig:det}), so the operating point of H3 is approached
+from below; detection only grows with power.
+
+\subsection{Jamming}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_jamming.pdf}
+\caption{Jammer-to-signal ratio at which half of the frames are lost (higher is more robust), \rqFourN{} measured room
+responses per point.}
+\label{fig:jam}\end{figure}
+Without multipath, measured anti-jam margins match theory: W3 against a tone \rqFourMeasWthreeTone\,dB (theory
+\rqFourTheoWthreeTone), against band noise W3 \rqFourMeasWthreeBn{} (\rqFourTheoWthreeBn) and W1 \rqFourMeasWoneBn{}
+(\rqFourTheoWoneBn)\,dB~\cite{adlreports}. The usual estimate $10\log_{10}N=\rqFourPg$\,dB over-states the gain against band noise; with
+the occupied band in place of the chip rate, $10\log_{10}(B/R_b)$, prediction and measurement agree. In rooms (Fig.~\ref{fig:jam}), every
+spread-spectrum waveform holds out longer than MFSK against band noise, sweeps and pulsed noise: at JSR 10\,dB of band
+noise, W3's frame error rate minus MFSK's is \rqFourD{} points \ci{\rqFourDLo}{\rqFourDHi}. No waveform wins everywhere:
+W1 resists a tone at its carrier best (\rqFourRoomWoneTone\,dB), while W3 is the easiest to jam with one or four
+tones (\rqFourRoomWthreeTone\,dB against \rqFourRoomMfskTone\,dB for MFSK).
+
+\subsection{Real Hardware}
+A protocol for the author's own laptop and phone in one room (sweeps for the device response, six placements at
+one to five metres, one hour of room noise) has been prepared, with a level limit of 70\,dB(A) at 1\,m, well below
+the WHO--ITU adult safe-listening level~\cite{whoitu2019}. It has \emph{not been run} at the time of writing; no
+result in this paper comes from a real transmission. Even when run, it will be a single-room demonstration, not a
+statistical test.
+
+\subsection{Underwater Simulation and Measured Channels}
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{figures/fig_underwater.pdf}
+\caption{Left: goodput over the 24 JANUS-band Bellhop channels, pooled (\rqFiveFrames{} frames per waveform and transmit level), equal
+energy per bit; range-resolved results are in the supplementary material~\cite{adlreports}. Right: packet error ratio in
+Watermark's measured channels; JANUS-like and W2 in 10.40--14.56\,kHz.}
+\label{fig:uw}\end{figure*}
+In simulation (Fig.~\ref{fig:uw}, left), the JANUS-like baseline delivers \rqFiveRatioMinA--\rqFiveRatioMaxB{} times the
+goodput of the spread-spectrum waveforms (\rqFiveGpJA{} \ci{\rqFiveGpJALo}{\rqFiveGpJAHi} against
+\rqFiveGpWtwoA\,bit/s for W2 at the lower level), because it carries its payload in 1.1\,s instead of 5--6\,s~\cite{adlreports}. W1
+loses fewer frames (\rqFiveFerWoneA\% against \rqFiveFerJA\%), at a fraction of the rate. In measured channels
+(Fig.~\ref{fig:uw}, right), W2 fails in NCS1 (\dFiveWtwoNcs\% packet errors at 17\,dB, \dFiveWtwoNcsTwenty\% at 20\,dB)
+while the baseline reaches \dFiveJNcs\%, a difference of \dFiveDNcs{} points \ci{\dFiveDNcsLo}{\dFiveDNcsHi}. W2, the
+most reliable waveform at high SNR in static simulation, is the least reliable in time-varying measured channels. Two
+causes are confounded: our W2 receiver estimates the channel once per frame, and its frame lasts about 4.9\,s against
+1.1\,s for the baseline; neither receiver tracks Doppler.
+
+% =====================================================================
+\section{Limitations}
+No result comes from real hardware, and the device response is not modelled. Only two measured test rooms have
+silence recordings, so detection rests on few rooms~\cite{adlreports}; Willie's path loss is not modelled (results against
+SNR at Willie are in the supplementary material). Test sets with few rooms make single rooms decisive (one stairway
+decided H1). Not modelled either: sample-rate offset between devices, automatic gain control and other audio processing,
+loudspeaker non-linearity, motion, and a jammer that cooperates with Willie.
+Simulation points used fixed frame budgets, not the planned stopping rule of 100 errors, so some intervals are wide.
+Receivers were tuned for rooms or AWGN, not for time-varying underwater channels. The hypotheses' decision rules were
+finalised after the results; Table~\ref{tab:verdicts} gives both readings where they differ.
+
+\section{Ethics and Dual-Use Statement}
+Covert acoustic channels are a known attack technique~\cite{hanspach2013covert,guri2024pixhell}. This work is
+defensive: it builds and reports detectors, and its main result is that the tested links can be detected. All
+transmissions are simulated or planned only between the author's own devices in the author's own room, with
+synthetic messages and a sound-level limit; jammers are never played through a loudspeaker. No device of another
+person is used and no system is accessed.
+
+\section{Reproducibility}
+\textbf{Code:} the evaluation harness, modems, detectors, jammers, channel-bank builder and all analysis scripts
+will be released at publication under the MIT licence, with fixed seeds and pinned versions (Python~3.14;
+Bellhop via \texttt{aubellhop}~0.2.1 under Python~3.12). \textbf{Data:} all result files (JSON, with the git commit of the
+code that produced them) and the split file will be released under CC~BY~4.0. \textbf{Third-party data} are not
+redistributed: BUT ReverbDB is CC~BY~4.0~\cite{szoke2019but}; the MIT IR Survey states no licence~\cite{mitir}; NOISEX-92
+carries a TNO copyright and no licence~\cite{noisex}; Watermark is a free download from FFI~\cite{vanwalree2017watermark}.
+Scripts download each of them and check SHA-256 hashes.
+
+\bibliographystyle{IEEEtran}
+\bibliography{paper_refs}
+\end{document}

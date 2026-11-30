@@ -1,0 +1,200 @@
+% =====================================================================
+%  Acoustic Data Link -- Experiment 4 JANUS-like baseline (prompt D3)
+%  Compile from experiment-4/: pdflatex d3_report.tex (twice)
+%  Numbers: d3_ber.py -> data/d3_results.json, tables/d3_values.tex
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{steel}{HTML}{3E6D8E}
+\definecolor{warn}{HTML}{B35900}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{steel}}{\thesubsection}{0.6em}{}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.4em}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Acoustic Data Link \textperiodcentered{} JANUS-like baseline (D3)}
+\rhead{\small 30 Nov 2026}
+\cfoot{\small\thepage}
+\setlength{\headheight}{13pt}
+\DeclareUrlCommand\f{\def\UrlFont{\ttfamily\small}}
+\newcommand{\assumed}{\textcolor{warn}{\textbf{assumed}}}
+\input{tables/d3_values.tex}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{navy} A JANUS-like FH-BFSK Baseline\par}
+\vspace{0.2cm}
+{\small Rhydham Mittal \textperiodcentered{} Acoustic Data Link \textperiodcentered{} prompt D3 \textperiodcentered{} simulation only\par}
+\end{center}
+
+\begin{center}
+\fbox{\parbox{0.92\linewidth}{\small\textbf{JANUS-like, not JANUS.} This modem follows the published
+description of JANUS but is not the JANUS reference implementation, has not been compared with it
+(the reference code was not found, library S1), and is not certified against STANAG 4748. Wherever
+this document or the code says ``JANUS-like'', that is what it means.}}
+\end{center}
+
+\section*{Result}
+\begin{itemize}
+  \item \textbf{The primary source was found and read:} Potter et al., ``The JANUS underwater communications
+  standard'', IEEE UComms 2014, as an open postprint in the NATO CMRE / Ocean Best Practices repository
+  (\url{https://repository.oceanbestpractices.org/handle/11329/1304}), cited [P14]. It fixes the band, the
+  tones, the chip duration, the CRC (length \emph{and} polynomial), the convolutional code (constraint
+  length \emph{and} generators), the interleaver depth and the preamble. The prompt's ``assumed'' items
+  CRC length, constraint length and chip duration are therefore \textbf{confirmed}; the hop sequence and
+  three smaller details remain \assumed{} (Section~\ref{sec:params}). STANAG 4748 itself was not found
+  openly.
+  \item \textbf{AWGN check passed.} Uncoded chips follow non-coherent BFSK theory
+  $\tfrac12 e^{-E_c/2N_0}$; the code has free distance \dThreeDfree; hard-decision decoding lies on its
+  union bound; at BER $10^{-5}$ the coding gain over uncoded non-coherent BFSK is \dThreeGainSoft\,dB with
+  soft and \dThreeGainHard\,dB with hard decisions. Complete 48\,kHz frames with blind synchronisation
+  agree with the chip-level model.
+  \item \textbf{Bit rate: 80\,bit/s} of encoder input during the data section, exactly as published;
+  \dThreePay\,bit/s of payload over the whole frame, the difference being preamble, CRC and flush bits
+  (Section~\ref{sec:rate}).
+\end{itemize}
+
+\section{Parameters: confirmed and assumed}\label{sec:params}
+\begin{tabular}{@{}p{3.2cm}p{5.6cm}p{7.6cm}@{}}
+\toprule
+Parameter & Value & Source / reasoning\\
+\midrule
+Band & $F_c = 11520$\,Hz, $B_w = 4160$\,Hz (9440--13\,600\,Hz) & [P14 \S K]\\
+Tone pairs, slot width & 13 pairs; $FS_w = B_w/26 = 160$\,Hz & [P14 \S G]\\
+Chip duration & $C_d = 1/FS_w = 6.25$\,ms; one chip per coded symbol (300 samples at 48\,kHz) & [P14 \S G, K]; confirmed (was ``assumed'' in the prompt)\\
+Slot frequencies & FH index $k$, bit $b$: lower edge $9440 + 320k + 160b$\,Hz & [P14 Table III]\\
+Payload, check & 56 bits + 8-bit CRC, $p(x) = x^8+x^2+x+1$, initial value 0 & [P14 \S C, Table I]; CRC length confirmed. Matches the \f{crcmod} library on 200 random words (check value of ``123456789'': 0xF4)\\
+Code & rate $\tfrac12$, constraint length 9, $g_1 = x^8{+}x^7{+}x^5{+}x^3{+}x^2{+}x{+}1$, $g_2 = x^8{+}x^4{+}x^3{+}x^2{+}1$, 8 flush zeros $\Rightarrow$ 144 symbols & [P14 \S D]; constraint length confirmed\\
+Interleaver depth & 13 & [P14 \S D]\\
+Preamble & 32 chips on the first 32 hop positions, no gaps & [P14 \S H]\\
+Chip shaping & square, Tukey taper on 2.5\% at each edge & [P14 \S I] (optional; used)\\
+Wake-up tones & not used & [P14 \S E]: optional, only for sleeping receivers\\
+\midrule
+\assumed{} A1: tone frequency & centre of its slot: $9520 + 320k + 160b$\,Hz & Table III gives the slot's \emph{lower edge}; with 26 slots of 160\,Hz filling exactly 9440--13\,600\,Hz, the slot centre keeps every tone inside the band and the two tones of a pair orthogonal ($\Delta f = 1/C_d$).\\
+\assumed{} A2: hop sequence & slot of chip $m$: $s_m = 7m \bmod 13$ & [P14 \S F] says only that the indices ``are derived from Galois Field arithmetic using a primitive prime number'' [Seay 1982]; the sequence is not printed. $7m \bmod 13$ is a GF(13) sequence that visits all 13 slots once per period and jumps 6 or 7 slots (about 2\,kHz) between consecutive chips, which serves the stated aim of rejecting ISI from multipath. A slot is reused every 13 chips (81\,ms).\\
+\assumed{} A3: interleaver map & coded symbol $k$ is sent at position $13k \bmod 144$ & [P14] says the interleaver ``separates each consecutive bit by a constant depth value of 13''; this map does exactly that and is a permutation because $\gcd(13,144)=1$. The exact published permutation was not given.\\
+\assumed{} A4: 32nd preamble chip & 1 & [P14 \S H] prints 31 digits for 32 chips. The 31 digits are the 15-chip m-sequence 011010111100010 (8 ones, 7 zeros) repeated, plus the first digit of a third period; the next element of the period is 1.\\
+\assumed{} A5: bit order & most significant bit first, CRC computed MSB-first & Not stated; the conventional choice.\\
+\bottomrule
+\end{tabular}
+
+\section{Implementation}
+\f{experiment-4/janus_like.py}, written from scratch (no library code for the coding chain):
+\begin{itemize}
+  \item \textbf{Transmitter:} payload $\rightarrow$ CRC-8 $\rightarrow$ convolutional encoder (+8 flush zeros)
+  $\rightarrow$ interleaver $\rightarrow$ 32-chip preamble + 144 data chips $\rightarrow$ one CW tone per chip at
+  the hop slot's tone for that bit, random phase per chip (``tones of unspecified phase'' [P14 \S II]),
+  Tukey-tapered. 48\,kHz sampling.
+  \item \textbf{Receiver:} preamble synchronisation (sum over the 32 preamble chips of the energy at the
+  expected tone minus the other tone, coarse search then sample-accurate refinement); per chip,
+  square-law energies at the two tones of its hop slot (non-coherent BFSK); soft metric $E_1 - E_0$ or its
+  sign; de-interleaving; Viterbi (256 states, terminated in state 0); CRC check.
+  \item \textbf{Checks:} 20 of 20 noiseless frames decode exactly with blind synchronisation to the
+  exact sample.
+\end{itemize}
+
+\section{AWGN performance}
+\subsection{Method}
+For orthogonal tones and known timing, the two correlator outputs of a chip are exactly
+$Z_{\rm sent} = \sqrt{E_c}\,e^{j\varphi} + w_1$ and $Z_{\rm other} = w_0$, with $w \sim \mathcal{CN}(0,N_0)$. The bulk of the
+Monte Carlo uses this chip-level model; complete waveforms check it. $E_b = 2E_c$ (rate $\tfrac12$; flush bits not
+counted). BER is measured on the 56 payload bits.
+
+\subsection{Theory}
+\begin{itemize}
+  \item Uncoded non-coherent orthogonal BFSK: $P = \tfrac12 e^{-E_c/2N_0}$.
+  \item Code: the distance spectrum, computed from the trellis by \f{d3_ber.py}, gives free distance
+  $d_{\rm free} = \dThreeDfree$ with total information weight $c_{d_{\rm free}} = \dThreeCfree$.
+  \item Hard decisions: union bound $P_b \le \sum_d c_d P_d(p)$, $p = \tfrac12 e^{-E_c/2N_0}$, $P_d$ the probability that
+  more than half of $d$ chips are wrong (ties counted half).
+\end{itemize}
+
+\subsection{Results}
+\begin{center}\includegraphics[width=\linewidth]{figures/d3_ber.pdf}\end{center}
+\vspace{-6pt}
+{\small Left: uncoded chip error rate against $E_c/N_0$. Right: payload BER against $E_b/N_0$. Squares: complete
+48\,kHz frames (Tukey chips, random phases, white noise, blind preamble synchronisation).}
+
+\begin{center}
+\begin{tabular}{@{}lc@{}}
+\toprule
+$E_b/N_0$ for payload BER $10^{-5}$ & dB\\
+\midrule
+uncoded non-coherent BFSK (theory) & \dThreeUnc\\
+JANUS-like, hard-decision Viterbi (measured) & \dThreeHard\\
+hard-decision union bound & \dThreeBound\\
+JANUS-like, soft-decision Viterbi (measured) & \dThreeSoft\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item \textbf{Uncoded chips agree with theory} over the whole range.
+  \item \textbf{Hard decisions agree with the union bound} (the bound is an upper bound that becomes tight at
+  high $E_b/N_0$), so the code and decoder behave as theory predicts.
+  \item \textbf{Coding gain} at $10^{-5}$: \dThreeGainHard\,dB (hard) and \dThreeGainSoft\,dB (soft, square-law
+  metric) over uncoded non-coherent BFSK at the same $E_b/N_0$.
+  \item \textbf{Waveform check:} at $E_b/N_0 = 6$ and 8\,dB the complete frames give chip error rates of
+  \dThreeWsixChip{} and \dThreeWeightChip{} (theory \dThreeWsixTh{} and \dThreeWeightTh) and frame error rates of
+  \dThreeWsixFer{} and \dThreeWeightFer{} (chip-level model \dThreeSoftFersix{} and \dThreeSoftFereight). The
+  waveform results are slightly worse because they include real synchronisation and the Tukey taper:
+  the blind preamble search lands a median of \dThreeWoffSix{} and \dThreeWoffEight{} samples from the true start
+  (one chip is 300 samples), and it failed by more than 30 samples (a tenth of a chip) in \dThreeWsync{} of
+  \dThreeWframes{} frames.
+  \item \textbf{Below about 8.5\,dB the coded link is worse than uncoded BFSK.} With $E_c/N_0$ 3\,dB below $E_b/N_0$,
+  a non-coherent chip error rate of 15--20\% is beyond what the code corrects; the decoder then adds errors.
+  This is a property of the scheme, not a fault, and it sets the operating point for D4.
+\end{itemize}
+
+\section{Bit rate}\label{sec:rate}
+\begin{tabular}{@{}p{4.4cm}p{2.3cm}p{9.6cm}@{}}
+\toprule
+Quantity & Value & How\\
+\midrule
+Chip rate & 160 chips/s & $1/C_d$\\
+Frame length & \dThreeFrame\,s & 32 + 144 = 176 chips $\times$ 6.25\,ms (measured from the generated waveform)\\
+Preamble & \dThreePre\,s & 32 chips\\
+Data section & \dThreeData\,s & 144 chips\\
+\textbf{Encoder input rate} & \textbf{\dThreeEnc\,bit/s} & $(56 + 8 + 8)$ bits / \dThreeData\,s $=$ 160 chips/s $\times$ rate $\tfrac12$\\
+Packet bits over the data section & \dThreePkt\,bit/s & $(56 + 8)$ / \dThreeData\,s\\
+Payload over the whole frame & \dThreePay\,bit/s & 56 / \dThreeFrame\,s\\
+\bottomrule
+\end{tabular}
+
+\textbf{The published 80\,bit/s} is the rate at which information enters the rate-$\tfrac12$ encoder while data
+chips are sent (160 chips/s $\times \tfrac12$); the measured value is exactly that. The overhead that brings the
+useful payload rate down to \dThreePay\,bit/s is: the 32-chip preamble (0.2\,s), the 8 CRC bits and the 8 flush
+bits (together 16 of the 72 encoder input bits). Optional wake-up tones (3 $\times 4C_d$ plus 0.4\,s) would add
+more.
+
+\section{Limits}
+\begin{itemize}
+  \item Four details are \assumed{} (A1--A4) and the bit order (A5); a real JANUS receiver would not decode
+  these frames if A2 or A3 differ from the standard. Interoperability was never the aim: the baseline is a
+  realistic FH-BFSK reference for D4 with the published rate, code, CRC and band.
+  \item AWGN only here; multipath (D2 channels) and its hop-reuse interval of 81\,ms are the subject of D4. The
+  sand channels of D2 have RMS delay spreads up to about 80\,ms, comparable to that interval.
+  \item The soft metric is the simple square-law difference, not the optimal Bessel-function likelihood.
+  \item No Doppler (static channel, as in D2).
+\end{itemize}
+
+\vspace{4pt}
+{\small\textbf{Reproduce} (from \f{experiment-4/}): \f{uv run python d3_ber.py}. Data: \f{data/d3_results.json}.
+Sources: [P14] J.\ Potter, J.\ Alves, D.\ Green, G.\ Zappa, I.\ Nissen, K.\ McCoy, ``The JANUS underwater communications
+standard'', IEEE UComms 2014, doi:10.1109/UComms.2014.7017134 (postprint hdl:11329/1304). [Seay 1982] cited by [P14]
+for the hopping patterns, not read here.}
+\end{document}

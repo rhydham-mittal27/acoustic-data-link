@@ -1,0 +1,280 @@
+% =====================================================================
+%  Acoustic Data Link -- results synthesis (prompt F1)
+%  Compile from docs/results/: pdflatex results_synthesis.tex (twice)
+%  Every number is a macro from synthesis_values.tex, made by make_synthesis.py from the result JSON files;
+%  check_numbers.py checks the compiled PDF against the JSON files.
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage[margin=1.7cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{steel}{HTML}{3E6D8E}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{steel}}{\thesubsection}{0.6em}{}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.4em}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Acoustic Data Link \textperiodcentered{} Results synthesis (F1)}
+\cfoot{\small\thepage}
+\setlength{\headheight}{13pt}
+\DeclareUrlCommand\js{\def\UrlFont{\ttfamily\small}}
+\newcommand{\ci}[2]{[#1,\,#2]}
+\input{synthesis_values.tex}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{navy} Results Synthesis: Hypotheses, Verdicts and Deviations\par}
+\vspace{0.2cm}
+{\small Rhydham Mittal \textperiodcentered{} Acoustic Data Link \textperiodcentered{} prompt F1\par}
+\end{center}
+
+\section*{Scope}
+\begin{itemize}
+  \item \textbf{What is judged:} the hypotheses and research questions of the A1 charter
+  (\js{docs/charter/sifi_charter.tex}), against the results of B3, C2, C3, C4, D4 and D5.
+  \item \textbf{The charter is now v1.0 (frozen).} Proposals P1--P4 and P6--P9 were accepted and P5
+  rejected (charter, section ``Decisions on proposals''), but only \emph{after} these results were known. So each
+  verdict is given both ways: under the original v0.1 wording and under v1.0. Only H1 differs.
+  \item \textbf{No result comes from a real transmission.} C5, the only experiment with the author's own devices,
+  has not been run. All results come from simulation, from recorded impulse responses (rooms) or from FFI's
+  measured channels (Watermark).
+  \item \textbf{Rules for numbers:} every number below is printed from \js{docs/results/synthesis.json}, which
+  \js{make_synthesis.py} fills from the result JSON files and which records, for each value, its source file
+  and key. Intervals are 95\% Wilson intervals from the source files; differences between two proportions
+  use the square-and-add combination of the two Wilson intervals (computed in \js{make_synthesis.py}; it
+  ignores the pairing of trials on shared channels).
+\end{itemize}
+
+\section*{Summary}
+\begin{center}\small
+\begin{tabular}{@{}p{1.1cm}p{2.3cm}p{3.0cm}p{5.3cm}p{4.6cm}@{}}
+\toprule
+& Verdict, charter v0.1 wording & Verdict, charter v1.0 & Effect size [95\% interval] & Main JSON source\\
+\midrule
+H1 & \textbf{not supported} & \textbf{inconclusive} (P1 + P2) & exact frames \hOneP\% \ci{\hOneLo}{\hOneHi};
+\hOneD{} points from the \thrHone\% bar \ci{\hOneDLo}{\hOneDHi} & \js{experiment-2b/data/fec/test_result.json}\\
+H2 & \textbf{not supported} & \textbf{not supported} (P3) & frame errors W1 minus MFSK-B3: \hTwoD{} points \ci{\hTwoDLo}{\hTwoDHi} &
+\js{experiment-3/data/rooms_test.json}\\
+H3 & \textbf{not supported} & \textbf{not supported} (P4) & CNN $P_D$ \hThreeCnnWone--\hThreeCnnWthree\% (lower bounds \hThreeCnnWoneLo--\hThreeCnnWthreeLo\%) at
+$P_{FA}=\thrPfa$ & \js{experiment-3/data/c3/summary.json}\\
+RQ4 & descriptive & descriptive (P5 rejected) & band noise in rooms, W3 minus MFSK-B3 frame errors: \rqFourD{} points
+\ci{\rqFourDLo}{\rqFourDHi} & \js{experiment-3/data/c4/summary.json}\\
+RQ5 & descriptive & descriptive (P5 rejected) & JANUS-like goodput \rqFiveRatioMinA--\rqFiveRatioMaxB{} times the
+RQ2 waveforms' & \js{experiment-4/data/d4_results.json}, \js{d5_results.json}\\
+\bottomrule
+\end{tabular}\end{center}
+
+% =====================================================================
+\section{H1: the room fix for MFSK}
+\textbf{Hypothesis:} a matched-filter sync with a normalised threshold, longer guard times and interleaved FEC
+restore more than \thrHone\% exact frames on measured room impulse responses at one to five metres.
+
+\textbf{Evidence:} B3 final test run, run once on every test impulse response
+(\js{experiment-2b/data/fec/test_result.json}, keys \js{summary/measured_1to5m}, \js{summary/sim_1to5m},
+\js{h1}); table \js{experiment-2b/tables/fec_test.tex}; report \js{experiment-2b/fec_report.pdf}.
+\begin{itemize}
+  \item \textbf{Measured rooms:} \hOneExact{} of \hOneN{} frames exact, \hOneP\% \ci{\hOneLo}{\hOneHi}.
+  \item \textbf{Simulated rooms:} \hOneSimExact{} of \hOneSimN{}, \hOneSimP\% (lower bound \hOneSimLo\%).
+  \item \textbf{Verdict as written:} the point estimate is not above \thrHone\%, so \textbf{not supported}.
+  \item \textbf{Verdict under charter v1.0} (P1: measured and simulated rooms must both hold; P2: supported only
+  if the Wilson lower bound is above \thrHone\%, not supported only if the upper bound is below it): both
+  intervals contain \thrHone\%, so \textbf{inconclusive}. P1 and P2 were written before B3 ran but accepted after
+  it; the v0.1 verdict above therefore stands beside this one.
+  \item \textbf{Effect size:} \hOneD{} percentage points from the bar \ci{\hOneDLo}{\hOneDHi}. The miss is small
+  and the interval reaches above the bar: the fix nearly works, but not reliably enough to claim it.
+\end{itemize}
+
+% =====================================================================
+\section{H2: spread spectrum against MFSK in rooms}
+\textbf{Hypothesis:} at equal duration and power, spread spectrum with a RAKE receiver gives lower BER than MFSK
+on measured room impulse responses.
+
+\textbf{Evidence:} C2 test run (\js{experiment-3/data/rooms_test.json}, key \js{h2}); figure
+\js{experiment-3/figures/c2_rooms.pdf}; table \js{experiment-3/tables/c2_test_measured.tex}; report
+\js{experiment-3/c2_report.pdf}.
+\begin{itemize}
+  \item \textbf{Pre-declared point} (from tuning only): $E_b/N_0=\hTwoPoint$\,dB; challenger W1 (m-sequence DSSS),
+  the spread-spectrum modem with the fewest frame errors there.
+  \item \textbf{Test rooms} (\hTwoN{} frames each): W1 \hTwoChFer\% \ci{\hTwoChLo}{\hTwoChHi} frame errors, MFSK-B3
+  \hTwoMfFer\% \ci{\hTwoMfLo}{\hTwoMfHi}. The intervals do not overlap, and MFSK is better.
+  \item \textbf{Verdict:} \textbf{not supported} (MFSK lower, intervals not overlapping). P3 (equal goodput and
+  energy) does not change it: C2 compared equal payloads in equal frame durations, at equal energy.
+  \item \textbf{Effect size:} W1 minus MFSK-B3 = \hTwoD{} percentage points \ci{\hTwoDLo}{\hTwoDHi}; goodput
+  \hTwoChGp{} against \hTwoMfGp\,bit/s.
+\end{itemize}
+
+% =====================================================================
+\section{H3: detectability}
+\textbf{Hypothesis:} where the legitimate receiver (Bob) reaches BER $\le\thrBer$, an energy detector and a trained
+detector both perform close to chance at the eavesdropper (Willie).
+
+\textbf{Evidence:} C3 test windows (\js{experiment-3/data/c3/summary.json}, keys
+\js{modems/<waveform>/points/<SNR>/detectors}, \js{modems/<waveform>/bob}, \js{realised_pfa}); figures
+\js{experiment-3/figures/c3_pd_vs_snr.pdf}, \js{c3_roc20.pdf}; tables \js{experiment-3/tables/c3_W1.tex} to
+\js{c3_W3.tex}; report \js{experiment-3/c3_report.pdf}.
+\begin{itemize}
+  \item \textbf{Bob never reaches BER $\le\thrBer$ in the test rooms}, even at the highest tested level (\gridCThreeTop\,dB):
+  his frame error rate there is \hThreeBobWone\% (W1), \hThreeBobWtwo\% (W2) and \hThreeBobWthree\% (W3).
+  \item \textbf{At that level the CNN detects} \hThreeCnnWone\% \ci{\hThreeCnnWoneLo}{\hThreeCnnWoneHi} of W1 windows,
+  \hThreeCnnWtwo\% \ci{\hThreeCnnWtwoLo}{\hThreeCnnWtwoHi} of W2 and \hThreeCnnWthree\% \ci{\hThreeCnnWthreeLo}{\hThreeCnnWthreeHi}
+  of W3 (\hThreeNone{} windows each), at realised false-alarm rates of \hThreePfaCnnWone\%, \hThreePfaCnnWtwo\% and
+  \hThreePfaCnnWthree\% (\hThreeNzero{} noise windows). The wide-band energy detector stays at chance
+  (\hThreeEwWone\%, \hThreeEwWtwo\%, \hThreeEwWthree\%).
+  \item \textbf{Verdict:} \textbf{not supported}. H3 needs both detectors near chance; the trained detector is not.
+  The operating point H3 names is never reached, so the verdict is read at Bob's best measured point. Reaching
+  BER $\le\thrBer$ needs more power, and every detector's $P_D$ rises with power in C3, so the conclusion can only
+  get stronger there (an extrapolation, not a measurement).
+  \item \textbf{Under P4} (every detector's upper bound $\le\thrPfour$): the CNN's lower bounds are far above
+  \thrPfour, so \textbf{not supported}.
+  \item \textbf{Sanity check passed:} MFSK is easy to detect (CNN $P_D$ \hThreeMfskCnnEight\% even at \gridCThreeLow\,dB).
+\end{itemize}
+
+% =====================================================================
+\section{RQ4: jamming (descriptive)}
+\textbf{Question:} BER against jammer-to-signal ratio (JSR) for tone, band-noise and sweep jammers, with the tone
+result checked against theory.
+
+\textbf{Evidence:} C4 (\js{experiment-3/data/c4/summary.json}, keys \js{margins}, \js{rooms}); figures
+\js{experiment-3/figures/c4_awgn.pdf}, \js{c4_rooms.pdf}; tables \js{experiment-3/tables/c4_margins.tex},
+\js{c4_rooms_margin.tex}; report \js{experiment-3/c4_report.pdf}.
+\begin{itemize}
+  \item \textbf{Theory check (no multipath) passed.} Margins at uncoded BER $\thrBer$: W3 tone \rqFourMeasWthreeTone{}
+  against \rqFourTheoWthreeTone\,dB theory (gap \rqFourGapWthreeTone); band noise W3 \rqFourMeasWthreeBn{} against
+  \rqFourTheoWthreeBn{} (\rqFourGapWthreeBn), W1 \rqFourMeasWoneBn{} against \rqFourTheoWoneBn{} (\rqFourGapWoneBn), W2
+  \rqFourMeasWtwoBn{} against \rqFourTheoWtwoBn{} (\rqFourGapWtwoBn).
+  \item \textbf{In rooms, spread spectrum resists band noise and sweeps better than MFSK-B3.} JSR at half the frames lost,
+  band noise: MFSK-B3 \rqFourRoomMfskBn, W1 \rqFourRoomWoneBn, W2
+  \rqFourRoomWtwoBn, W3 \rqFourRoomWthreeBn\,dB; fast sweep: \rqFourRoomMfskSw, \rqFourRoomWoneSw, \rqFourRoomWtwoSw,
+  \rqFourRoomWthreeSw\,dB.
+  \item \textbf{Effect size with interval} (band noise at JSR \gridCFourJsr\,dB, \rqFourN{} room responses each): frame errors
+  MFSK-B3 \rqFourFerMfsk\% \ci{\rqFourFerMfskLo}{\rqFourFerMfskHi}, W1 \rqFourFerWone\% \ci{\rqFourFerWoneLo}{\rqFourFerWoneHi},
+  W3 \rqFourFerWthree\% \ci{\rqFourFerWthreeLo}{\rqFourFerWthreeHi}; W3 minus MFSK-B3 = \rqFourD{} points
+  \ci{\rqFourDLo}{\rqFourDHi}.
+  \item \textbf{But not against tones:} JSR at half the frames lost, tone at the carrier: W1 \rqFourRoomWoneTone, W2
+  \rqFourRoomWtwoTone, W3 \rqFourRoomWthreeTone, MFSK-B3 \rqFourRoomMfskTone\,dB.
+  \item \textbf{Exploratory only} (P5 was rejected, so H4 is not a hypothesis) \textbf{against P5's H4} (DSSS tone margin within \thrHfour\,dB of the processing gain,
+  \rqFourPg\,dB): W1 in rooms (\rqFourRoomWoneTone\,dB) would meet it, W3 (\rqFourRoomWthreeTone\,dB) would not: mixed.
+\end{itemize}
+
+% =====================================================================
+\section{RQ5: underwater, simulation and Watermark (descriptive)}
+\textbf{Question:} how do the RQ2 waveforms compare with a JANUS-like FH-BFSK baseline over shallow-water channels?
+
+\textbf{Evidence:} D4 Bellhop-based simulation (\js{experiment-4/data/d4_results.json}, keys \js{pooled},
+\js{range}); figures \js{experiment-4/figures/d4_goodput.pdf}, \js{d4_range.pdf}, \js{d4_snr.pdf}; table
+\js{experiment-4/tables/d4_pooled.tex}. D5 Watermark V1.0 measured channels
+(\js{experiment-4/data/d5_results.json}, key \js{per}); figure \js{experiment-4/figures/d5_per.pdf}; table
+\js{experiment-4/tables/d5_per.tex}. Reports \js{experiment-4/d4_report.pdf}, \js{d5_report.pdf}.
+\begin{itemize}
+  \item \textbf{Goodput, simulation, pooled over all channels and ranges} (\rqFiveFrames{} frames per waveform and level),
+  lower / higher transmit level, bit/s: JANUS-like \rqFiveGpJA{} \ci{\rqFiveGpJALo}{\rqFiveGpJAHi} /
+  \rqFiveGpJB{} \ci{\rqFiveGpJBLo}{\rqFiveGpJBHi}; W1 \rqFiveGpWoneA{} \ci{\rqFiveGpWoneALo}{\rqFiveGpWoneAHi} /
+  \rqFiveGpWoneB; W2 \rqFiveGpWtwoA{} \ci{\rqFiveGpWtwoALo}{\rqFiveGpWtwoAHi} / \rqFiveGpWtwoB; W3 \rqFiveGpWthreeA{}
+  \ci{\rqFiveGpWthreeALo}{\rqFiveGpWthreeAHi} / \rqFiveGpWthreeB. The baseline delivers \rqFiveRatioMinA--\rqFiveRatioMaxA{}
+  (lower level) and \rqFiveRatioMinB--\rqFiveRatioMaxB{} (higher level) times the goodput.
+  \item \textbf{Frame errors, pooled, lower level:} JANUS-like \rqFiveFerJA\% \ci{\rqFiveFerJALo}{\rqFiveFerJAHi},
+  W1 \rqFiveFerWoneA\% \ci{\rqFiveFerWoneALo}{\rqFiveFerWoneAHi}: W1 loses fewer frames, at a fraction of the rate.
+  \item \textbf{Measured channels (Watermark), $E_b/N_0=\gridDFiveSeventeen$\,dB:} JANUS-like \dFiveJNof\% \ci{\dFiveJNofLo}{\dFiveJNofHi}
+  packet errors in NOF1 and \dFiveJNcs\% \ci{\dFiveJNcsLo}{\dFiveJNcsHi} in NCS1; W2 \dFiveWtwoNof\%
+  \ci{\dFiveWtwoNofLo}{\dFiveWtwoNofHi} and \dFiveWtwoNcs\% \ci{\dFiveWtwoNcsLo}{\dFiveWtwoNcsHi}. W2 minus
+  JANUS-like: \dFiveDNof{} points \ci{\dFiveDNofLo}{\dFiveDNofHi} in NOF1, \dFiveDNcs{} \ci{\dFiveDNcsLo}{\dFiveDNcsHi}
+  in NCS1.
+  \item \textbf{Exploratory only} (P5 was rejected, so H5 is not a hypothesis) \textbf{against P5's H5} (some RQ2 waveform has fewer frame errors than the baseline at every
+  range): this happens in only \rqFiveCellsWon{} of \rqFiveCells{} level--channel--range cells, so it would be
+  \textbf{not supported}.
+  \item \textbf{Answer to RQ5:} the baseline wins on goodput in simulation and on reliability in measured
+  channels.
+\end{itemize}
+
+% =====================================================================
+\section{Deviations from the A1 charter}
+\begin{longtable}{@{}p{0.6cm}p{6.6cm}p{9.4cm}@{}}
+\toprule
+& Deviation & Reason\\
+\midrule\endhead
+a & P1--P9 were decided (charter v1.0) only after the results were known. & The author deferred the decision,
+then delegated it. Each decision's timing and effect are in the charter; only P2 changes a verdict (H1), and
+both verdicts are reported.\\
+b & Split \devSplit{} of rooms for tuning (P6, a proposal) was used. & B1 needed a ratio before any modem ran;
+the charter gave none. Recorded in \js{experiment-2b/data/split.json} before use.\\
+c & H1's measured rooms at one to five metres come from BUT ReverbDB (charter: optional) as well as MIT (one
+distance only). & MIT has a single speaker--microphone distance (charter P1), so distances only exist in BUT.\\
+d & H1 and H2 are judged on frame error rate, not BER. & Bits of a failed frame are not independent; a
+bit-level interval would overstate certainty (C2 report). BER is still reported.\\
+e & H3 is read at Bob's best measured point, not at BER $\le\thrBer$. & Bob never reaches that BER in the test
+rooms; see the extrapolation argument in H3.\\
+f & The per-point stopping rule (at least \texttt{100} errors or $10^{6}$ bits) was not used; experiments ran fixed
+frame counts. In D4, \devStopLow{} of \devStopPoints{} range points have fewer than \texttt{100} bit errors and fewer than
+$10^{6}$ bits. & Computation time. Frame-level Wilson intervals are reported for every point instead, so the
+uncertainty is visible.\\
+g & \devDirty{} result files record a git commit with \js{"dirty": true}: C3 thresholds, C4 AWGN and rooms, D4,
+D5 (\js{synthesis.json} lists them). & Results were produced before the code was committed. The commits that
+followed contain that code, but the exact state is not provable from the hash alone.\\
+h & The device response (C5) is not applied anywhere. & C5 has not been run; the author has postponed it.\\
+i & The ggwave baseline was never run. & The charter made it conditional on installing; no install was attempted
+in A3 or B4, and no ggwave result exists in the repository.\\
+j & RQ5 ``equal bandwidth'': W1 and W3 are slightly narrower than the JANUS band in D4. & Their chip rate must
+divide the sample rate (D4 report).\\
+k & D5 moved the JANUS-like band to 10.40--14.56\,kHz (charter: 9.44--13.6\,kHz). & The Watermark channels only
+cover 10--18\,kHz; the band follows JANUS's own scaling rule (D5 report).\\
+l & D5 (Watermark) and E1 (security) are not in the charter. & Added by the prompt library after A1. D5 is used
+above as further evidence for RQ5; E1 has no hypothesis.\\
+\bottomrule
+\end{longtable}
+{\small Numbers in rows k and f that are not macros are charter or prompt definitions (bands, the stopping rule),
+not results.}
+
+% =====================================================================
+\section{What surprised us}
+\begin{itemize}
+  \item \textbf{One room decided H1.} Almost all of B3's test losses come from one BUT room, a stairway, where the
+  preamble was not detected; the other test rooms are close to or at full success (B3 report). With few test
+  rooms, a split by room makes single rooms decisive.
+  \item \textbf{The MFSK baseline beat spread spectrum in rooms} at the pre-declared point (H2), although
+  spread spectrum is the textbook answer to multipath.
+  \item \textbf{A key does not hide a signal.} W3's keyed chips were found by the CNN just as easily as W1's fixed
+  code (H3); the band, BPSK structure and chip rate give it away.
+  \item \textbf{C1 under-predicted the jamming margin} by the ratio of occupied band to chip rate; with that
+  correction, theory and measurement agree (RQ4).
+  \item \textbf{The keyed waveform W3 is the easiest to jam with a tone}, worse than MFSK (\rqFourRoomWthreeTone{}
+  against \rqFourRoomMfskTone\,dB).
+  \item \textbf{The ranking reversed between simulation and measured channels.} W2 was the most reliable waveform
+  at high SNR in D4's static channels but failed in Watermark's NCS1 (\dFiveWtwoNcsTwenty\% packet errors even at
+  \gridDFiveTwenty\,dB).
+  \item \textbf{Security nearly consumes the frame:} with a 32-bit tag, \eOnePt{} of the \eOneBudget{} payload bits are
+  left for the message (\js{security/data/e1_results.json}).
+\end{itemize}
+
+\section{What would change our mind}
+\begin{itemize}
+  \item \textbf{H1:} a new, larger set of measured test rooms (not reused for tuning) with the Wilson lower bound
+  above \thrHone\%; or a sync fix, tuned on tuning rooms only, that recovers the stairway-type rooms.
+  \item \textbf{H2:} spread spectrum ahead of MFSK with non-overlapping intervals at a pre-declared point on a
+  fresh room set, or on the author's own devices (C5). The C2 curves suggest that the order may depend on the SNR
+  point, so a different pre-declared point could change the answer.
+  \item \textbf{H3:} a waveform without carrier and chip-rate features whose CNN $P_D$ stays near the false-alarm
+  rate at a power where Bob decodes; or a Willie further away (C3 had no path loss).
+  \item \textbf{RQ4:} room measurements with more responses per jammer, or a coded W1 with more RAKE fingers,
+  closing the gap to the no-multipath margins.
+  \item \textbf{RQ5:} a spread-spectrum receiver that tracks Doppler and the channel within a frame, tested on
+  Watermark (W2's failure is a receiver result, not a waveform result); or a sea trial.
+  \item \textbf{All:} C5 recordings on real devices. Every verdict here rests on simulation or recorded channels.
+\end{itemize}
+
+\section{Number check}
+\js{docs/results/check_numbers.py} extracts every number from this PDF, looks each one up in the result JSON
+files (at the precision printed), and spot-checks a seeded random sample of 10 numbers against their source.
+Its output is \js{docs/results/number_check.json}.
+\end{document}

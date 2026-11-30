@@ -1,0 +1,278 @@
+% =====================================================================
+%  Acoustic Data Link -- E1: authenticated encryption and replay protection for short frames
+%  Compile from security/: pdflatex e1_report.tex (twice)
+%  Numbers: security/e1_run.py -> data/e1_results.json, tables/e1_*.tex
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage[margin=1.7cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{amsmath,amsthm}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{steel}{HTML}{3E6D8E}
+\definecolor{quote}{HTML}{F3F5F8}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{steel}}{\thesubsection}{0.6em}{}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.4em}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Acoustic Data Link \textperiodcentered{} Frame security (E1)}
+\rhead{\small 30 Nov 2026}
+\cfoot{\small\thepage}
+\setlength{\headheight}{13pt}
+\newtheorem{claim}{Claim}
+\newenvironment{std}[1]{\def\stdsrc{#1}\begin{quote}\small``}{''\hfill{\upshape[\stdsrc]}\end{quote}}
+\input{tables/e1_values.tex}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{navy} Authenticated Encryption and Replay Protection for ADL Frames\par}
+\vspace{0.2cm}
+{\small Rhydham Mittal \textperiodcentered{} Acoustic Data Link \textperiodcentered{} prompt E1\par}
+\end{center}
+
+\section*{Result}
+\begin{itemize}
+  \item \textbf{It fits the bit budget, at a high price.} A secured frame is 64 bits: a 16-bit sequence
+  number in the clear, 16 bits of ciphertext and a 32-bit AES-GCM tag. It replaces the 66-bit ADL payload
+  (B3/C2), so the CRC-16 and convolutional code are unchanged. Security costs \textbf{50 of the 66 bits}
+  (48 for the sequence number and tag, 2 left unused): with W2, goodput falls from \eoneGoodputNow{} to
+  \eoneGoodputSec{}\,bit/s of message.
+  \item \textbf{A 64-bit tag does not fit} in 66 bits; it needs a frame of at least 88 bits.
+  \item \textbf{Official vectors pass:} all \eoneCavpRun{} NIST CAVP AES-GCM vectors that the library accepts
+  give the published result, including all \eoneCavpIvNinetySix{} with 96-bit IVs, \eoneCavpTagThirtyTwo{} with
+  32-bit tags and \eoneCavpTagSixtyFour{} with 64-bit tags. The other \eoneCavpSkip{} use 8-bit IVs, which the
+  library refuses and ADL never uses.
+  \item \textbf{Tampered and replayed frames are rejected:} 0 of \eoneTamper{} single-bit tampers, 0 of
+  \eoneReplays{} replays and 0 of \eoneRandom{} random frames were accepted; all \eoneFrames{} genuine
+  frames opened.
+  \item \textbf{No nonce reuse,} proved below (Claim~1) and checked: \eoneNonceN{} counter values handed out
+  across \eoneNonceCrashes{} simulated power losses gave \eoneNonceDistinct{} distinct IVs.
+  \item \textbf{No home-made cryptography:} AES-GCM and AES-CTR come from \texttt{cryptography} \eoneCryptoVer{}
+  (\eoneOpenSSL). The ADL code only builds the IV, stores counters and keeps the replay window, each as a
+  quoted standard prescribes.
+  \item \textbf{Simulation only.} The modem check is W2 in synthetic AWGN, with no transmission.
+\end{itemize}
+
+\section{Standards opened}
+All four were downloaded and read in this session; their SHA-256 hashes are in
+\texttt{data/e1\_results.json}, and \texttt{fetch\_refs.py} re-downloads and checks them.
+\begin{itemize}
+  \item \textbf{NIST SP 800-38D}, \emph{Recommendation for Block Cipher Modes of Operation: Galois/Counter
+  Mode (GCM) and GMAC}, M.~Dworkin, Nov.~2007 (39 pages).
+  \item \textbf{NIST SP 800-38A}, \emph{Recommendation for Block Cipher Modes of Operation: Methods and
+  Techniques}, 2001 (CTR mode and its test vectors).
+  \item \textbf{RFC 4303}, \emph{IP Encapsulating Security Payload (ESP)}, S.~Kent, Dec.~2005 (anti-replay window).
+  \item \textbf{NIST CAVP GCM test vectors} (\texttt{gcmtestvectors.zip}, CAVS 14.0, files dated 31 Aug 2012).
+\end{itemize}
+
+\section{Frame design}
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Field & Bits & Role\\
+\midrule
+\texttt{seq\_lo} & 16 & low 16 bits of the 64-bit frame counter, sent in the clear and authenticated as AAD\\
+ciphertext & 16 & AES-GCM ciphertext of 2 plaintext bytes (same length as the plaintext)\\
+tag & 32 & leftmost 32 bits of the GCM tag\\
+\midrule
+total & 64 & carried as the modem payload (66 before): then CRC-16, rate-1/2 $K=7$ code, interleaver\\
+\bottomrule
+\end{tabular}\end{center}
+
+\textbf{IV (96 bits)} = fixed field (32 bits, the sender's device id) $\Vert$ invocation field (64 bits,
+the frame counter). This is SP 800-38D's deterministic construction, with the split it suggests:
+\begin{std}{SP 800-38D, Sec.~8.2.1}In the deterministic construction, the IV is the concatenation of two
+fields, called the fixed field and the invocation field. The fixed field shall identify the device [\dots]
+this Recommendation suggests, but does not require, that the leading (i.e., leftmost) 32 bits of the IV
+hold the fixed field; and that the trailing (i.e., rightmost) 64 bits hold the invocation field.\end{std}
+\textbf{Key:} AES-128, pre-shared out of band as a file placed on both devices; no key material ever
+crosses the acoustic channel and there is no key exchange. SP 800-38D sets the conditions the key file must meet:
+\begin{std}{SP 800-38D, Sec.~5.1}The key shall be generated uniformly at random, or close to uniformly at
+random [\dots] The key shall be secret and shall be used exclusively for GCM with the chosen block
+cipher.\end{std}
+Each direction uses its own fixed field (each device's id), so the two devices never share an IV under the
+shared key.
+
+\section{The nonce is never reused}
+\begin{std}{SP 800-38D, Sec.~8}The probability that the authenticated encryption function ever will be
+invoked with the same IV and the same key on two (or more) distinct sets of input data shall be no greater
+than $2^{-32}$.\end{std}
+\begin{std}{SP 800-38D, Sec.~9.1}A loss of power to the module shall not cause the repetition of IVs.
+[\dots] One way to avoid such a repetition would be to ensure that the invocation field value that is
+periodically stored in the non-volatile memory is always one or more values ahead of the operational
+value in the sequence.\end{std}
+
+\textbf{Counter design} (\texttt{PersistentCounter}): the counter is handed out from memory, but before the
+first value of each block of $R$ values (here $R=256$) is used, the end of the block, $P$, is written to disk
+(write a temporary file, flush, \texttt{fsync}, \texttt{os.replace}). At start-up the counter resumes at the stored $P$.
+
+\begin{claim}With one key, no two frames are ever sealed with the same IV, provided (i) the stored value
+never goes backwards (no restore of an old copy of the state file) and (ii) the two devices have different ids.\end{claim}
+\begin{proof}[Argument]
+\emph{Invariant:} every value handed out so far is $<P_{\text{disk}}$. Initially nothing is handed out. A value $v$ is
+handed out only when $v<P_{\text{mem}}$, and $P_{\text{mem}}$ is written to disk before the first value of its
+block is used, so $v<P_{\text{disk}}$; $P_{\text{disk}}$ only increases. After a power loss, the process restarts at
+$P_{\text{disk}}$, which is larger than every value handed out before. Within one run the counter increases by one
+per frame. So the sequence of values handed out over all runs is strictly increasing, and no value repeats.
+The counter stops with an error at its limit ($2^{22}$ here, far below $2^{64}$), so it never wraps.
+The IV is the device id followed by the counter, so two IVs are equal only if both the device and the counter
+are equal. Distinct devices therefore never collide (SP 800-38D Sec.~8.2.1: ``Compliance with these two
+requirements implies compliance with the uniqueness requirement''), and a single device never repeats a
+counter. The probability of reuse is 0, below the $2^{-32}$ the standard allows.
+\end{proof}
+\emph{Cost:} a crash skips at most $R-1$ values. In the stress test (a crash after 0.5\% of the frames),
+\eoneNonceSkipped{} values were skipped for \eoneNonceN{} used.
+\emph{Assumptions not proved here:} that \texttt{os.replace} is atomic on Windows/NTFS (UNVERIFIED), and that
+nobody restores an old state file. Either failure breaks condition (i).
+
+\section{The short tag}
+\begin{std}{SP 800-38D, Sec.~5.2.1.2}In general, t may be any one of the following five values: 128, 120,
+112, 104, or 96. For certain applications, t may be 64 or 32; guidance for the use of these two tag lengths,
+including requirements on the length of the input data and the lifetime of the key in these cases, is
+given in Appendix C.\end{std}
+\begin{std}{SP 800-38D, App.~B}if the adversary chooses a t-bit tag at random, it is expected to be correct
+for given data with probability $1/2^t$. With GCM, however, an adversary can choose tags that increase this
+probability, proportional to the total length of the ciphertext and AAD. [\dots] if n denotes the total
+number of blocks in the encoding [\dots] of the ciphertext and AAD, then there is a method of constructing a
+``targeted'' ciphertext forgery that is expected to succeed with a probability of approximately
+$n/2^t$.\end{std}
+\begin{std}{SP 800-38D, App.~C}For any implementation that supports 32-bit or 64-bit tags, one of the rows
+in Table 1 or Table 2, respectively, shall be enforced. [\dots] the controlling protocol/system shall ensure
+that the key is changed before the authenticated decryption function is invoked more than the maximum that
+is given in the row.\end{std}
+Table~1 of the standard (32-bit tags) ranges from combined lengths of $2^5$\,bytes with $2^{22}$ decryptions
+to $2^{10}$\,bytes with $2^{11}$; Table~2 (64-bit tags) from $2^{15}$\,bytes with $2^{32}$ to $2^{25}$ with $2^{17}$.
+
+\textbf{For the ADL frame:} the ciphertext and AAD together are 4 bytes, under $2^5$, so at most $2^{22}$
+decryptions per key are allowed. The GHASH input has $n=3$ blocks (AAD, ciphertext, lengths), so the targeted
+forgery succeeds with probability about $3/2^{32}=2^{-30.4}\approx 7\times10^{-10}$ per attempt. Even at the
+key's limit, the expected number of successful forgeries is $2^{22}\cdot 3/2^{32}\approx 0.003$.
+The receiver counts every decryption, persists the count (like the counter, ahead of use) and refuses with
+\texttt{KeyExpired} at $2^{22}$. Each acoustic attempt also takes one frame time (\eoneFrameSec\,s with W2), so
+$2^{22}$ attempts take about \eoneDaysAtLimit{} days of continuous transmission.
+
+\textbf{App.~C guidelines, item by item:}
+\begin{enumerate}
+  \item ``Packets that fail the integrity check [\dots] should be silently discarded'', with no ACK/NACK.
+  \emph{Met}: \texttt{open} returns nothing and counts the failure internally. \emph{Not yet met}: the alarm
+  ``if the percentage of errors exceeds what would be considered normal'' is not implemented, because a
+  normal rate is not yet measured.
+  \item ``The AAD [\dots] should be limited to the necessary header information.'' \emph{Met}: the AAD is
+  only the 16-bit sequence number.
+  \item ``The substance or meaning of the overall message [\dots] should not be lost or compromised by the
+  forgery of a single, arbitrary packet [\dots] an individual packet should not carry a .txt or .doc file.''
+  \emph{Not met by design:} ADL carries short text messages, and one forged frame changes 16 bits
+  of text. The standard's own example of a suitable use is voice over SRTP. The mitigation, not
+  implemented, is a second, full-length (128-bit) GCM tag over the whole reassembled message. It would
+  cost 128 bits per message, not per frame.
+  \item ``establish a new GCM key [\dots] frequently'': \emph{met} by the enforced $2^{22}$ limit.
+\end{enumerate}
+
+\section{Replay window}
+\begin{std}{RFC 4303, Sec.~3.4.3}For each received packet, the receiver MUST verify that the packet contains
+a Sequence Number that does not duplicate the Sequence Number of any other packets received during the
+life of this SA. [\dots] The receive window is updated only if the integrity verification succeeds.
+[\dots] a window size of 64 is preferred and SHOULD be employed as the default.\end{std}
+The receiver follows RFC 4303's sliding window (Appendix A2.1) and its extended-sequence-number rule
+for inferring the untransmitted high bits (Appendix A2.2, pseudo-code A2.3), with 16 transmitted bits
+instead of 32, and $W=64$. The full 64-bit counter is part of the IV, so a wrong guess of the high bits makes
+the tag fail; it can never open a frame under the wrong number. The window and its edge are saved after
+every accepted frame, so a reboot does not re-open old frames (tested). A frame further than 64 behind the edge is
+read, as A2.2 prescribes, as belonging to the next $2^{16}$ block, and then fails the tag check: it is still rejected.
+\emph{Limit:} if more than about $2^{16}$ consecutive frames are lost (about 88 hours of W2 traffic), the
+receiver loses the high bits and rejects everything until resynchronised (RFC 4303 A3); no resynchronisation
+is implemented.
+
+\section{Tests}
+\begin{tabular}{@{}p{6.0cm}p{10.6cm}@{}}
+\toprule
+Test & Result\\
+\midrule
+Official AES-GCM vectors (NIST CAVP) & \eoneCavpPass/\eoneCavpRun{} pass (all key sizes 128/192/256, tag lengths
+32--128, IV lengths 96 and 1024 bits; \eoneCavpFail{} of them are must-reject cases). \eoneCavpSkip{} with 8-bit
+IVs are refused by the library\\
+CTR keystream (SP 800-38A F.5.1) & published output blocks reproduced\\
+Tampered frame & every one of the 64 single-bit changes of \eoneFrames{} frames rejected
+(\eoneTamperAcc/\eoneTamper{} accepted); the genuine frame still opens afterwards\\
+Replayed frame & \eoneReplaysAcc/\eoneReplays{} immediate replays accepted; replays after the window moved
+and after a receiver restart also rejected\\
+Random frames & \eoneRandomAcc/\eoneRandom{} accepted\\
+Wrong key, wrong sender id & rejected\\
+Counter across the 16-bit wrap; 40\,000 lost frames & correct high bits recovered\\
+Power loss & \eoneNonceDistinct{} distinct IVs in \eoneNonceN{} frames with \eoneNonceCrashes{} crashes\\
+Limits & counter exhaustion and the $2^{22}$ decryption limit raise errors\\
+\bottomrule
+\end{tabular}
+
+\textbf{Through the modem.} Secured 64-bit frames were sent through W2 (C2 configuration, coded, 64-bit
+payload) in AWGN. Every frame that passed the CRC also passed the tag and gave the correct plaintext:
+\begin{center}\small\input{tables/e1_e2e.tex}\end{center}
+A frame that passes the CRC with a wrong payload (probability about $2^{-16}$) would be caught by the tag; none
+occurred in these 240 frames.
+
+\section{Goodput cost in bits per frame}
+\begin{center}\scriptsize\setlength{\tabcolsep}{4pt}\input{tables/e1_budget.tex}\end{center}
+{\small The sequence number is 16 bits in every row; plaintext is whole bytes (GCM's ciphertext has the
+plaintext's length). The 66-bit row has 2 spare bits.}
+
+\textbf{The cost is fixed per frame} (48 bits with a 32-bit tag, 80 bits with a 64-bit tag), so it hurts
+most in ADL's short frames: with 66 bits, 24\% of the payload is left for the message, but with 256 bits, 81\%.
+The sequence number could be shortened, but every bit removed halves the gap the receiver can bridge.
+
+\section{The alternative: deriving the spreading code from a key}
+C1 proposed, and C2's W3 used, keyed spreading: the chips of each bit come from a generator seeded by a
+key. Since C2's generator (numpy Philox) is not cryptographic, E1 adds a standard one,
+\texttt{keyed\_chips\_aes}: AES-CTR keystream with counter block = frame index $\Vert$ block number, so all
+counters are distinct as SP 800-38A requires:
+\begin{std}{SP 800-38A, Sec.~6.5}across all of the messages that are encrypted under the given key, all of
+the counters must be distinct.\end{std}
+It must use a second key, because SP 800-38D Sec.~5.1 reserves the GCM key ``exclusively for GCM''.
+\begin{itemize}
+  \item \textbf{What it would give.} Despreading needs the key, so a receiver without it cannot use the
+  processing gain, and cannot easily inject frames that the modem will lock onto. Detection by a
+  correlating receiver then depends on the key, at no cost in payload bits.
+  \item \textbf{What it does not give, measured in C3:} ``W3's fresh per-bit keyed chips do not hide it from
+  the CNN or the cyclostationary detectors. A key hides \emph{which} chips are sent, not the band, the BPSK
+  structure or the chip rate'' (C3 report). So detectability does not, in practice, depend on the key.
+  \item \textbf{It is not authentication.} Keyed chips are a spreading code, not a MAC: they give no bounded
+  forgery probability and no replay protection, and no standard quoted here assigns them a security level.
+  So they would supplement AES-GCM, never replace it.
+  \item \textbf{Costs:} synchronisation must also be keyed (otherwise the preamble gives the signal away),
+  and the per-frame index must be known before despreading, so the receiver must track the counter it
+  needs for the IV as well.
+\end{itemize}
+Recommendation: AES-GCM as designed above for confidentiality and authenticity; keyed spreading only if
+anti-spoofing at the modem level is wanted, with its own key and \texttt{keyed\_chips\_aes}. The C2--C4 modems still
+use Philox; switching them would change their reported results, so it was not done here.
+
+\section{Limitations}
+\begin{itemize}
+  \item \textbf{Not a validated module.} SP 800-38D Sec.~9.1 says GCM ``shall be implemented only within a
+  cryptographic module that meets the requirements of FIPS Pub.~140-2''. This laptop setup is not such a
+  module, and no FIPS claim is made.
+  \item \textbf{Guideline 3 of App.~C is not met} for text messages (Section 4); the 64-bit-tag or
+  message-tag options cost more bits.
+  \item \textbf{Not implemented:} the error-rate alarm, resynchronisation after more than $2^{16}$ lost frames,
+  and key rotation (only the limit that forces it).
+  \item \textbf{Assumptions:} the atomicity of \texttt{os.replace} on Windows is UNVERIFIED; anyone who can roll back
+  the state files can cause nonce reuse.
+  \item \textbf{Scope of the tests:} one synthetic AWGN channel through one modem; no acoustic transmission
+  and no study of how often the tag fails on real channels.
+\end{itemize}
+
+\vspace{4pt}
+{\small\textbf{Reproduce} (repository root): \texttt{uv run python security/fetch\_refs.py}; \texttt{uv run pytest
+security/tests -q}; \texttt{uv run python security/e1\_run.py}; then \texttt{pdflatex e1\_report.tex} twice in
+\texttt{security/}. Library: \texttt{cryptography==50.0.2} (pinned in \texttt{pyproject.toml}).}
+\end{document}

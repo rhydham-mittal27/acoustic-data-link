@@ -1,0 +1,467 @@
+% =====================================================================
+%  Acoustic Data Link -- Experiment 3 waveform design (prompt C1)
+%  Compile from experiment-3/: pdflatex design.tex (twice)
+%  Numbers: design_numbers.py -> design_numbers.json -> tables/*.tex
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage[margin=1.9cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{amsmath,amssymb}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{steel}{HTML}{3E6D8E}
+\definecolor{conf}{HTML}{B35900}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{steel}}{\thesubsection}{0.6em}{}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.4em}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Acoustic Data Link \textperiodcentered{} Experiment 3 design (C1)}
+\rhead{\small v0.1 \textperiodcentered{} 29 Nov 2026}
+\cfoot{\small\thepage}
+\setlength{\headheight}{13pt}
+\newcommand{\f}[1]{\texttt{\small #1}}
+\newcommand{\q}[1]{\textit{``#1''}}
+\newcommand{\prop}[1]{\textcolor{conf}{#1}}
+\newcommand{\unv}{\textsf{\textbf{\small UNVERIFIED}}}
+\input{tables/design_values.tex}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{navy} Experiment 3: Spread-Spectrum and Noise-Like Waveform Design\par}
+\vspace{0.2cm}
+{\small Rhydham Mittal \textperiodcentered{} Acoustic Data Link \textperiodcentered{} prompt C1
+\textperiodcentered{} written before any Experiment~3 modem code\par}
+\end{center}
+
+\section*{Summary}
+\begin{itemize}
+  \item \textbf{Three waveforms,} all at about 16 b/s raw:
+  \begin{itemize}
+    \item \textbf{W1:} DSSS-DBPSK with 127-chip m-sequences;
+    \item \textbf{W2:} binary orthogonal chirp keying (BOK);
+    \item \textbf{W3:} a keyed noise-like DSSS whose spreading sequence changes every bit.
+  \end{itemize}
+  \item \textbf{Receivers:} correlator, pilot-aided RAKE, and an optional frequency-domain
+  equaliser.
+  \item \textbf{Bands.} \prop{Proposed (not applied; the author confirms the band): the main
+  band is 2--6 kHz, audible. It is the only band the measured room IRs of the channel bank can
+  represent: MIT is valid below 16 kHz, BUT below 8 kHz (B1). A 17--20 kHz near-ultrasonic
+  variant of W1 and W2 is evaluated on simulated rooms and on the author's own hardware (C5)
+  only.}
+  \textbf{Decision (30 Nov 2026, delegated by the author, after C2--C4 ran):} the audible main band is
+  accepted; C2 implemented it as 1.6--6.4 kHz. The near-ultrasonic variant is \emph{not} pursued in this
+  study: the measured channel bank cannot represent it, and public exposure limits near 20 kHz rest on
+  limited evidence (threat model v1.0, H1). It is listed as future work.
+  \item \textbf{Source of the numbers:} every number comes from \f{design\_numbers.py} $\to$
+  \f{design\_numbers.json}. These are design arithmetic plus one Monte-Carlo check, not
+  experimental results.
+  \item \textbf{Orange} marks a proposal that needs the author's approval.
+\end{itemize}
+
+\tableofcontents
+
+% =====================================================================
+\section{Common definitions}
+% =====================================================================
+\begin{itemize}
+  \item \textbf{Sample rate} $f_s = 48$ kHz on both sides, so the Nyquist limit is 24 kHz.
+  \item \textbf{SNR} is the B4 harness definition (\f{sifi\_eval/snr.py}): the in-band signal
+  power $P_s$ over the white-noise power in the occupied band $B$,
+  \[ \mathrm{SNR}_\text{occ} = \frac{P_s}{N_0 B}, \]
+  where $N_0$ is the one-sided noise power spectral density.
+  \item \textbf{Energy per bit} at raw bit rate $R_b$ is $E_b = P_s/R_b$, so
+  \begin{equation}\label{eq:ebn0}
+  \frac{E_b}{N_0} = \frac{P_s}{R_b N_0} = \mathrm{SNR}_\text{occ}\,\frac{B}{R_b}
+  \quad\Longleftrightarrow\quad
+  \mathrm{SNR}_\text{occ,dB} = (E_b/N_0)_\text{dB} - 10\log_{10}\frac{B}{R_b}.
+  \end{equation}
+  This is the same relation that \f{sifi\_eval.snr.ebn0\_db} implements, so the harness and
+  this document agree by construction.
+\end{itemize}
+
+% =====================================================================
+\section{W1: direct-sequence spread spectrum (DSSS)}
+% =====================================================================
+\subsection{Signal}
+Each data bit $b_k\in\{\pm1\}$ is multiplied by a spreading code $c_n\in\{\pm1\}$ of length $N$
+chips, at chip rate $R_c$, on a carrier $f_c$:
+\[
+s(t) = A\sum_k d_k \sum_{n=0}^{N-1} c_n\, g\!\left(t-(kN+n)T_c\right)\cos(2\pi f_c t),\qquad T_c = 1/R_c,
+\]
+where $g$ is the chip pulse. The bit rate is $R_b = R_c/N$. The bandwidth of the main lobe
+(null to null) is $2R_c$ for rectangular chips.
+
+\subsection{Processing gain, from first principles}
+Take one bit at baseband, after carrier removal and chip-matched filtering. Chip $n$ arrives as
+$r_n = d\,c_n\sqrt{E_c} + w_n$, where the $w_n$ are independent with variance $\sigma^2$, so the
+SNR per chip is $E_c/\sigma^2$. Despreading correlates with the code:
+\[
+z = \sum_{n=0}^{N-1} c_n r_n = d\,N\sqrt{E_c} + \sum_n c_n w_n .
+\]
+\begin{itemize}
+  \item \textbf{Signal:} it adds coherently, $(N\sqrt{E_c})^2 = N^2E_c$, because $c_n^2=1$.
+  \item \textbf{Noise:} it adds incoherently, with variance $\sum_n c_n^2\sigma^2 = N\sigma^2$.
+\end{itemize}
+So
+\[
+\mathrm{SNR}_\text{out} = \frac{N^2E_c}{N\sigma^2} = N\cdot\frac{E_c}{\sigma^2},
+\qquad G_p = \frac{\mathrm{SNR}_\text{out}}{\mathrm{SNR}_\text{chip}} = N = \frac{R_c}{R_b},
+\qquad G_{p,\text{dB}} = 10\log_{10}\frac{R_c}{R_b}.
+\]
+The same factor appears against a narrowband jammer. Its power $J$ is concentrated in a narrow
+band; multiplying by $c_n$ spreads it over $\approx R_c$, and the bit filter keeps only the part
+in $\approx R_b$, so the jammer power that remains is $J\,R_b/R_c$. This is the anti-jam margin
+that C4 will check.
+
+\textbf{Numerical example.} With $R_c=2000$ chips/s and $N=127$, the bit rate is
+$R_b=2000/127=\rbAudible$ b/s, and $G_p = 10\log_{10}127 = \gpTheory$ dB.
+
+\textbf{Check.} \f{design\_numbers.py} simulates \gpBits{} bits, spread by the degree-7
+m-sequence (\f{scipy.signal.\allowbreak{}max\_len\_seq(7)}), with AWGN at a chip SNR of
+\gpChipSnr{} dB. The
+measured output SNR is \gpOutSnr{} dB, a gain of \gpMeasured{} dB against \gpTheory{} dB in
+theory.
+
+\subsection{Codes and modulation}
+\begin{itemize}
+  \item \textbf{Code:} the degree-7 m-sequence, $N=127$. Its periodic autocorrelation is $N$ at
+  zero lag and $-1$ at every other lag, a standard property of maximal-length sequences. C2
+  must measure this (its acceptance check: ``code autocorrelation and cross-correlation match
+  theory''). Gold codes of length 127 are the option if more than one code is needed at the
+  same time; the same C2 test applies to them.
+  \item \textbf{Modulation: differential BPSK (DBPSK)} across consecutive bits. The reason is
+  that the laptop and phone clocks differ (Section~\ref{sec:clock}), which rotates the carrier
+  phase slowly. Differential detection needs no carrier-phase tracking, at a cost of about
+  1.1 dB at BER $10^{-3}$ (\ebnoDbpsk{} vs \ebnoBpsk{} dB; Section~\ref{sec:ber}).
+  \item \textbf{Audible band:} $f_c=4$ kHz and $R_c=2000$ chips/s, so the main lobe spans
+  2--6 kHz.
+  \item \textbf{Near-ultrasonic band:} $f_c=18.5$ kHz and $R_c=1500$ chips/s, so the main lobe
+  spans 17--20 kHz.
+  \item \textbf{Chip shape:} the chips are band-limited with a raised-cosine filter so that
+  power stays in the band. The roll-off factor is fixed in C2 and must keep at least 99\% of the
+  power inside $B$.
+\end{itemize}
+\textbf{A known weakness of W1:} the same 127-chip code repeats every bit, so the signal is
+periodic at $R_b$ and at $R_c$. That is exactly what a cyclostationary detector looks for (C3).
+W3 removes the periodicity at the code period.
+
+% =====================================================================
+\section{W2: chirp spread spectrum, binary orthogonal keying (BOK)}
+% =====================================================================
+\begin{itemize}
+  \item \textbf{Prior work.} BOK maps bit 0 to an up-chirp and bit 1 to a down-chirp over the
+  same band. It was used in aerial acoustics by Lee et al., INFOCOM 2015 \cite{lee2015}. That
+  paper was \emph{not} opened (no open copy was found in A2). According to Shi et al.\
+  \cite{shi2023}, p.~2: \q{The work adopted binary orthogonal keying (BOK) and reached a maximum
+  communication range of 25 m with a data rate of 16 bps and an error rate of approximately
+  0.03.} Putz et al.\ \cite{putz2026}, p.~6, list Lee 2015 as chirp, 19.5--22 kHz, 16 bps.
+  Shi et al.\ 2023 use chirp spread spectrum on Android phones: 18.5--19.5 kHz, 25 ms
+  symbols, 10 and 20 b/s (their Table~V, p.~10).
+  \item \textbf{Design.} Chirps sweep the full band $B$ in $T_s=64$ ms. With one bit per symbol,
+  $R_b=15.6$ b/s, matched to W1 so that the comparison is fair. The time--bandwidth product is
+  $BT_s=4000\times0.064=256$ (24.1 dB) in the audible band.
+  \item \textbf{Detection: noncoherent.} The receiver computes the magnitude of the matched-filter
+  output for the up-chirp and for the down-chirp, and picks the larger. That makes it insensitive
+  to carrier phase and robust to small timing errors. The required $E_b/N_0$ is \ebnoBok{} dB
+  for an orthogonal pair (Section~\ref{sec:ber}). C2 measures the residual cross-correlation of
+  the up- and down-chirps at $BT=256$, since perfect orthogonality is not exact.
+  \item \textbf{Preamble.} B2's chosen sync (480 ms chirp with a CFAR statistic) is itself a
+  chirp, so W2 reuses it directly.
+\end{itemize}
+
+% =====================================================================
+\section{W3: a keyed, noise-like waveform (in the spirit of Rustle)}
+% =====================================================================
+\textbf{What Rustle does} \cite{rustle}. It \q{embed[s] information in each noise sequence by
+adjusting its correlation (shape similarity) with a template} (p.~1). Sequences carry data
+through their \q{key correlation} with a key $k$, while having low mutual correlation (p.~3).
+The paper analyses multipath in its Section~VI, and its eavesdropper uses a correlation
+threshold set at the best possible value (p.~10).
+
+\textbf{W3.} Antipodal DSSS whose spreading sequence is \emph{new for every bit}. Chips are
+drawn from a keyed cryptographic generator (for example ChaCha20 or AES-CTR from the
+\f{cryptography} package, keyed with $K$ from the threat model, assumption K1), then
+band-limited to 2--6 kHz. Bit $d_k$ sends $d_k\,\mathbf{c}^{(k)}$, at the same rates as W1
+($R_c=2000$, $N=127$, $R_b=\rbAudible$ b/s).
+
+\textbf{How ADL differs from Rustle} (all four points are checked in C2--C4):
+\begin{enumerate}
+  \item \textbf{Receiver.} Pilot-aided coherent RAKE combining (Section~\ref{sec:rx}), instead
+  of correlation-level decisions. The term RAKE does not occur in the Rustle paper.
+  \item \textbf{No repeated code period.} The sequence changes every bit, so the signal has no
+  periodicity at $R_b$ for a cyclostationary detector to find. Rustle's sequence sets are not
+  claimed to remove this feature either.
+  \item \textbf{Detector evaluation.} Four detector classes (energy, spectral, cyclostationary,
+  CNN), reported as $P_D$ at $P_{FA}=0.01$ (threat model D1--D5). Rustle reports one
+  eavesdropper error that combines misses and false alarms at the best threshold.
+  \item \textbf{Jamming.} BER against jammer-to-signal ratio for six jammer types (C4).
+\end{enumerate}
+\textbf{Required $E_b/N_0$:} coherent BPSK, \ebnoBpsk{} dB, plus the channel-estimation loss
+measured in C2.
+
+% =====================================================================
+\section{Receivers}\label{sec:rx}
+% =====================================================================
+\subsection{Correlator}
+The matched filter for one bit, as in the processing-gain derivation; it is optimal in AWGN.
+
+\subsection{RAKE with pilot-based channel estimates}
+\textbf{Channel estimate.} A known pilot $p[n]$ of length $N_p$ (511 chips for W1/W3; keyed for
+W3) precedes the payload. The received pilot is $r[n]=\sum_\tau h[\tau]p[n-\tau]+w[n]$. The
+cross-correlation estimate is
+\[
+\hat h[\tau] = \frac{1}{E_p}\sum_n r[n]\,p[n-\tau]
+= h[\tau] + \frac{1}{E_p}\sum_{\tau'\neq\tau} h[\tau']R_p[\tau-\tau'] + \frac{1}{E_p}\sum_n w[n]p[n-\tau].
+\]
+Here $R_p$ is the pilot's autocorrelation and $E_p=R_p[0]$. The middle term (self-noise) is
+small when the sidelobes of $R_p$ are small. The last term has variance $\sigma^2/E_p$, so it
+shrinks as the pilot gets longer.
+
+\textbf{Combining.} Choose the $L$ largest taps $|\hat h[\tau_l]|$, with $\tau_l$ at least one
+chip apart. Finger $l$ despreads at delay $\tau_l$:
+$z_l = h_l\sqrt{E_b}\,d + n_l$, $\operatorname{Var}(n_l)=N_0/2$. The $n_l$ are approximately
+independent because the code's autocorrelation is small away from zero lag. The decision
+variable is $y=\sum_l a_l z_l$, with output SNR
+\[
+\frac{(\sqrt{E_b}\sum_l a_lh_l)^2}{(N_0/2)\sum_l a_l^2}
+\le \frac{2E_b}{N_0}\sum_l h_l^2
+\]
+by the Cauchy--Schwarz inequality, with equality for $a_l\propto h_l$. These are the
+maximal-ratio weights; in practice $a_l=\hat h_l$. RAKE therefore collects the fraction
+$\eta_L=\sum_{\text{top }L}h_l^2/\sum_\tau h[\tau]^2$ of the channel energy.
+
+$\eta_L$ is computed for every tuning IR in C2, which then chooses $L\in\{1,2,4,8\}$. For W1
+(DBPSK), each finger compares consecutive bits differentially, $\Re(z_l^{(k)}z_l^{(k-1)*})$,
+and the fingers are summed.
+
+\subsection{Frequency-domain equaliser (option)}
+For block transmission with a cyclic prefix longer than the channel, the received block
+satisfies $R(f)=H(f)S(f)+W(f)$. The linear MMSE equaliser minimises
+$E|S-GR|^2$. By the orthogonality principle,
+$E[(S-GR)R^*]=0 \Rightarrow G(f)=\frac{H^*(f)}{|H(f)|^2+N_0/E_s}$.
+Caveat: room delay spreads reach hundreds of milliseconds (T60 medians 0.38--1.09 s in the bank,
+B1). A cyclic prefix that long would cost most of the airtime, so the FDE is an option for the
+short, early part of the channel only. It is not part of the main design.
+
+% =====================================================================
+\section{Doppler and clock offset}\label{sec:clock}
+% =====================================================================
+\textbf{Clock offset.} Let the playback rate be $f_s(1+\epsilon_\text{tx})$ and the recording rate
+$f_s(1+\epsilon_\text{rx})$. Then the received waveform is the transmitted one stretched in time
+by $1+\epsilon$, with $\epsilon\approx\epsilon_\text{tx}-\epsilon_\text{rx}$.
+
+\textbf{How large is it?}
+\begin{itemize}
+  \item Lazik et al.\ \cite{lazik}, p.~2: \q{the skew rate of the audio clock on select mobile
+  phones ranges anywhere from 7 to 40ppm}.
+  \item Chen et al.\ \cite{chen2023}, p.~16: the offset \q{for Android devices is around 1-80
+  ppm}. This is quoted second-hand, from their reference [42].
+\end{itemize}
+
+\textbf{Its effects} on an \frameS-s frame (511-chip pilot plus \codedBits{} coded bits at
+\rbAudible{} b/s):
+\begin{itemize}
+  \item \textbf{Timing.} The drift over the frame is \driftForty{} chips at 40 ppm and
+  \driftEighty{} chips at 80 ppm. Despreading tolerates far less than one chip, so the offset
+  \emph{must} be corrected. Within one bit the drift is only \driftBitEighty{} chip at 80 ppm,
+  which is negligible.
+  \item \textbf{Carrier phase.} The frequency offset is $\epsilon f_c$. At 80 ppm it rotates the
+  phase by \phaseAud{}$^\circ$ per bit at 4 kHz, which DBPSK tolerates, but by
+  \phaseUltra{}$^\circ$ per bit at 18.5 kHz. In the near-ultrasonic band the offset therefore
+  has to be removed before differential detection.
+\end{itemize}
+
+\textbf{Estimating it.} The frame carries a second pilot at its end. With the two pilots
+separated by a nominal $T_\text{sep}$, the estimate is
+$\hat\epsilon = \hat T_\text{sep}/T_\text{sep}-1$. With timing resolved to one sample, the
+resolution is $1/(f_sT_\text{sep})=\estRes$ ppm over this frame. The receiver then resamples by
+$1/(1+\hat\epsilon)$ with fractional-delay interpolation and removes the carrier offset
+$\hat\epsilon f_c$.
+
+\textbf{Doppler from motion.} A path whose length changes at speed $v$ has delay
+$\tau(t)=\tau_0 - vt/c$, so $r(t)=s\big((1+v/c)t-\tau_0\big)$: a time scaling of $v/c$. With
+$c=343$ m/s at 20\,\textdegree C \cite{openstax}, walking at 1 m/s gives \walkPpm{} ppm and
+0.1 m/s gives \slowPpm{} ppm. Both are far larger than clock offsets. ADL therefore assumes
+\emph{static} devices, as in C5 and the threat model; moving devices would need a Doppler
+search and are out of scope.
+
+% =====================================================================
+\section{Bit error rate formulas used for the required $E_b/N_0$}\label{sec:ber}
+% =====================================================================
+\begin{itemize}
+  \item \textbf{Coherent BPSK.} The decision variable is $\pm\sqrt{E_b}+n$ with
+  $n\sim\mathcal N(0,N_0/2)$. An error happens when $n$ crosses zero, so
+  $P_b=Q\big(\sqrt{2E_b/N_0}\big)$. For $P_b=10^{-3}$: $E_b/N_0=\ebnoBpsk$ dB.
+  \item \textbf{Noncoherent binary orthogonal (BOK).} With unit-energy correlators, the outputs
+  are $z_0=\sqrt{E_s}e^{j\theta}+n_0$ and $z_1=n_1$, with $n_i\sim\mathcal{CN}(0,N_0)$. Since
+  $|n_1|^2$ is exponential with mean $N_0$, $\Pr(|z_1|^2>x)=e^{-x/N_0}$. Then
+  \[ P_b=\mathbb E\big[e^{-|z_0|^2/N_0}\big]=\tfrac12 e^{-E_s/(2N_0)}, \]
+  using the Gaussian integral
+  $\mathbb E[e^{-t|z|^2}]=\frac{1}{1+tN_0}\exp\!\big(-\frac{t|\mu|^2}{1+tN_0}\big)$ for
+  $z\sim\mathcal{CN}(\mu,N_0)$ (complete the square), evaluated at $t=1/N_0$. With $E_s=E_b$:
+  $E_b/N_0=\ebnoBok$ dB.
+  \item \textbf{DBPSK.} Two consecutive bits form one symbol of energy $2E_b$. ``Same'' and
+  ``different'' correspond to $[s,s]$ and $[s,-s]$, which are orthogonal, and their common
+  phase is unknown. This is the noncoherent orthogonal case with $E_s=2E_b$:
+  $P_b=\tfrac12e^{-E_b/N_0}$, giving $E_b/N_0=\ebnoDbpsk$ dB.
+\end{itemize}
+These are uncoded AWGN values. The rate-1/2, $K=7$ convolutional code from B3 adds coding gain;
+multipath, estimation and synchronisation losses are measured in C2.
+
+% =====================================================================
+\section{Covertness budget}
+% =====================================================================
+\textbf{Bob's side.} By Eq.~\eqref{eq:ebn0}, the SNR Bob needs in the band is
+$\mathrm{SNR}_\text{occ}=(E_b/N_0)_\text{req}/(B/R_b)$. For W1 in the audible band,
+$B/R_b=\boverrbWone$ dB, so $\mathrm{SNR}_\text{occ}=\snrReqWone$ dB: the signal's spectral
+density sits about 16 dB below the noise density in the band, in AWGN and ideally. The room
+noise floor sets $N_0$, so the transmit level follows from the floor measured in C5.
+
+\textbf{Willie with an energy detector} (threat model W8--W10, D1). He averages $M\approx
+2BT_W$ independent samples over a window $T_W$. With noise only, the statistic
+$Y=\frac1M\sum x^2$ has mean $\sigma^2$ and variance $2\sigma^4/M$; with signal its mean is
+$\sigma^2(1+\mathrm{SNR})$. The deflection is
+\[
+\delta=\frac{\sigma^2\,\mathrm{SNR}}{\sigma^2\sqrt{2/M}}=\mathrm{SNR}\sqrt{BT_W}.
+\]
+$P_{FA}=0.01$ and $P_D=0.5$ need $\delta\approx2.33$, so the SNR he can detect is
+$2.33/\sqrt{BT_W}$:
+
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Willie's window $T_W$ & 1 s & 1 frame (\frameS{} s) & 2 frames & 10 frames\\\midrule
+detectable SNR$_\text{occ}$ (dB) & \edOneS & \edFrame & \edTwoFrames & \edTenFrames\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Consequence, stated plainly.} An ideal energy detector that knows the noise power
+\emph{exactly} detects W1's \snrReqWone{} dB within one frame. The longer Willie listens, the
+smaller the signal he can detect. This is the intuition behind the square-root law: over AWGN,
+Alice can send \q{$O(\sigma_w^2\sqrt n/\sigma_b^2)$ covert bits to Bob in n channel uses, but no
+more than that} \cite{bash}, p.~4.
+
+What helps Alice in practice is Willie's \emph{uncertainty} about the noise power. If he only
+knows it to within a factor $(1\pm u)$, his threshold must exceed $\sigma^2(1+u)$, so he needs
+$\mathrm{SNR}>u$ however long he listens. For $u=10\%$ that floor is $-10$ dB, above W1's
+operating point. Real rooms have fluctuating noise, so the threat model's realistic $H_0$
+(recorded room noise, and optionally everyday sounds) decides covertness, not this ideal
+calculation. This is used as intuition only. Whether W1--W3 stay hidden in rooms is measured
+in C3, against all four detector classes, and may turn out negative.
+
+% =====================================================================
+\section{Near-ultrasound caveats}
+% =====================================================================
+\begin{itemize}
+  \item \textbf{Hardware roll-off.} Hanspach and Goetz report that the frequency response of
+  their laptop audio hardware \q{gradually decreases for frequencies $\geq$20,000 Hz}
+  \cite{hanspach}, p.~5. Shi et al.\ find that the response \q{changes fast and significantly at
+  the frequency band of around 20 kHz for two phone models} \cite{shi2023}, p.~7. The design
+  therefore keeps the near-ultrasonic band at 17--20 kHz, below the roll-off.
+  \item \textbf{Range.} Hanspach's ultrasonic link reached \q{up to 8.2 m}, while \q{distances of
+  19.7 m} needed a waveform \q{slightly below the ultrasonic frequency range} \cite{hanspach},
+  p.~5. Near-ultrasonic links are short-range.
+  \item \textbf{Test coverage.} No measured IR in the channel bank is valid above 16 kHz (B1:
+  MIT is 32 kHz, BUT 16 kHz). The near-ultrasonic variants can be tested only on simulated rooms
+  and on the C5 hardware run.
+  \item \textbf{Audibility.} Near-ultrasound can be heard by some (especially younger) people
+  and by pets; see the threat model's real-hardware rules H2 and H3.
+\end{itemize}
+
+% =====================================================================
+\section{Parameter table}
+% =====================================================================
+Required $E_b/N_0$ is for uncoded BER $10^{-3}$ in AWGN; SNR$_\text{occ}$ follows from
+Eq.~\eqref{eq:ebn0}. The gain column is $10\log_{10}N$ for DSSS and $10\log_{10}(BT_s)$ for
+chirps.
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}\input{tables/design_params.tex}\end{center}
+\textbf{Frame structure (proposal for C2), in order:}
+\begin{enumerate}
+  \item \textbf{Sync and pilot.} For W2 this is B2's V7 chirp. For W1/W3 it is a 511-chip
+  pilot (\,255.5 ms at 2000 chips/s), which also serves for sync with a CFAR statistic. The
+  pilot is an m-sequence for W1 and keyed for W3, so that W3 has no public preamble.
+  \item \textbf{Guard:} 50 ms.
+  \item \textbf{Payload:} 64 bits plus CRC-16, rate-1/2 $K=7$ convolutional code and 6 tail bits,
+  giving \codedBits{} coded bits: \payloadS{} s at \rbAudible{} b/s.
+  \item \textbf{End pilot,} for the clock-offset estimate.
+\end{enumerate}
+
+\textbf{Every parameter has a reason:}
+\begin{itemize}
+  \item \textbf{Band 2--6 kHz:} it is valid for every measured IR in the bank (BUT $<8$ kHz), and
+  it sits inside the 0.9--6.9 kHz band of the B3 MFSK baseline, so the two can be compared.
+  \item \textbf{$R_c$:} chosen so that the main lobe $2R_c$ fills the band.
+  \item \textbf{$N=127$:} gives 21 dB of processing gain while the bit (63.5 ms) stays short
+  against clock drift (\driftBitEighty{} chip per bit at 80 ppm).
+  \item \textbf{BOK $T_s=64$ ms:} matches W1's bit rate.
+  \item \textbf{511-chip pilot:} its estimation noise is $1/511$ of the chip noise (27 dB below).
+  At 255.5 ms it is about half as long as B2's 480 ms sync chirp, and unlike the chirp it is
+  noise-like.
+  \item \textbf{Code:} the coding of B3's chosen configuration.
+\end{itemize}
+
+% =====================================================================
+\section{Sanity check against prior systems}
+% =====================================================================
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{6.2cm}rp{6.4cm}}\toprule
+System & raw rate (b/s) & note\\\midrule
+ADL W1/W2/W3 (this design, audible) & 15.6--15.8 & from \f{design\_numbers.json}; covert by design, unproven \\
+ADL W1 (near-ultrasonic) & 11.8 & $R_c=1500$, $N=127$ \\
+ggwave \cite{ggwave} & 64--128 & \q{8-16 bytes/sec}; FSK, not covert \\
+Shi et al.\ 2023 \cite{shi2023} & 20 & \q{error-free communication distance of 70 m can be achieved at 20 bps} (p.~1) \\
+Lee et al.\ 2015 (BOK), via \cite{shi2023} & 16 & secondary source; 25 m \\
+ADL 96-MFSK, B3 chosen (tuning goodput) & 18.3 & \f{experiment-2b/data/fec/choice.json}; not covert \\
+\bottomrule
+\end{tabular}
+\end{center}
+The design is 4--8 times slower than ggwave and close to the chirp-based phone links. That is
+the cost of the processing gain the covertness budget needs. Its goodput is \emph{below} its raw
+rate, because of the rate-1/2 code, the pilots and the CRC.
+
+% =====================================================================
+\section*{References (opened in this research session, 28--29 Nov 2026)}
+\addcontentsline{toc}{section}{References}
+\begingroup\small
+\renewcommand{\section}[2]{}
+\begin{thebibliography}{99}
+\bibitem{lee2015} H.~Lee, T.~H.~Kim, J.~W.~Choi, S.~Choi, ``Chirp signal-based aerial acoustic
+communication for smart devices'', IEEE INFOCOM 2015, DOI 10.1109/INFOCOM.2015.7218629.
+\textbf{Not opened}; cited only through \cite{shi2023,putz2026}.
+\bibitem{shi2023} L.~Shi et al., ``A long-range aerial acoustic communication scheme'',
+\emph{Physical Communication} 60:102135, 2023, DOI 10.1016/j.phycom.2023.102135. Author copy:
+\url{https://personalpages.surrey.ac.uk/w.wang/papers/Shi\%20et\%20al_PhysicalCommunication_2023.pdf}.
+\bibitem{putz2026} F.~Putz et al., ``Evaluating Acoustic Data Transmission Schemes for Ad-Hoc
+Communication Between Nearby Smart Devices'', \emph{ACM Trans.\ IoT} 7(1), 2026, DOI
+10.1145/3779439; arXiv:2602.02249.
+\bibitem{rustle} M.~Jin, Y.~He, Y.~Liu, X.~Wang, ``Covert Communication With Acoustic Noise'',
+\emph{IEEE/ACM Trans.\ Networking} 32(1):207--221, 2024, DOI 10.1109/TNET.2023.3286692.
+\bibitem{bash} B.~A.~Bash, D.~Goeckel, D.~Towsley, S.~Guha, ``Hiding information in noise:
+fundamental limits of covert wireless communication'', \emph{IEEE Commun.\ Mag.} 53(12):26--31,
+2015; arXiv:1506.00066.
+\bibitem{hanspach} M.~Hanspach, M.~Goetz, ``On Covert Acoustical Mesh Networks in Air'',
+\emph{J.\ Communications} 8(11):758--767, 2013; arXiv:1406.1213.
+\bibitem{ggwave} G.~Gerganov, \emph{ggwave}, \url{https://github.com/ggerganov/ggwave} (README).
+\bibitem{lazik} P.~Lazik, N.~Rajagopal, B.~Sinopoli, A.~Rowe, ``Ultrasonic Time Synchronization
+and Ranging on Smartphones'',
+\url{https://users.ece.cmu.edu/~agr/resources/publications/rtas15.pdf} (opened 29 Nov 2026; venue
+\unv{}, the file name suggests IEEE RTAS 2015).
+\bibitem{chen2023} T.~Chen, J.~Chan, S.~Gollakota, ``Underwater 3D positioning on smart
+devices'', arXiv:2307.11263 (opened 29 Nov 2026).
+\bibitem{openstax} W.~Moebs, S.~J.~Ling, J.~Sanny, \emph{University Physics Volume~1}, OpenStax,
+2016, Sec.~17.2 ``Speed of Sound''.
+\url{https://openstax.org/books/university-physics-volume-1/pages/17-2-speed-of-sound} (opened
+29 Nov 2026).
+\end{thebibliography}
+\endgroup
+\end{document}

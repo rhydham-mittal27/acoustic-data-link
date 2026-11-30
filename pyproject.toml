@@ -1,0 +1,29 @@
+[project]
+name = "acoustic-data-link"
+version = "0.1.0"
+description = "Acoustic Data Link (code name SiFi): channel bank and experiments"
+requires-python = "==3.14.*"
+# Exact pins (prompt-library rule 6). Resolved with `uv pip compile` on 2026-11-28.
+dependencies = [
+    "numpy==2.5.5",
+    "scipy==1.18.1",
+    "pyroomacoustics==0.10.1",
+    "soundfile==0.14.0",
+    "matplotlib==3.11.2",
+    "reedsolo==1.7.0",
+    "scikit-commpy==0.8.0",
+    "playwright==1.65.2",
+    "torch==2.15.0",
+    "cryptography==50.0.2",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["experiment-2b/tests", "sifi_eval/tests", "experiment-3/tests"]
+pythonpath = ["experiment-2b", "."]
+markers = ["chrome: needs Google Chrome (headless) via Playwright; slow"]

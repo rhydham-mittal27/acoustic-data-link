@@ -1,0 +1,522 @@
+% =====================================================================
+%  Acoustic Data Link (code name SiFi) -- Related work and gap analysis
+%  Prompt A2 of the Acoustic Data Link Prompt Library v1.1
+%  Compile: pdflatex related_work; bibtex related_work; pdflatex related_work (x2)
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage[margin=2.0cm]{geometry}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs,longtable,array}
+\usepackage{pdflscape}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{amsmath,amssymb}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{1B2430}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{steel}{HTML}{3E6D8E}
+\definecolor{conf}{HTML}{B35900}
+\color{ink}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{steel}}{\thesubsection}{0.6em}{}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.4em}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Acoustic Data Link \textperiodcentered{} Related work}
+\rhead{\small v1.0 \textperiodcentered{} 30 Nov 2026}
+\cfoot{\small\thepage}
+\setlength{\headheight}{13pt}
+
+\newcommand{\f}[1]{\texttt{\small #1}}
+\newcommand{\unv}{\textsf{\textbf{\small UNVERIFIED}}}
+\newcommand{\q}[1]{\textit{``#1''}}
+\newcommand{\R}{\raggedright\arraybackslash\hspace{0pt}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{navy} Acoustic Data Link: Related Work and Gap\par}
+\vspace{0.2cm}
+{\large\color{steel} Verified source register, related-work matrix and gap statement\par}
+\vspace{0.3cm}
+{\small Rhydham Mittal \textperiodcentered{} independent project \textperiodcentered{}
+Version 1.0, 30 November 2026 (re-run before F2; first version 28 November 2026)\par}
+\end{center}
+
+\begin{tcolorbox}[colback=white,colframe=steel,boxrule=0.5pt,arc=2pt,title={\small Method and conventions},fonttitle=\bfseries]
+\small
+\begin{itemize}
+  \item \textbf{Opened} means the full text, or for a web page the whole page, was read on
+  28 Nov 2026. PDFs were downloaded and their text extracted locally, so every quote below was
+  matched against that text.
+  \item \textbf{Page numbers} (``p.~N'') are pages of the PDF file at the URL given. Where the
+  printed journal page is known it is added, e.g.\ ``p.~1 (= 1007)''. Web pages have no page
+  number and are marked ``web''.
+  \item Quotes are verbatim, except that typographic ligatures (fi, fl) are normalised and
+  hyphenation at line ends is removed.
+  \item \textbf{Not opened} papers are listed in Section~\ref{sec:notopened} and never appear in
+  the matrix (Section~\ref{sec:matrix}). Numbers known only from a secondary source are labelled
+  as such (Section~\ref{sec:secondary}).
+  \item Citation metadata (authors, volume, pages, DOI) was checked against Crossref or the PDF
+  itself. Library source IDs S1--S13 refer to the \emph{Acoustic Data Link Prompt Library} v1.1.
+\end{itemize}
+\end{tcolorbox}
+
+\tableofcontents
+
+% =====================================================================
+\section{Source register: library sources S1--S13}
+% =====================================================================
+\begin{longtable}{>{\R}p{0.7cm}>{\R}p{4.2cm}>{\R}p{2.1cm}>{\R}p{8.3cm}}
+\toprule\textbf{ID} & \textbf{Source} & \textbf{Status} & \textbf{What was opened}\\\midrule\endhead
+S1 & Potter et al.\ 2014, JANUS standard \cite{potter2014janus} & Opened (30 Nov) &
+Full text: authors' postprint in the Ocean Best Practices repository (hdl:11329/1304), downloaded
+through the repository API on 30 Nov 2026. On 28 Nov it was not opened (ResearchGate 403; no file
+link for an automated client). Page numbers below are the paper's own (the PDF adds one cover page). \\
+S2 & Nordrum 2017, IEEE Spectrum \cite{nordrum2017janus} & Opened (web) & News article, read in
+full. It is not a paper, so it appears in the matrix as a background row only. \\
+S3 & van Walree et al.\ 2017, Watermark \cite{vanwalree2017watermark} & Opened & Full text, FFI
+archive PDF. \\
+S4 & FFI Watermark page \cite{ffi2026watermark} & Opened (web) & Read in full. Merged with S3 in
+the matrix. \\
+S5 & Stojanovic and Preisig 2009 \cite{stojanovic2009channels} & Opened & Full text (MIT copy). \\
+S6 & Lucani, Stojanovic, M\'edard 2008 \cite{lucani2008power} & Opened & arXiv:0801.0426v1 full
+text. \\
+S7 & Hanspach and Goetz 2013 \cite{hanspach2013covert} & Opened & arXiv:1406.1213 full text. \\
+S8 & Lee et al.\ 2015, chirp modem \cite{lee2015chirp} & \textbf{Not opened} & No open copy
+found. Metadata via Crossref only. Numbers come from two secondary sources
+(Section~\ref{sec:secondary}). \\
+S9 & Shi et al.\ 2023, long range \cite{shi2023longrange} & Opened & Author copy, full text. \\
+S10 & Shi et al.\ 2021, covert ultrasonic \cite{shi2021covert} & Opened & Author copy, full
+text. Crossref dates the LNICST volume 2021; the conference was CollaborateCom 2020. \\
+S11 & Jin et al.\ 2024, Rustle \cite{jin2024rustle} & Opened & Author copy, full text. \\
+S12 & Bash et al.\ 2015 \cite{bash2015hiding} & Opened & arXiv:1506.00066 full text. \\
+S13 & ggwave \cite{gerganov2026ggwave} & Opened (web) & GitHub README and PyPI JSON. It is a
+software project, not a paper. \\
+\bottomrule
+\end{longtable}
+
+% =====================================================================
+\section{Evidence: quoted sentences per paper}\label{sec:evidence}
+% =====================================================================
+Each row gives the sentence that each recorded number in the matrix comes from.
+
+\begin{longtable}{>{\R}p{2.6cm}>{\R}p{11.5cm}>{\R}p{1.6cm}}
+\toprule\textbf{Paper} & \textbf{Quoted sentence(s)} & \textbf{Page}\\\midrule\endhead
+\multicolumn{3}{l}{\textbf{\color{steel}Library sources}}\\
+Potter 2014 \cite{potter2014janus} &
+\q{binary data is mapped into time-windowed continuous waveform (CW) tones of unspecified phase,
+selected from 13 evenly-spaced tone pair choices spanning the frequency band Bw, which is nominally
+1/3 of the centre frequency Fc.} & p.~1 \\
+& \q{A Baseline JANUS Packet consists of 64 bits of information} \newline \q{The 8 bits of the CRC are
+appended to the 56 bits of the main Baseline JANUS Packet} \newline \q{A 1/2 rate convolutional
+encoder is applied to the 64 bits of information, using a constraint length k = 9} & p.~2 \\
+& \q{The initial JANUS acoustic frequency band has the following specifications: Fc = 11520Hz, Bw =
+4160Hz.} \newline \q{F Sw = 160Hz, Cd = 6.25ms.} & p.~4 \\
+Nordrum 2017 \cite{nordrum2017janus} &
+\q{the JANUS packet, consisting of 56 bits followed by a redundancy check, which tests for
+transmission errors.} \newline
+\q{defining a common frequency---11.5 kilohertz---over which all systems can announce their
+presence.} & web \\
+van Walree 2017 \cite{vanwalree2017watermark} &
+\q{The first release of Watermark is issued with a library of channels measured in Norway (two
+sites), France, and Hawaii, offering three frequency bands (4--8, 10--18, and 32.5--37.5 kHz),
+single-hydrophone and array receivers, and play times varying from 33 s to 33 min.} \newline
+\q{Watermark is programmed in MATLAB and has been successfully tested on Windows, Linux, and Mac
+OS.} & p.~1 (= 1007) \\
+FFI page \cite{ffi2026watermark} &
+\q{Watermark is programmed in MATLAB and can be used under the Windows and Linux operating
+systems.} & web \\
+Stojanovic 2009 \cite{stojanovic2009channels} &
+\q{A distinguishing property of acoustic channels is the fact that path loss depends on the
+signal frequency.} \newline
+\q{Delay spreading over tens or even hundreds of milliseconds results in frequency-selective
+signal distortion, while motion creates an extreme Doppler effect.} & p.~1 (= 84) \\
+Lucani 2008 \cite{lucani2008power} &
+\q{The absorption coefficient can be expressed in dB/km using Thorp's empirical formula for f in
+kHz} (followed by Eq.~(2)). & p.~1 \\
+Hanspach 2013 \cite{hanspach2013covert} &
+\q{The bandpass FIR (finite impulse response) filter is a Blackman-Harris window with a frequency
+range between 20,400 and 23,000 Hz.} & p.~4 \\
+& \q{With the ACS modem, transmissions over a distance of up to 8.2 m could be observed with a
+transmission rate of approximately 20 bit/s. Moreover, distances of 19.7 m have been overcome
+with the originally presented waveform that is placed slightly below the ultrasonic frequency
+range} & p.~5 \\
+& \q{countermeasures against covert acoustical mesh networks are discussed, including the use of
+lowpass filtering in computing systems and a host-based intrusion detection system for analyzing
+audio input and output in order to detect any irregularities.} & p.~1 \\
+Shi 2023 \cite{shi2023longrange} &
+\q{Onsite test results show that an error-free communication distance of 70 m can be achieved at
+20 bps, and the estimated maximum communication range could reach at least 85 m.} & p.~1 \\
+& \q{A rational frequency band for the modulated signal is between 18 kHz and 22 kHz, where
+18 kHz is the limit of hearing for most people [8] and 22 kHz is the upper bound when 44.1 kHz
+sampling rate is adopted.} & p.~3 \\
+& Table V: receivers \q{Huawei Honor 30Lite, Huawei Honor V30}; transmitter \q{JBL Flip 5}. &
+p.~10 \\
+Shi 2021 \cite{shi2021covert} &
+\q{The scheme uses chirp-like signal and BPSK modulation, convolutional code encoding with
+ID-classified interleaving, and pilot method to estimate room impulse response. Through
+experiments, the error rate of the ultrasonic communication system designed for mobile phones can
+be within 0.001\% in 1-meter range.} & p.~1 \\
+& Experiment table: \q{Bit rate 100 bits/s}, \q{Frequency band 20$\sim$22kHz},
+\q{Transmitter Model Huawei Honor V20}, \q{Receiver Model Huawei Mate 10}. & p.~9 \\
+Jin 2024 (Rustle) \cite{jin2024rustle} &
+\q{Extensive evaluations demonstrate that Rustle can achieve a lower than 1\% BER while the
+eavesdropper's error rate on detecting the signal is higher than 80\%.} & p.~1 \\
+& \q{we use a Microsoft Surface Laptop 2 as a sender and two Samsung Galaxy S7 phones as the
+receiver and the eavesdropper. The sender is connected to a JBL PS2200 loudspeaker.} Table I gives
+receiver and eavesdropper distances $d_R$ = $d_E$ = 2 m. & p.~10 \\
+& \q{all the reported PE are obtained in the case where the eavesdropper selects the best
+thresholds for signal detection.} The eavesdropper declares a signal when the mutual correlation
+$|c_{mu}|$ exceeds a threshold (Eq.~6). & p.~10, p.~6 \\
+& Throughput is defined (\q{the received bits per second}) but no throughput value was found in
+the extracted text; the values are in figures only. & p.~10 \\
+Bash 2015 \cite{bash2015hiding} &
+\q{This allows her to reliably transmit $O(\sigma_w^2\sqrt{n}/\sigma_b^2)$ covert bits to Bob in
+n channel uses, but no more than that [6].} & p.~4 \\
+ggwave \cite{gerganov2026ggwave} &
+\q{It implements a simple FSK-based transmission protocol}; \q{The bandwidth rate is between 8-16
+bytes/sec depending on the protocol parameters.}; \q{For all protocols: dF = 46.875 Hz.};
+\q{For non-ultrasonic protocols: F0 = 1875.000 Hz. For ultrasonic protocols: F0 = 15000.000 Hz.}
+& web \\
+\midrule
+\multicolumn{3}{l}{\textbf{\color{steel}Newer work (2023--2026) and the JANUS substitute source}}\\
+Li and Zheng \cite{lizheng2026janusfast} &
+\q{instead of the nominal frequency band of 4.1 kHz spanning 9.44 kHz to 13.6 kHz specified in the
+standard. The fixed 32-chip preamble and the 144-chip baseline JANUS packet utilize the
+Frequency-Hopped (FH) Binary Frequency Shift Keying (BFSK) with 13 frequency pairs as defined in
+the standard} & p.~1 \\
+& \q{a symbol rate of 23 ksps or up to 34.5 kbps information data rate with high-order PSK and
+rate-1/2 forward error correction codes.} & p.~1 \\
+& \q{However, the typical chip duration defined in the standard is 62.5 ms resulting in a low
+information bit rate of 80 bps.} (Table~I lists the standard chip duration as 6.2585 ms; the two
+values disagree within the source.) & p.~2 \\
+& Field-test table: links at 35, 80, 150 and 415 m. & p.~10 \\
+Putz 2026 \cite{putz2026evaluating} &
+\q{We systematically reviewed 31 acoustic communication studies for commodity devices and found
+that none provided accessible source code.}; \q{we release our re-implementations alongside the
+first comprehensive dataset of real-world acoustic transmissions.} & p.~1 \\
+& \q{we measured distances up to 5 m; for distances beyond 5 m (up to 40 m), we used the hallway
+adjacent to the office.} & p.~10 \\
+& \q{The inaudible ggwave variant remained effective up to 20 m, whereas the audible variant only
+worked up to 1 m before failing to decode.} & p.~11 \\
+T\'egl\'asy 2024 \cite{teglasy2024authentication} &
+\q{We propose, implement, verify and validate an authentication protocol based on the first
+digital underwater communications standard.} & p.~1 \\
+& \q{At least three verification steps are recommended to be performed in silico} (no at-sea test
+of the protocol was found in the preprint text). & p.~18 \\
+Casari 2023 \cite{casari2023projectors} &
+\q{we observe the distortion induced by transmitting pre-recorded animal vocalization through a
+transducer's front-end, and argue that such distortion can be detected via appropriate entropy
+metrics. We test ten different metrics for this purpose, both via emulated transmission and in
+two field experiments.} & p.~1 \\
+& \q{in the lake and sea experiments, we used different modems, one working in the frequency band
+of 18 kHz to 34 kHz and one working in the 2 kHz to 20 kHz bands, respectively.} & p.~5 \\
+& Data availability: the experiment dataset is linked (Google Drive). & p.~9 \\
+Liu 2024 \cite{liu2024ambient} &
+\q{the simulation and sea trial results show that the bit error ratio of the studied covert underwater
+acoustic communication scheme is approximately 5 $\times$ 10$^{-4}$ at a signal-to-noise ratio of $-4$ dB,
+which verifies the effectiveness of the scheme, and the rate is 4 bps.} & p.~1 \\
+& \q{the cyclic spectrum (CS) [\dots], cepstrum [\dots] and square frequency-doubling method (SFDM) [\dots]
+can be used to detect and even estimate carrier frequency and symbol period features} (the paper then
+shows these features are absent in its signal; no $P_D$ is reported). & p.~7 \\
+& \q{The frequency range of the initial signal is 4--8 kHz.} \newline \q{The distance between the
+transmitter and receiver is 15.0 km.} & p.~10--11 \\
+Kim 2023 \cite{kim2023dolphin} &
+\q{For the covertness test, the similarity of the proposed multiple whistles was compared with the real
+dolphin group whistles using the mean opinion score test.} & p.~1 \\
+& Table, data rate (bps): \q{The proposed method Lc : 3 284.1} & p.~10 \\
+& \q{The transmitter was deployed at a depth of five meters from the sea surface and used a
+Neptune-D17BB with a frequency range of 12.5 kHz to 19.5 kHz.} \newline \q{The distance between the
+transmitter and the receiver was 1 km.} & p.~11--12 \\
+Bilal 2026 \cite{bilal2026pseudorca} &
+\q{the CNN classifier was able to detect the mimicked signal as a killer whale signal but not as a noise
+with high accuracy.} & p.~9 \\
+& Table 4: \q{Transmission distance 1 km}; channel from Bellhop with these parameters. & p.~13 \\
+& \q{The proposed technique provides the highest data capacity achieving 55.5 bits/s} \newline whistles
+offer \q{richer spectral content in the 8--16 kHz band}. & p.~15 \\
+Guri 2024 (PIXHELL) \cite{guri2024pixhell} &
+\q{Malware in the air-gap and audio-gap computers generates crafted pixel patterns that produce
+noise in the frequency range of 0 - 22 kHz.}; \q{textual and binary data can be exfiltrated from
+air-gapped, audiogapped computers at a distance of 2m via sound modulated from LCD screens.} &
+p.~1 \\
+& Modulation: \q{On Off Keyking (OOK), Frequency Shift Keying (FSK), and Amplitude Shift Keying
+(ASK)} [sic]. & p.~5 \\
+& \q{three different bit rates (5, 10, and 20 bps)}. & p.~7 \\
+Guri 2025 (SmartAttack) \cite{guri2025smartattack} &
+\q{Our approach utilizes the built-in microphones of smartwatches to capture covert signals in real
+time within the ultrasonic frequency range of 18--22 kHz.} & p.~1 \\
+& \q{It employs Binary Frequency Shift Keying (B-FSK) modulation}. & p.~4 \\
+& Table III lists 5, 20 and 50 bps. & p.~6 \\
+& \q{the active speaker maintains near-zero BER up to 8 meters but experiences a sharp failure at
+d = 9 m, where BER reaches 100\%.} & p.~8 \\
+\bottomrule
+\end{longtable}
+
+% =====================================================================
+\section{Numbers known only from secondary sources}\label{sec:secondary}
+% =====================================================================
+\begin{longtable}{>{\R}p{3.0cm}>{\R}p{13.1cm}}
+\toprule\textbf{Primary (not opened)} & \textbf{Secondary source and quote}\\\midrule\endhead
+Lee et al.\ 2015 \cite{lee2015chirp} &
+\begin{itemize}
+  \item Cai, Zheng and Luo survey \cite{cai2021survey}, p.~13: \q{The work in [62] adopts BOK
+  and realizes a communication range up to 25 m at a data rate of 16 bps.} Its reference [62]
+  is Lee et al., INFOCOM 2015 (p.~21).
+  \item Putz et al.\ \cite{putz2026evaluating}, p.~6, Table~2: \q{Lee2015 [33] Chirp 19.5 -- 22
+  \checkmark{} 16} (band in kHz, inaudible, throughput in bps).
+  \item Putz et al.\ re-implemented it and report, p.~11: \q{Lee et al.'s scheme performed
+  exceptionally across all distances, with only a minor outlier at 5 m.}
+\end{itemize}
+\textbf{The 16 bps / 25 m figures are secondary. They were not read in Lee et al.\ itself.} A new
+search on 30 Nov 2026 again found no open copy (DOI 10.1109/INFOCOM.2015.7218629). \\
+Potter et al.\ 2014 \cite{potter2014janus} (\emph{resolved 30 Nov}: now opened; the band, 13 tone
+pairs, 64-bit packet with 8-bit CRC and $K=9$ rate-1/2 code are confirmed in Potter itself,
+Section~\ref{sec:evidence}. The 80\,bit/s rate is not stated there as a number; it follows from
+$C_d = 6.25$\,ms and the rate-1/2 code.) The 28 Nov text follows: &
+Li and Zheng \cite{lizheng2026janusfast} report the standard's parameters (9.44--13.6 kHz, 13
+frequency pairs, FH-BFSK, 80 bps; Section~\ref{sec:evidence}). The rate-1/2 code with
+constraint length 9 and the 64-bit baseline packet come from the same source. The ``56 bits
+followed by a redundancy check'' wording is from Nordrum \cite{nordrum2017janus}. None of these was
+read in Potter et al.\ or in STANAG 4748. \\
+\bottomrule
+\end{longtable}
+
+% =====================================================================
+\section{Search for newer work (2023--2026)}
+% =====================================================================
+\subsection{Searches run on 28 Nov 2026}
+Web searches covered the four topics the prompt names:
+\begin{itemize}
+  \item covert or LPD acoustic communication in air, on smartphones and in air-gap settings;
+  \item spread-spectrum smartphone acoustic links (DSSS, chirp, near-ultrasound);
+  \item noise-like, chaotic or biomimetic covert underwater communication;
+  \item JANUS security and NATO IST-174.
+\end{itemize}
+Only papers whose full text could be opened were added. Five were opened and added:
+Putz et al.\ 2026 \cite{putz2026evaluating}, T\'egl\'asy et al.\ 2024
+\cite{teglasy2024authentication}, Casari et al.\ 2023 \cite{casari2023projectors}, Guri 2024
+\cite{guri2024pixhell} and Guri 2025 \cite{guri2025smartattack}. Li and Zheng
+\cite{lizheng2026janusfast} was opened as the JANUS parameter source; its year is \unv. This is
+well under the limit of 15.
+
+\textbf{Observation.} The searches found no 2023--2026 paper that combines a spread-spectrum or
+noise-like acoustic link on commodity devices with a quantitative detector evaluation, apart from
+Rustle (S11, already in the library). This is a statement about these searches only, not a proof
+that no such paper exists.
+
+\subsection{Re-run on 30 Nov 2026 (before F2)}
+The 28 Nov text required this prompt to be re-run before the paper is written. On 30 Nov 2026 the four topics
+were searched again, plus papers following up Rustle, and every candidate was downloaded directly (curl) and
+read from its own text.
+\begin{itemize}
+  \item \textbf{Opened and added (3):} Liu et al.\ 2024 \cite{liu2024ambient} and Kim et al.\ 2023
+  \cite{kim2023dolphin} (both blocked on 28 Nov), and Bilal et al.\ 2026 \cite{bilal2026pseudorca}. With the six
+  from 28 Nov, nine newer papers are in the matrix, within the limit of 15.
+  \item \textbf{Also opened:} Potter et al.\ 2014 (S1), so no JANUS parameter now rests on a secondary source.
+  \item \textbf{Still no follow-up to Rustle} was found that evaluates detectors against a noise-like in-air link.
+  Google Scholar's ``cited by'' list could not be read by an automated client, so this is again a statement about
+  these searches, not a proof.
+\end{itemize}
+
+\subsection{Found but not opened (excluded from the matrix)}\label{sec:notopened}
+These turned up in the search results, but their full text could not be read. They are
+\emph{not} used anywhere in this document. Only their titles are listed, as the search results
+gave them, so they can be followed up by hand.
+\begin{longtable}{>{\R}p{8.4cm}>{\R}p{7.6cm}}
+\toprule\textbf{Title as given in search results} & \textbf{Why not opened}\\\midrule\endhead
+NATO IST-174 overview, A.~Hamilton (Procedia Computer Science 205, 2022; outside the date window) &
+eprints.soton.ac.uk returned HTTP 401 and ScienceDirect HTTP 403 (30 Nov). \\
+``A Key Agreement Algorithm for Securing Underwater Acoustic Communications'' (Diamant, Casari et al.,
+OCEANS 2024, per search result; listed on 28 Nov by file name as an authenticated key exchange)
+& iris.unitn.it returned HTTP 403 (28 and 30 Nov). \\
+``The Ultrasonic Jammer'' (preprints.org 202604.0405, 2026, per search result: detecting and disrupting
+covert ultrasonic communication) & The download was blocked by a bot check (30 Nov). \\
+Autoencoder-based LPD receiver (IEEE Trans.\ Commun., 2025; DOI 10.1109/TCOMM.2025.3634268 per
+search result) & No open copy located. \\
+\bottomrule
+\end{longtable}
+
+% =====================================================================
+\begin{landscape}
+\section{Related-work matrix}\label{sec:matrix}
+% =====================================================================
+\footnotesize
+One row per opened source. ``Covert?'' means the paper itself claims covertness or LPD.
+``Detector evaluated?'' means the paper measures, with numbers, how well some detector finds the
+signal; proposing countermeasures without measuring them counts as ``no''. ``--'' means not
+applicable; ``not stated'' means absent from the text that was read. Quotes and pages are in
+Section~\ref{sec:evidence}.
+
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\R}p{2.3cm}>{\R}p{1.2cm}>{\R}p{2.0cm}>{\R}p{2.3cm}>{\R}p{1.7cm}>{\R}p{2.0cm}>{\R}p{1.4cm}>{\R}p{2.4cm}>{\R}p{2.3cm}>{\R}p{2.2cm}>{\R}p{2.4cm}}
+\toprule
+\textbf{Paper} & \textbf{Medium} & \textbf{Band} & \textbf{Modulation} & \textbf{Rate} &
+\textbf{Range} & \textbf{Covert?} & \textbf{Detector evaluated?} & \textbf{Hardware} &
+\textbf{Open code?} & \textbf{DOI / URL}\\\midrule\endhead
+\multicolumn{11}{l}{\textbf{\color{steel}In air}}\\
+Hanspach 2013 \cite{hanspach2013covert} & Air & 20.4--23 kHz (Rx filter) & ACS modem (GNU
+Radio based) & $\approx$20 bit/s & 8.2 m; 19.7 m with near-ultrasonic waveform & Yes & No
+(countermeasures discussed) & Lenovo T400 laptops & not stated & \url{arXiv:1406.1213} \\
+Shi 2021 \cite{shi2021covert} & Air & 20--22 kHz & chirp-like BPSK, conv.\ code, interleaving &
+100 bit/s & $\le$0.001\% errors at 1 m; tested 1--5 m & Claimed in title & No & Huawei Honor V20
+$\to$ Mate 10 & not stated & \url{10.1007/978-3-030-67537-0_3} \\
+Shi 2023 \cite{shi2023longrange} & Air & 18--22 kHz & chirp spread spectrum, FrFT denoising &
+20 bps (also 10 bps) & 70 m error-free; $\ge$85 m estimated & No (inaudible) & No & JBL Flip 5
+$\to$ Huawei Honor phones & not stated & \url{10.1016/j.phycom.2023.102135} \\
+Rustle, Jin 2024 \cite{jin2024rustle} & Air & audible and inaudible bands & noise-like
+``furtive modulation'' (correlation) & not stated in text & 2 m default & Yes & \textbf{Yes}:
+one correlation-threshold eavesdropper, best threshold & Surface Laptop 2 + JBL PS2200
+$\to$ Galaxy S7; other phones & not stated & \url{10.1109/TNET.2023.3286692} \\
+ggwave \cite{gerganov2026ggwave} & Air & $F_0$ 1875 / 15000 Hz, $\Delta f$ 46.875 Hz &
+multi-tone FSK + Reed--Solomon & 8--16 bytes/s & 20 m (inaudible variant, measured by Putz) &
+No & No & commodity devices & Yes (MIT) & \url{github.com/ggerganov/ggwave} \\
+Putz 2026 \cite{putz2026evaluating} & Air & per scheme (e.g.\ 19.5--22 kHz) & 8 schemes, incl.\ Lee 2015 chirp and ggwave FSK & per scheme & up to 5 m indoor, 40 m hallway & No & No & many
+smartphone models & Yes (re-implementations + dataset) & \url{10.1145/3779439} \\
+PIXHELL, Guri 2024 \cite{guri2024pixhell} & Air & 0--22 kHz (LCD noise) & OOK, FSK, ASK &
+5--20 bps & 2 m & Yes (exfiltration) & No (countermeasures proposed) & LCD screens $\to$ mic &
+not stated & \url{arXiv:2409.04930} \\
+SmartAttack, Guri 2025 \cite{guri2025smartattack} & Air & 18--22 kHz & B-FSK & 5--50 bps &
+near-zero BER to 8 m (active speaker) & Yes (exfiltration) & No (countermeasures proposed) &
+PC speaker $\to$ smartwatch & not stated & \url{arXiv:2506.08866} \\
+\midrule
+\multicolumn{11}{l}{\textbf{\color{steel}Underwater}}\\
+JANUS, Potter 2014 \cite{potter2014janus} & Water & $F_c$ 11.52 kHz, $B_w$ 4.16 kHz & FH-BFSK, 13
+tone pairs; $K=9$ rate-1/2 code & $C_d$ 6.25 ms (80 bps derived) & not stated & No & No & standard
+(no tests in paper) & reference code not found & \url{10.1109/UComms.2014.7017134} \\
+Liu 2024 \cite{liu2024ambient} & Water & 4--8 kHz & ambient-noise steganography (phase rotation) &
+4 bps & 15 km sea trial & \textbf{Yes} (LPD) & Partly: cyclic spectrum, cepstrum and SFDM shown
+featureless; no $P_D$ & sea trial & not stated & \url{10.3390/jmse12122217} \\
+Kim 2023 \cite{kim2023dolphin} & Water & 12.5--19.5 kHz (transducer) & mimicked dolphin whistles
+(TFSK + CV-CFM) & 284.1 bps ($L_c=3$) & 1 km sea experiment & \textbf{Yes} (biomimetic) & No machine
+detector; human mean-opinion-score test & sea experiment & not stated & \url{10.3390/electronics12193999} \\
+Bilal 2026 \cite{bilal2026pseudorca} & Water & whistles, 8--16 kHz embedding & cepstrum-modulated false-killer-whale
+whistles & 55.5 bits/s & 1 km (Bellhop channel; sea site stated) & \textbf{Yes} (low probability of
+recognition) & CNN whale-vs-noise classifier (recognition, not $P_D$ at fixed $P_{FA}$) & experiment
+stated + Bellhop & data source named; code not stated & \url{10.1038/s41598-025-34297-5} \\
+JANUS via Nordrum 2017 \cite{nordrum2017janus} & Water & 11.5 kHz common frequency & FH-BFSK &
+not stated & -- & No & No & -- & -- & spectrum.ieee.org (S2) \\
+Li and Zheng \cite{lizheng2026janusfast} & Water & standard 9.44--13.6 kHz; fast mode
+96--134 kHz & FH-BFSK, 13 pairs; M-PSK cargo & 80 bps standard; up to 34.5 kbps cargo & field
+links 35--415 m & No & No & acoustic modem nodes (field tests) & not stated &
+\url{par.nsf.gov/servlets/purl/10430268} \\
+T\'egl\'asy 2024 \cite{teglasy2024authentication} & Water & JANUS & JANUS-based authentication
+protocol & -- & -- & No (authentication) & No & in silico (no at-sea test found) & not stated &
+\url{10.1016/j.comnet.2024.110191} \\
+Casari 2023 \cite{casari2023projectors} & Water & 18--34 kHz and 2--20 kHz modems & biomimetic
+(animal vocal-izations) & -- & -- & Studies covert biomimicry & \textbf{Yes}: 10 entropy metrics
+that expose biomimicry & emulation + lake and sea experiments & data yes (code not stated) &
+\url{10.1038/s41598-023-29413-2} \\
+Watermark \cite{vanwalree2017watermark,ffi2026watermark} & Water & 4--8, 10--18,
+32.5--37.5 kHz & benchmark (any scheme) & -- & measured channels & No & No & measured at sea
+(Norway, France, Hawaii) & Yes, free (MATLAB) & \url{10.1109/JOE.2017.2699078} \\
+Stojanovic 2009 \cite{stojanovic2009channels} & Water & -- & channel survey & -- & -- & No & No
+& -- & -- & \url{10.1109/MCOM.2009.4752682} \\
+Lucani 2008 \cite{lucani2008power} & Water & -- & capacity analysis; Thorp absorption & -- & --
+& No & No & -- & -- & \url{arXiv:0801.0426} \\
+\midrule
+\multicolumn{11}{l}{\textbf{\color{steel}Theory}}\\
+Bash 2015 \cite{bash2015hiding} & Any (AWGN) & -- & limits of covert communication (square-root law)
+& $O(\sqrt{n})$ bits in $n$ uses & -- & Yes (theory) & Radiometer argument (theory) & -- & -- &
+\url{10.1109/MCOM.2015.7355562} \\
+\bottomrule
+\end{longtable}
+\normalsize
+\end{landscape}
+
+% =====================================================================
+\section{Gap}
+% =====================================================================
+\textbf{Is the original gap already filled?} Partly, yes, and this must be said plainly. The
+library's one-sentence question begins: can a noise-like, spread-spectrum acoustic link on
+unmodified laptops and phones stay hard to detect? Rustle \cite{jin2024rustle} has already
+built such a link on commodity hardware: a Surface laptop with a loudspeaker sending to Galaxy
+phones. It uses mutually uncorrelated noise-like signals and reports BER below 1\% with an
+eavesdropper detection error above 80\%. Shi et al.\ \cite{shi2021covert,shi2023longrange} have
+built inaudible chirp-based phone links, reaching 70 m in one case. ``A covert, noise-like
+acoustic link on commodity devices'' is therefore \emph{not} a new contribution, and ADL must not
+claim it.
+
+\textbf{What the matrix shows is still missing.} Among the papers in the matrix, as far as their
+text shows:
+\begin{enumerate}
+  \item \textbf{No in-air paper evaluates more than one kind of detector.} Rustle's eavesdropper
+  is a single correlation-threshold detector given the best threshold, and its metric is a
+  combined detection error (misses plus false alarms), not $P_D$ at a fixed $P_{FA}$. Hanspach
+  \cite{hanspach2013covert}, PIXHELL \cite{guri2024pixhell} and SmartAttack
+  \cite{guri2025smartattack} propose detection countermeasures but do not measure them. The papers
+  in the matrix that test detection are all underwater and about biomimicry or noise steganography:
+  Casari et al.\ \cite{casari2023projectors} (ten entropy metrics), Bilal et al.\ \cite{bilal2026pseudorca}
+  (a CNN that classifies whale versus noise) and Liu et al.\ \cite{liu2024ambient} (cyclic spectrum,
+  cepstrum and frequency doubling shown as plots). None reports $P_D$ at a fixed $P_{FA}$, and none is
+  about spread spectrum.
+  \item \textbf{No paper reports covertness and reliability on one axis.} No paper plots Bob's
+  BER against Willie's $P_D$ (at $P_{FA}=0.01$) as a function of transmit power, with confidence
+  intervals.
+  \item \textbf{No in-air covert link is tested on measured room impulse responses with a split
+  by room.} The real-hardware papers \cite{shi2021covert,shi2023longrange,jin2024rustle} test in
+  a few physical rooms. Putz et al.\ \cite{putz2026evaluating} show that indoor multipath and
+  device variation break many published schemes, but they do not study covertness.
+  \item \textbf{No jamming curves.} No paper reports BER against jammer-to-signal ratio for
+  tone, band-noise or swept jammers. Rustle shows only BER with and without bursty TV
+  interference (p.~9).
+  \item \textbf{No open code for covert links.} Putz et al.\ found that none of 31 acoustic
+  communication studies for commodity devices provided accessible source code. None of the
+  covert in-air papers in the matrix states that it releases code.
+  \item \textbf{No cross-medium comparison.} No paper takes one covert waveform family from air
+  to a simulated shallow-water channel and compares it with a JANUS-like FH-BFSK baseline. The
+  JANUS papers here \cite{lizheng2026janusfast,teglasy2024authentication} deal with data rate and
+  authentication, not detectability.
+\end{enumerate}
+
+\textbf{Narrower gap (accepted on 30 Nov 2026, delegated by the author, after the A2 re-run).} \emph{ADL contributes a
+detector-centred, reproducible evaluation of spread-spectrum and noise-like acoustic links on
+commodity devices. It measures reliability against detectability: Bob's BER and the $P_D$ at
+$P_{FA}=0.01$ of several detector classes (energy, spectral, cyclostationary and learned) on one
+transmit-power axis. It also measures jamming robustness. Tests use measured and simulated room
+impulse responses with a split by room. Code and data are released, and one underwater
+simulation compares the same waveforms with a JANUS-like baseline.} This contrasts most directly
+with Rustle \cite{jin2024rustle} (a single detector, no jamming curves, no stated code release),
+Shi et al.\ \cite{shi2021covert,shi2023longrange} (no detector), Putz et al.\
+\cite{putz2026evaluating} (reproducibility without covertness) and Casari et al.\
+\cite{casari2023projectors} (detection of biomimicry, underwater only).
+
+\textbf{Limits of this gap statement.} It rests on 22 opened sources and two rounds of web searches
+(28 and 30 Nov 2026). The JMSE 2024 paper that might have overlapped with item~6 has now been read:
+it is a covert underwater scheme with no JANUS comparison, so item~6 stands. Four relevant-looking
+items remain unopened (Section~\ref{sec:notopened}), and Google Scholar's list of papers citing Rustle
+could not be read.
+
+\textbf{How the gap must be worded, given ADL's results} (F1 synthesis). ADL's own experiments did not
+produce a covert link: in C3 the trained detector found every spread-spectrum waveform. So the contribution
+is the \emph{evaluation} (several detector classes against one power axis, jamming curves, a split by room,
+open code, and a cross-medium comparison), and its findings include negative ones. The paper must not
+claim that ADL's waveforms are covert.
+
+% =====================================================================
+\section*{Change log}
+\addcontentsline{toc}{section}{Change log}
+\begin{tabular}{>{\R}p{1.4cm}>{\R}p{2.2cm}>{\R}p{12.1cm}}
+\toprule\textbf{Version} & \textbf{Date} & \textbf{Change}\\\midrule
+v0.1 & 28 Nov 2026 & First version (prompt A2). 18 sources opened; S1 and S8 not opened; 5 newer
+papers added; 5 more found but not opened. \\
+v1.0 & 30 Nov 2026 & Re-run before F2: S1 (Potter 2014) opened; Liu 2024, Kim 2023 (both blocked on 28 Nov)
+and Bilal 2026 opened and added (9 newer papers in all); S8 still without an open copy; 4 items still
+unopened. Gap item 1 corrected; the narrower gap accepted (delegated by the author) and worded to fit ADL's
+negative detectability result. \\
+\bottomrule
+\end{tabular}
+
+\bibliographystyle{unsrturl}
+\bibliography{refs}
+
+\end{document}

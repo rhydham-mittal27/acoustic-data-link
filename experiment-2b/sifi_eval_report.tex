@@ -1,0 +1,137 @@
+% =====================================================================
+%  Acoustic Data Link -- the sifi_eval evaluation harness (prompt B4)
+%  Compile from experiment-2b/: pdflatex sifi_eval_report.tex
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{amsmath}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{1F3A5F}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{0.8em}{}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.4em}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\newcommand{\f}[1]{\texttt{\small #1}}
+\input{tables/b4_values.tex}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy} The \texttt{sifi\_eval} Evaluation Harness\par}
+{\small Rhydham Mittal \textperiodcentered{} Acoustic Data Link \textperiodcentered{} prompt B4
+\textperiodcentered{} code at commit \harnessCommit\par}
+\end{center}
+
+\section{What it is}
+\begin{itemize}
+  \item \textbf{Location:} \f{acoustic-data-link/sifi\_eval/}, one package that replaces the
+  separate B2 and B3 scripts. It is used by every later experiment.
+  \item \textbf{Inputs:}
+  \begin{itemize}
+    \item a modem object with \f{encode(bits) -> waveform} and
+    \f{decode(waveform) -> bits | None};
+    \item channels from the B1 bank (\f{bank:<id>}, \f{awgn}, or the legacy Experiment~2
+    channel: \f{legacy:noise}, \f{legacy:heavy\_noise} or \f{legacy:room});
+    \item an SNR grid;
+    \item a seed.
+  \end{itemize}
+  \item \textbf{Output:} JSON with BER, FER, goodput, 95\% Wilson intervals, the git commit
+  (with a dirty flag) and the package versions.
+  \item \textbf{Command line:}
+\end{itemize}
+\begin{verbatim}
+uv run python -m sifi_eval frames|session|chrome ...
+\end{verbatim}
+
+\section{SNR: one definition}
+\f{sifi\_eval/snr.py}, function \f{snr\_occupied\_db}. Everything else derives from it.
+\[
+\mathrm{SNR}_\text{occ} = \frac{P_{s,B}}{P_{n,B}},\qquad
+P_{n,B} = \sigma^2\,\frac{2\,(f_\text{hi}-f_\text{lo})}{f_s}
+\]
+\begin{itemize}
+  \item $P_{s,B}$ is the in-band power of the received, noise-free frame.
+  \item $B=[f_\text{lo}, f_\text{hi}]$ is the modem's occupied band, and the noise bandwidth is
+  $f_\text{hi}-f_\text{lo}$. For 96-MFSK, $B = $ \exBand{} Hz: the tone range plus half a
+  tone spacing at each edge.
+  \item $E_b/N_0 = \mathrm{SNR}_\text{occ}\,(f_\text{hi}-f_\text{lo})\,T/n_\text{bits}$, with
+  $T$ the frame duration.
+  \item \textbf{Tests:} a unit test checks that the docstring states the formula and the
+  bandwidth. Another checks the noise power on 20 s of real noise, to within 2\%.
+\end{itemize}
+
+\section{Metrics}
+\begin{itemize}
+  \item \textbf{FER:} the fraction of frames that do not decode to exactly the sent bits.
+  \item \textbf{Erasures and undetected errors:} reported separately. An erasure is
+  \f{decode} returning \f{None}; an undetected error is wrong bits accepted.
+  \item \textbf{BER:} reported twice --- over decoded frames only, and with erased frames
+  counted as all bits wrong.
+  \item \textbf{Goodput:} correctly delivered payload bits divided by the frame airtime (sync,
+  header, FEC and gaps included). Its interval is the FER Wilson interval rescaled.
+  \item \textbf{Caveat on BER intervals:} they assume independent bits, so they are too narrow
+  when errors come in bursts. The FER intervals do not have this problem.
+\end{itemize}
+
+\section{Acceptance checks}
+\begin{enumerate}
+  \item \textbf{A3 baseline through the harness.} \f{evaluate\_session} rebuilds the
+  Experiment~2 recording (8 speeds $\times$ 4 messages), passes it through the exact legacy
+  channel, quantises it to 16 bits like the WAV files, and decodes it with the Python port of
+  the browser page (\f{sifi\_eval/browser\_port.py}). Exact frames: noise \aThreeNoise,
+  heavy noise \aThreeHeavy, room \aThreeRoom. False accepts: \aThreeNoiseFA, \aThreeHeavyFA,
+  \aThreeRoomFA; spurious frames: \aThreeNoiseSpur, \aThreeHeavySpur, \aThreeRoomSpur. These
+  are the A3 numbers. Test: \f{test\_reproduces\_a3\_baseline}; outputs:
+  \f{data/sifi\_eval/a3\_*.json}.
+  \item \textbf{SNR in one function, with a docstring} giving the formula and the bandwidth
+  (Section~2).
+  \item \textbf{Same seed gives identical JSON.} Every random draw comes from
+  \f{default\_rng([seed, snr\_index, frame\_index])}, no timestamps are written, and keys are
+  sorted. \f{test\_same\_seed\_identical\_json} runs the B3 modem on simulated and MIT IRs,
+  and the Experiment~2 modem on AWGN and on the legacy room, twice each, and compares the JSON
+  text byte for byte.
+\end{enumerate}
+
+\section{Browser decoder: Chrome and Python on the same waveform}
+\begin{itemize}
+  \item \textbf{Where:} \f{sifi\_eval/chrome.py} serves the read-only SiFi page in headless
+  Chrome (Playwright 1.65.2) and plays a waveform to it as a 16-bit WAV, as Experiment~2 did.
+  It runs the Python port on the same quantised waveform and compares the decisions.
+  \item \textbf{Probe:} 4 frames at two speeds.
+  \item \textbf{Result:} identical decisions: \chromeSame{} (\chromeFrames{} frames each; the
+  page clock is offset by \chromeOffset{} s, which is removed before comparing).
+  \item \textbf{Files:} test
+  \f{test\_chrome\_and\_port\_agree\_\allowbreak{}on\_same\_waveform} (marker \f{chrome});
+  output \f{data/sifi\_eval/\allowbreak{}chrome\_vs\_port.json}.
+  \item \textbf{Known difference (B2):} the page's reported sync value is slightly higher.
+  Chrome probably band-limits the capture, which changes no decision.
+\end{itemize}
+
+\section{Example output}
+\begin{verbatim}
+python -m sifi_eval frames --modem mfsk-b3 --channels bank:sim_M_a40_d3.0 \
+    bank:mit_h001 --snr -5 0 5 --frames 40 --seed 1
+\end{verbatim}
+The modem is the B3-chosen configuration (\exModem, \exBits{} payload bits per frame).
+\begin{center}\small\input{tables/b4_example.tex}\end{center}
+This is a format demonstration on two channels only, not a result.
+
+\section*{What changed and what is open}
+\begin{itemize}
+  \item \textbf{Moved:} the B2 port and the SiFi reference loader now live in
+  \f{sifi\_eval/}. \f{experiment-2b/sync/} keeps thin re-exports, and the B2 port check was
+  re-run with unchanged output.
+  \item \textbf{Payload mapping:} payload bits map 6 per character onto the existing
+  character-based modems, so goodput here counts 6 bits per character, not $\log_2 95$ as in
+  B3.
+  \item \textbf{Open:} the harness runs in a single process. Parallel runs would need the same
+  per-frame seeding to stay deterministic.
+\end{itemize}
+\end{document}

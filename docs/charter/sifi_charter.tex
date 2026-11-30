@@ -1,0 +1,645 @@
+% =====================================================================
+%  Acoustic Data Link (code name SiFi) -- Research charter
+%  Prompt A1 of the Acoustic Data Link Prompt Library v1.1
+%  Compile: pdflatex sifi_charter.tex (twice, for the TOC and references)
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage[margin=2.0cm]{geometry}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{amsmath,amssymb}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{1B2430}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{steel}{HTML}{3E6D8E}
+\definecolor{warnbg}{HTML}{FFF4E5}
+\definecolor{conf}{HTML}{B35900}
+
+\color{ink}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{steel}}{\thesubsection}{0.6em}{}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.4em}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Acoustic Data Link \textperiodcentered{} Research charter}
+\rhead{\small v1.0 (frozen) \textperiodcentered{} 30 Nov 2026}
+\cfoot{\small\thepage}
+\setlength{\headheight}{13pt}
+
+\newcommand{\f}[1]{\texttt{\small #1}}
+\newcommand{\unv}{\textsf{\textbf{\small UNVERIFIED}}}
+% Orange = a change proposed by the agent, NOT applied until the author approves it.
+\newtcolorbox{proposal}[1][]{enhanced,breakable,colback=warnbg,colframe=conf,boxrule=0.5pt,arc=2pt,
+  fonttitle=\bfseries\small,title={Proposed change #1 (not applied; needs the author's approval)},
+  coltext=conf}
+\newcommand{\prop}[1]{\textcolor{conf}{#1}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{navy} Acoustic Data Link: Research Charter\par}
+\vspace{0.2cm}
+{\large\color{steel} Questions, hypotheses, metrics and stopping rules, fixed before any new results\par}
+\vspace{0.3cm}
+{\small Rhydham Mittal \textperiodcentered{} independent project \textperiodcentered{}
+Version 1.0 (frozen), 30 November 2026; first drafted 28 November 2026\par}
+\end{center}
+
+\begin{tcolorbox}[colback=white,colframe=steel,boxrule=0.5pt,arc=2pt,title={\small Status and how to read this document},fonttitle=\bfseries]
+\small
+\begin{itemize}
+  \item \textbf{Purpose.} This charter fixes the research questions, hypotheses, metrics,
+  success and failure criteria and stopping rules \emph{before} any Exp 2b, 3 or 4 result
+  exists, so they cannot be changed afterwards to fit the results.
+  \item \textbf{Status: v1.0, frozen on 30 Nov 2026.} Every orange proposal has been accepted or
+  rejected (Section~\ref{sec:decisions}); note that this happened after most results were known, and the
+  decisions section reports the effect of each one. After that, any change needs a new version in the change log
+  (Section~\ref{sec:log}), with a date and a reason, made before the affected experiment produces
+  results.
+  \item \textbf{Sources.} Research questions, hypotheses and metric rules are copied word for
+  word from the \emph{Acoustic Data Link Prompt Library} v1.1 \cite{lib}. Repository facts give a
+  file path in the code repository \f{Desktop/projects/SiFi}. Every external fact cites a source
+  in the References that was opened on 28 Nov 2026. Anything that could not be checked is marked
+  \unv.
+  \item \textbf{Numbers.} The only result numbers here are the Experiment 1 and 2 numbers from the
+  library's fact sheet. They were re-checked against the repository files named next to them.
+  \item \textbf{Orange text} is a change the agent proposes. It is \emph{not} applied.
+\end{itemize}
+\end{tcolorbox}
+
+\tableofcontents
+
+% =====================================================================
+\section{Problem statement}
+% =====================================================================
+Ordinary laptops and phones can exchange short text messages through sound, using only their
+built-in speaker and microphone, with no radio link, pairing or network. Such links matter when
+radio is unavailable, unwanted or untrusted. Two properties are hard to get at once.
+\emph{Robustness}: indoor reverberation and interference must not destroy the message.
+\emph{Low probability of detection}: the transmission should be hard for an unintended listener
+to notice, which protects the privacy of the people communicating. The same questions arise
+underwater, where sound is the main means of wireless communication and the channel is harsher
+still. Our earlier work showed that a fast 96-tone frequency-shift-keying link
+(Experiment~2) is reliable in noise but fails completely in a strongly reverberant simulated room.
+This project asks whether a noise-like, spread-spectrum acoustic link on unmodified consumer
+devices can survive room reverberation and deliberate interference while staying hard to
+detect. It also asks how the same waveform family compares with a published standard-style
+baseline over simulated shallow-water channels. Every evaluation includes a detector, i.e.\ the
+countermeasure, so the results also help defenders find unwanted acoustic links.
+
+% =====================================================================
+\section{Starting point (Experiments 1 and 2)}
+% =====================================================================
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{13.1cm}}
+\toprule\textbf{Item} & \textbf{Fact and repository file}\\\midrule\endhead
+Experiment 1 & Morse over sound (\f{broadcast.py}, \f{si-fi-receiver/index.html}).
+\begin{itemize}
+  \item White noise only: 3 of 4 repeats exact at 25 wpm, and majority voting across repeats was
+  always correct.
+  \item Simulated room (0.5 s reverberation, slow fading): seven decoder revisions never exceeded
+  about 52\% character accuracy, because echo fills the gaps Morse relies on.
+\end{itemize}
+Source: abstract of \f{experiment-1/report.tex}. \\
+Experiment 2 & 96-tone MFSK, 900--6900 Hz (\f{broadcast\_mfsk.py}). Receiver
+\f{si-fi-receiver/mfsk.html} (untracked in git). Test harness \f{experiment-2/run\_tests.py}: 48 kHz,
+8 speeds (tone/gap ms 60/20 to 10/3) $\times$ 4 messages = 32 messages per condition.
+\begin{itemize}
+  \item Noise $\sigma=0.02$: 32/32 exact (\f{experiment-2/data/results\_noise.json}).
+  \item Heavy noise $\sigma=0.10$: 32/32 exact (\f{experiment-2/data/results\_heavy\_noise.json}).
+  \item Room: 0/32 exact; the sync chirp was detected in 0/32
+  (\f{experiment-2/data/results\_room.json}).
+  \item 0 false accepts and 0 spurious frames in all three files.
+\end{itemize} \\
+Room model & \f{run\_tests.py}, function \f{channel}: a synthetic Gaussian-noise impulse response
+with exponential decay (T60 0.5 s), a strong direct-path tap and slow sinusoidal fading. It is
+not a physical room. Its direct-to-reverberant ratio will be computed and stored as JSON in B1. \\
+\bottomrule
+\end{longtable}
+
+% =====================================================================
+\section{Research questions and hypotheses}
+% =====================================================================
+Copied word for word from the library \cite{lib}, Section ``Research plan''.
+
+\textbf{One sentence.} \emph{Can a noise-like, spread-spectrum acoustic link on unmodified laptops
+and phones survive real room reverberation and jamming, while staying hard for an eavesdropper
+to detect? And does the same waveform family beat a JANUS-like FH-BFSK baseline over simulated
+shallow-water channels?}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.1cm}>{\raggedright\arraybackslash}p{15.0cm}}
+\toprule\textbf{ID} & \textbf{Question / hypothesis}\\\midrule\endhead
+RQ1 & Why did Experiment 2 fail in the room (0/32, no chirp detected)?
+\textbf{H1:} a matched-filter (correlation) sync with a normalised threshold, longer guard times
+and interleaved FEC will restore more than 90\% exact frames on measured room impulse responses
+at 1--5 m. \\
+RQ2 & Does direct-sequence spread spectrum (DSSS) or chirp spread spectrum beat 96-MFSK on
+reliability per bit in reverberation?
+\textbf{H2:} at equal duration and power, spread spectrum with a RAKE receiver gives lower BER
+than MFSK on measured room impulse responses. This is not assumed; the experiment is designed so
+that either answer is publishable. \\
+RQ3 & How detectable is the link?
+\textbf{H3:} at the SNR where the legitimate receiver reaches BER $\le10^{-3}$, an energy
+detector and a trained detector both perform close to chance at the eavesdropper's position. The
+detection probability is reported against SNR, as a curve. \\
+RQ4 & How robust is the link against jamming? Tone, band-noise and sweep jammers, measured as
+BER against jammer-to-signal ratio. \\
+RQ5 & Underwater, in simulation only. With Bellhop-derived shallow-water channels, how do the RQ2
+waveforms compare with a JANUS-like FH-BFSK baseline (80 bps, 9.44--13.6 kHz) in BER against
+range? \\
+\bottomrule
+\end{longtable}
+
+\subsection{Proposed changes to the questions and hypotheses}
+Each change below is a suggestion, with its reason. None is applied.
+
+\begin{proposal}[P1: H1 distance range]
+\textbf{Problem.} H1 asks for ``measured room impulse responses at 1--5 m''. The MIT IR Survey,
+the planned measured set, was recorded with a fixed spacing: ``All recordings were made with a
+1.5 meter spacing between speaker and microphone'' \cite{mitir}. Measured responses at 1, 2, 3
+and 5 m will therefore not exist unless BUT ReverbDB \cite{butreverb} or the author's own room
+(C5) provides them.\\
+\textbf{Proposal.} Test H1 on (a) the measured test rooms at their recorded distance (1.5 m for
+MIT) and (b) the simulated pyroomacoustics test rooms at 1, 2, 3 and 5 m. Report them
+separately. H1 holds only if both hold.
+\end{proposal}
+
+\begin{proposal}[P2: ``more than 90\%'' with an interval]
+\textbf{Problem.} ``More than 90\%'' does not say whether the point estimate or the 95\% interval
+must exceed 90\%. With a small test set, a point estimate of 91\% can come with a lower bound
+well below 90\%.\\
+\textbf{Proposal.} H1 is \emph{supported} if the lower bound of the 95\% Wilson interval exceeds
+90\%, \emph{not supported} if the upper bound is below 90\%, and \emph{inconclusive} otherwise.
+\end{proposal}
+
+\begin{proposal}[P3: H2 comparison basis]
+\textbf{Problem.} H2 says ``at equal duration and power'', but prompt C2 in the library says
+``Compare with the B3 MFSK at \emph{equal goodput}''. Equal duration with unequal payload is not
+equal goodput, so the two can give different answers.\\
+\textbf{Proposal.} The primary H2 test is at equal goodput \emph{and} equal transmit energy per
+frame, on the same test channels (a paired comparison). The equal-duration result is reported as
+secondary.
+\end{proposal}
+
+\begin{proposal}[P4: a number for ``close to chance'' in H3]
+\textbf{Problem.} ``Close to chance'' has no number. At $P_{FA}=0.01$, a detector at chance has
+$P_D = 0.01$.\\
+\textbf{Proposal.} H3 is \emph{supported} if, at Bob's operating point (BER $\le10^{-3}$),
+\emph{every} detector in C3 has the upper bound of the 95\% Wilson interval of $P_D$ at
+$P_{FA}=0.01$ at or below 0.10. It is \emph{not supported} if any detector's lower bound is above
+0.10, and \emph{inconclusive} otherwise. The 0.10 threshold is the author's choice to make.
+\end{proposal}
+
+\begin{proposal}[P5: hypotheses for RQ4 and RQ5]
+\textbf{Problem.} RQ4 and RQ5 have no hypothesis, so ``success'' is undefined.\\
+\textbf{Proposal.} Keep them descriptive (curves with intervals, no pass/fail) \emph{or} add:
+\textbf{H4:} against a single-tone jammer, the measured anti-jam margin of DSSS is within 3 dB of
+its processing gain from C1. \textbf{H5:} at equal bandwidth and energy per bit, at least one RQ2
+waveform has a lower frame error rate than the JANUS-like baseline at every simulated range.
+Either way the decision is made now, before C4 or D4 runs.
+\end{proposal}
+
+% =====================================================================
+\section{Channel bank and train/test split}
+% =====================================================================
+One channel bank, built in prompt B1 (\f{experiment-2b/channels/} in the code repository), is
+shared by Exp 2b, Exp 3 and Exp 4. Code, data and WAV files stay in the code repository.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{13.3cm}}
+\toprule\textbf{Channel type} & \textbf{What it is, source and licence status}\\\midrule\endhead
+Legacy synthetic & The exact \f{channel()} from \f{experiment-2/run\_tests.py}, kept only for
+comparison with the old results. \\
+Simulated rooms & \f{pyroomacoustics} shoebox rooms, generated by the image source method
+\cite{pra,pradoc}.
+\begin{itemize}
+  \item Grid: 3 sizes $\times$ 3 absorption values $\times$ 4 distances (1, 2, 3, 5 m).
+  \item The randomised image source option is set with \f{use\_rand\_ism=True} (default maximum
+  displacement 8 cm, \f{max\_rand\_disp=0.08}) \cite{praroom}.
+  \item T60 and direct-to-reverberant ratio are computed and stored for every room.
+\end{itemize} \\
+Measured rooms & MIT IR Survey: 271 impulse responses, 1.5 m speaker-to-microphone spacing
+\cite{mitir,traer}.
+\begin{itemize}
+  \item \textbf{Licence: not stated on the official page} \cite{mitir}. The library's ``CC-BY 4.0
+  according to mirrors'' was not confirmed. Status: \unv. See risk R3.
+  \item Sample rate of the files: not stated on the page; B1 must read it from the files \unv.
+\end{itemize}
+Optional: BUT ReverbDB, real room impulse responses from 8 rooms, ``distributed for free under a
+non-restrictive license'' \cite{butreverb}. The exact licence text was not read \unv. \\
+Underwater & Bellhop-derived shallow-water impulse responses (prompts D1--D2), simulation only.
+The toolchain is not yet confirmed to run on this machine (risk R1). \\
+Noise & White noise; the author's own recordings (room, fan, street); NOISEX-92-type military
+noises. The SPIB copy lists F-16 cockpit, M109 vehicle and machine-gun noise at 19.98 kHz under
+``copyright TNO, Soesterberg, Feb.\ 1990'', with no licence text \cite{noisex}. It is kept local
+only and never redistributed. \\
+Device response & The measured response of the author's laptop speaker and phone microphone
+(C5), applied as a filter. \\
+\bottomrule
+\end{longtable}
+
+\subsection{Split rules (binding)}
+\begin{enumerate}
+  \item \textbf{The split is by room, never by impulse response.} All impulse responses from one
+  room (any distance, any position) go into the same set.
+  \begin{itemize}
+    \item pyroomacoustics: a ``room'' is one (size, absorption) pair, so all 4 distances of that
+    pair stay together.
+    \item MIT IR Survey: a ``room'' is one recording location as labelled in the dataset.
+  \end{itemize}
+  \item The split uses a fixed, logged random seed. It is written to a JSON file in B1
+  \emph{before} any modem is run on any channel, and never changed afterwards.
+  \item \textbf{Tuning set:} all design choices, thresholds and detector training.
+  \textbf{Test set:} final numbers only, used once per final configuration.
+  \item The legacy channel is not split. It is used only to compare with Experiment 2.
+  \item \prop{Proposed (P6, not applied): 60\% of rooms for tuning and 40\% for testing, in each
+  channel type separately. Reason: the simulated grid has only 9 rooms, so a 40\% test share
+  still leaves 3--4 test rooms.}
+\end{enumerate}
+
+% =====================================================================
+\section{Metrics}
+% =====================================================================
+Copied word for word from the library's ``Metric rules (every experiment)'' \cite{lib}:
+\begin{itemize}
+  \item Report BER and frame error rate against $E_b/N_0$ \emph{and} against SNR in the occupied
+  band. State the noise bandwidth used.
+  \item Show the 95\% confidence interval for every point: Wilson interval for proportions, at
+  least 100 errors or $10^6$ bits per point where possible.
+  \item \textbf{Throughput is goodput:} correctly delivered payload bits per second, including
+  sync, header and FEC overhead.
+  \item Detectability: ROC curves and $P_D$ at $P_{FA}=0.01$ for each detector.
+  \item Fix all random seeds and log them. Save every result as JSON with the git commit hash.
+  \item \textbf{Train/test split for anything learned:} impulse responses used for tuning are
+  never used for the final numbers. Split by \emph{room}, not by impulse response.
+\end{itemize}
+
+% =====================================================================
+\section{Baselines}
+% =====================================================================
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{13.1cm}}
+\toprule\textbf{Baseline} & \textbf{Definition and status}\\\midrule\endhead
+96-MFSK as it is today & \f{broadcast\_mfsk.py} with \f{si-fi-receiver/mfsk.html}, frozen by
+the git tag \f{baseline-exp2} in prompt A3. It is evaluated unchanged on the new channel bank
+before any fix, so the effect of B2--B3 can be measured. \\
+96-MFSK after B3 & The single final configuration chosen in B3. It is the MFSK comparator for H2. \\
+ggwave & An existing FSK modem with Reed--Solomon error correction, 8--16 bytes/s, tone spacing
+46.875 Hz, $F_0$ = 1875 Hz (audible) or 15000 Hz (ultrasonic), MIT licence, with Python bindings
+\cite{ggwave}. It is not designed to be covert.
+\begin{itemize}
+  \item \textbf{Install status:} PyPI lists \f{ggwave} 0.4.3 (21 Mar 2026) as a source
+  distribution only, with no wheels for any version \cite{ggwavepypi}. On Windows with Python 3.14,
+  \f{pip} must compile it, which needs a C/C++ compiler. Whether it installs here is \unv{} until
+  A3 or B4 tries it. See risk R2.
+  \item Used only if it installs. If it does not, it is described in related work and not run.
+\end{itemize} \\
+JANUS-like FH-BFSK (underwater) & Built in D3 from the published description and always called
+``JANUS-like'': it is not certified and has not been compared with reference code.
+\begin{itemize}
+  \item Confirmed in Li and Zheng's full text \cite{lizheng}:
+  \begin{itemize}
+    \item nominal band 9.44--13.6 kHz, centre 11.520 kHz, bandwidth 4.160 kHz;
+    \item FH-BFSK over 13 pairs of evenly spaced tones;
+    \item rate-1/2 convolutional code with constraint length 9;
+    \item 80 bps;
+    \item a 64-bit baseline packet that includes CRC bits, mapped to 144 chips;
+    \item a fixed 32-chip preamble.
+  \end{itemize}
+  \item IEEE Spectrum describes the packet as ``56 bits followed by a redundancy check'' and gives
+  an 11.5 kHz common frequency \cite{spectrum}. A 56-bit packet plus an 8-bit check would equal
+  Li and Zheng's 64 bits, but that split is \unv.
+  \item The primary reference is Potter et al.\ 2014 \cite{potter}. Its citation was confirmed
+  through Crossref, but its text was not read: ResearchGate refused access (HTTP 403).
+  \item No reference code was found: the JANUS wiki shows only ``Janus Wiki is under
+  construction'' \cite{januswiki}.
+\end{itemize} \\
+\bottomrule
+\end{longtable}
+
+% =====================================================================
+\section{Success and failure criteria}\label{sec:criteria}
+% =====================================================================
+Each hypothesis has three outcomes: \emph{supported}, \emph{not supported} and
+\emph{inconclusive}. All three are reported in the paper, with the same figures and intervals. A
+negative result is written up as a finding, with its likely cause and what it rules out. The
+criteria below follow the library's wording. Where P1--P5 would change them, the orange text
+says so.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.0cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{4.9cm}}
+\toprule\textbf{Hyp.} & \textbf{Supported if} & \textbf{Not supported if} & \textbf{Reportable negative result}\\\midrule\endhead
+H1 & The exact-frame rate on the \emph{test} rooms at 1--5 m is above 90\%, for the single final
+B3 configuration, run once.
+\prop{(P1: measured and simulated rooms reported separately; P2: Wilson lower bound $>$90\%.)} &
+The rate is 90\% or less. &
+The B2 diagnosis (shown with a figure) and the B3 ablation table show how much each fix
+recovered. The remaining gap motivates Exp 3. \\
+H2 & Spread spectrum with RAKE has a lower BER than MFSK-B3 on the test rooms, with
+non-overlapping 95\% intervals, at equal duration and power.
+\prop{(P3: primary test at equal goodput and energy.)} &
+MFSK-B3 BER is lower, with non-overlapping intervals. &
+``MFSK is as good as or better than spread spectrum in reverberation'' is reported, with the
+measured multipath and the RAKE path count. If the intervals overlap: inconclusive, and the number
+of frames that would be needed is stated. \\
+H3 & At Bob's BER $\le10^{-3}$ operating point, the energy detector and the trained detector both
+have $P_D$ at $P_{FA}=0.01$ close to chance at Willie.
+\prop{(P4: upper bound $\le$0.10 for every detector.)} &
+Any detector clearly beats chance at that operating point. &
+``The detector wins'': the transmit power at which each detector crosses the threshold, i.e.\
+the covertness budget that is actually achievable. The MFSK baseline must be easy to detect, as a
+sanity check. \\
+RQ4 & Descriptive: BER against jammer-to-signal ratio, with intervals, for each jammer. The
+tone-jam result is checked against theory. \prop{(P5 would add H4.)} & -- &
+A gap between the measured margin and the processing gain is explained (e.g.\ multipath, code
+length). \\
+RQ5 & Descriptive: BER and frame error rate against range and SNR, at equal bandwidth and energy
+per bit. \prop{(P5 would add H5.)} & -- &
+``The baseline wins'' is reported if that is what happens, with at least one paragraph on what
+the simulation leaves out. \\
+\bottomrule
+\end{longtable}
+
+\subsection{Stopping rules (binding)}
+\begin{enumerate}
+  \item \textbf{Per point:} simulate until at least 100 errors \emph{or} $10^6$ bits, whichever
+  comes first (library metric rule).
+  \prop{Proposed (P7, not applied): if $10^6$ bits pass with fewer than 100 errors, report the
+  Wilson interval as it stands and mark the point ``error-limited''. Do not extend the run only
+  for points that look interesting, because that biases the curve.}
+  \item \textbf{Test set:} each final configuration is run on the test rooms \emph{once}. If a bug
+  is found afterwards, the fix and the re-run are logged in the change log, and both results are
+  reported.
+  \item \textbf{Tuning:} B2 changes one thing at a time and keeps a table of every variant,
+  including the failures. Tuning stops when the configuration is chosen for the test run; no test
+  number may influence it.
+  \item \textbf{Gates:}
+  \begin{itemize}
+    \item A3: Experiment 2 must reproduce, or every mismatch must be explained, before any change
+    to the MFSK code.
+    \item C2: the AWGN BER must match the theoretical BPSK curve within 0.5 dB at BER $10^{-3}$
+    before rooms are tested.
+    \item D1: if no Bellhop route works, Exp 4 continues only with a validated, clearly labelled
+    simplified model (risk R1).
+  \end{itemize}
+  \item \textbf{Experiment-level stop:} if H1 is not supported, Exp 3 still runs, because RQ2 asks
+  a different question. A negative H1 is not a reason to retune on the test set.
+\end{enumerate}
+
+% =====================================================================
+\section{Threat model summary}
+% =====================================================================
+Prompt A4 writes the full version, \f{docs/charter/threat\_model.tex}. This summary follows the
+items the library lists for A4 \cite{lib}.
+\begin{itemize}
+  \item \textbf{Parties:} Alice (sender), Bob (receiver), Willie (passive eavesdropper or detector)
+  and a Jammer (active).
+  \item \textbf{What Willie knows:} the band and the waveform family, but not the key (Kerckhoffs'
+  principle). Willie's position and microphone quality are parameters of each experiment.
+  \item \textbf{``Detected''} means Willie's detector exceeds its threshold set for
+  $P_{FA}=0.01$.
+  \item \textbf{Jammer:} tone, multi-tone, band-noise, swept and pulsed jammers, with power limits
+  defined in A4.
+  \item \textbf{Out of scope:} physical access, compromised devices, and side channels other than
+  sound.
+  \item \textbf{Theory, as intuition only:} over an AWGN channel, the square-root law allows
+  $O(\sqrt{n})$ covert bits in $n$ channel uses, and the construction assumes a pre-shared secret
+  \cite{bash}. It is not a guarantee for a reverberant room.
+  \item \textbf{Dual use:} covert acoustic networks have been described as a possible ``meshed
+  botnet or malnet'' over inaudible audio \cite{hanspach}. This project is a defensive study: it
+  builds and reports a detector, transmits only between the author's own devices in the author's
+  own room, and uses synthetic messages only.
+  \item \textbf{Closest prior work:} Rustle builds covert links between IoT devices from
+  ``mutually uncorrelated random signals that contain hidden patterns'', reporting BER below 1\%
+  while ``the eavesdropper's error rate on detecting the signal is higher than 80\%''
+  \cite{rustle}. Exp 3 must state how it differs (C1).
+  \item \textbf{Real-hardware rules:} a volume limit set by the author in A4 (\unv: not yet
+  chosen). Avoid long near-ultrasonic sessions with other people or animals present.
+\end{itemize}
+
+% =====================================================================
+\section{Risks and fall-backs}
+% =====================================================================
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.7cm}>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{8.6cm}}
+\toprule\textbf{ID} & \textbf{Risk (evidence)} & \textbf{Fall-back}\\\midrule\endhead
+R1 & Bellhop does not run on Windows with Python 3.14.
+\begin{itemize}
+  \item PyPI: \f{aubellhop} 0.2.1, \f{requires\_python} ``<3.15,>=3.12'', GPL-3.0-or-later
+  \cite{aubellhop}.
+  \item The only Windows wheel seen was \f{cp312-win\_amd64}, from a model summary of a
+  truncated page \unv.
+  \item \f{arlpy} 1.9.3 is ``in maintainence mode'' and points to UnderwaterAcoustics.jl
+  \cite{arlpygh}.
+\end{itemize} &
+In order, stopping at the first that works (D1):
+\begin{enumerate}
+  \item test \f{aubellhop} on 3.14;
+  \item \prop{a separate \f{uv}-managed Python 3.12 environment for Exp 4 only (proposed P8; it
+  departs from the ``Python 3.14'' rule, so it needs approval)};
+  \item WSL2 with \f{gfortran} building the Acoustics Toolbox, called from \f{arlpy}, but only
+  after asking the author, because it changes the system;
+  \item a self-written isovelocity image or ray model, validated against an analytic case and
+  labelled as a simplification.
+\end{enumerate} \\
+R2 & ggwave has no wheels on PyPI, so it must be compiled \cite{ggwavepypi}. &
+Install the free Microsoft C++ Build Tools (ask first), or run it in WSL. Otherwise drop it as a
+run baseline and cite its published parameters only. \\
+R3 & The MIT IR Survey page states no licence \cite{mitir}. &
+Use the files locally for research and never redistribute them; cite Traer and McDermott
+\cite{traer}. Ask the lab for the terms before publishing derived data. Fall back to BUT ReverbDB
+\cite{butreverb} and pyroomacoustics. \\
+R4 & The measured set has only one distance (1.5 m) \cite{mitir}. &
+P1: the distance dependence comes from simulation and from the C5 real-room run. \\
+R5 & NOISEX-92 licence terms are unclear (TNO copyright only) \cite{noisex}. &
+Local only and listed in \f{.gitignore}. The author's own recordings are the main real-noise set. \\
+R6 & The room failure cannot be fixed within MFSK (H1 negative). &
+Report it (Section~\ref{sec:criteria}). Exp 3 continues independently. \\
+R7 & Speaker and microphone responses roll off near 20 kHz, which limits near-ultrasonic links. &
+Keep an audible-band design (e.g.\ 2--6 kHz) as an option in C1; measure the device response in
+C5. \\
+R8 & Watermark, the benchmark with measured underwater channels, is MATLAB only: ``Watermark is
+programmed in MATLAB'' \cite{ffiwm,watermark}. MATLAB is not installed. &
+Use Bellhop-derived channels (D2). D5 runs only if a campus MATLAB licence becomes available
+(\unv: not yet asked). Never port Mime and call it Watermark. \\
+R9 & No JANUS reference code \cite{januswiki}; the Potter et al.\ text was not read
+\cite{potter}. &
+JANUS-like baseline from Li and Zheng \cite{lizheng}. Every unconfirmed parameter (hop pattern,
+CRC length) is labelled ``assumed'' in D3. \\
+R10 & Time. Other commitments of the author have priority \cite{lib}. &
+\prop{Proposed (P9, not applied): define a minimum publishable unit, Exp 2b plus Exp 3 in
+simulation plus C3 detectability, so that Exp 4 can be dropped without losing the paper.} \\
+R11 & The browser applies echo cancellation, noise suppression or gain control to the microphone.&
+\f{mfsk.html} line 420 already sets all three to \f{false}. Confirm with \f{track.getSettings()}
+on each test device during C5 (\unv{} on the author's phone). \\
+\bottomrule
+\end{longtable}
+
+% =====================================================================
+\section{Decisions on proposals P1--P9 (v1.0)}\label{sec:decisions}
+% =====================================================================
+\textbf{Who and when.} The author delegated these decisions (30 Nov 2026). They were taken on 30 Nov
+2026, \emph{after} the results of B3, C2--C4, D4 and D5 were known. The proposals themselves were written on
+28 Nov 2026, before any of those results existed. Willroth and Atherton ask that the timing be reported
+``because data-dependent deviations increase risk of bias'' \cite{willroth}, so every row gives it, together
+with its effect on any verdict (their ``reader impact''). Where a decision changes a verdict, both verdicts are
+reported, as Lakens advises for deviations: researchers ``should include the results of all relevant
+statistical tests'' \cite{lakens}. The proposal texts above are kept unchanged, as the original wording.
+
+\textbf{Rule used to decide.} A proposal is accepted only if (a) it was written before the results it
+affects, and (b) it fixes missing information or an error in the charter, or records something already done
+before data existed. Lakens calls such cases ``missing information'' and asks researchers to ``specify which
+information was missing, and add the missing information, and 2) evaluate the possibility that the additions
+[\dots] reduce the severity of the test'' \cite{lakens}. A proposal that would add a new confirmatory hypothesis
+after its data were seen is rejected: presenting ``post hoc hypotheses in a research report as if they were,
+in fact, a priori hypotheses'' is HARKing \cite{kerr}.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.8cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{6.8cm}>{\raggedright\arraybackslash}p{6.0cm}}
+\toprule\textbf{No.} & \textbf{Decision} & \textbf{Reason} & \textbf{Effect on verdicts (reader impact)}\\\midrule\endhead
+P1 & \textbf{Accepted} & Missing information: the charter asks for measured responses at 1--5 m, but the
+planned measured set has a single 1.5 m spacing \cite{mitir}. Reporting measured and simulated rooms
+separately, and requiring both, is the stricter reading. & None. H1 stays not supported (v0.1 wording)
+because the measured part fails.\\
+P2 & \textbf{Accepted} & Missing information: ``more than 90\%'' does not say whether the point estimate or
+the interval must exceed 90\%. The charter's own metric rule already demands a 95\% Wilson interval for every
+point, so a decision rule on that interval fills the gap without new freedom: it has exactly one form. &
+\textbf{Changes H1:} measured rooms 88.8\% [85.9, 91.1] (\f{experiment-2b/\allowbreak{}data/fec/test\_result.json})
+contain 90\%, so H1 becomes \textbf{inconclusive}; under the v0.1 wording it is \textbf{not supported}.
+Both are reported, and the v0.1 verdict is never dropped.\\
+P3 & \textbf{Accepted} & Error in the charter: H2 (``equal duration and power'') and the library's C2 prompt
+(``equal goodput'') disagree. Equal goodput with equal energy per frame satisfies both when payloads are equal,
+as they were in C2. & None: C2 compared equal payloads in equal durations at equal energy; H2 stays not
+supported.\\
+P4 & \textbf{Accepted as written} & Missing information: ``close to chance'' had no number. The covert-
+communication literature states covertness as a bound on the sum of the warden's error probabilities,
+$\alpha+\beta\ge1-\epsilon$, i.e.\ $P_D-P_{FA}\le\epsilon$, ``for any $\epsilon>0$'', i.e.\ no fixed
+value \cite{bash}. P4's bound (upper Wilson bound of $P_D\le0.10$ at $P_{FA}=0.01$) corresponds to
+$\epsilon\approx0.09$. It is accepted unchanged, not re-tuned after the results. & None: the CNN's lower bounds
+are at least 94\% (\f{experiment-3/\allowbreak{}data/c3/summary.json}); H3 stays not supported under any
+$\epsilon<0.9$.\\
+P5 & \textbf{Rejected} & H4 and H5 would be new confirmatory hypotheses added after C4 and D4 had run: HARKing
+\cite{kerr}. RQ4 and RQ5 stay descriptive. & None. Their evaluation against H4/H5 may appear only as
+labelled exploratory analysis (as in F1).\\
+P6 & \textbf{Accepted} (ratified) & It records what was done before any data: the 60/40 split by room was
+written to \f{experiment-2b/\allowbreak{}data/split.json} on 27 Nov 2026 with seed 20261128, before any modem
+ran. & None. Note for future work: with few rooms, a grouped $k$-fold design tests every room once; a single
+holdout makes single rooms decisive (as in B3).\\
+P7 & \textbf{Accepted} & Missing information on how to stop. Fixed budgets avoid data-dependent stopping,
+which Lakens warns against (``as long as data-dependent stopping rules are avoided'') \cite{lakens}; aborting a
+simulation at the first error biases the estimate \cite{hamkins}. & None, but it does \emph{not} excuse
+deviation f of F1: most experiments ran fixed frame budgets far below $10^6$ bits. That deviation stays
+reported. Verdicts use frame error rates, because for coded systems ``blind application of a method that
+assumes independence leads to inappropriately narrow confidence intervals'' for the BER \cite{hamkins}.\\
+P8 & \textbf{Accepted} (ratified) & Unforeseen event: \f{aubellhop} needed a Fortran compiler on Python 3.14
+(D1), so Exp 4 runs in a separate Python 3.12 environment. & None (tooling only).\\
+P9 & \textbf{Accepted} & Planning rule only. The minimum publishable unit is Exp 2b + Exp 3 in simulation + C3
+detectability. Exp 4 has since been completed, so it is kept, not dropped. & None.\\
+\bottomrule
+\end{longtable}
+
+\textbf{Resulting verdicts under v1.0:} H1 \emph{inconclusive} (\emph{not supported} under v0.1); H2 \emph{not
+supported}; H3 \emph{not supported}; RQ4 and RQ5 descriptive. The charter is frozen at v1.0; any later
+change is a logged deviation.
+
+% =====================================================================
+\section*{References (all opened on 28 November 2026 unless marked)}
+\addcontentsline{toc}{section}{References}
+% =====================================================================
+\begingroup\small
+\renewcommand{\section}[2]{}
+\begin{thebibliography}{99}
+\bibitem{lib} R.~Mittal, \emph{Acoustic Data Link Prompt Library}, v1.1, 28 Nov 2026.
+\f{docs/\allowbreak{}prompt\_library/\allowbreak{}acoustic\_data\_link\_prompt\_library.tex} (internal document).
+\bibitem{mitir} McDermott Lab, MIT, ``IR Survey''.
+\url{https://mcdermottlab.mit.edu/Reverb/IR_Survey.html}. Read: 271 IRs, 1.5 m spacing, no licence
+or sample rate on the page.
+\bibitem{traer} J.~Traer, J.~H.~McDermott, ``Statistics of natural reverberation enable
+perceptual separation of sound and space'', \emph{PNAS} 113(48), 2016, DOI
+10.1073/pnas.1612524113. Metadata via \url{https://api.crossref.org/works/10.1073/pnas.1612524113}.
+\bibitem{butreverb} I.~Sz\"oke, M.~Sk\'acel, L.~Mo\v{s}ner, J.~Paliesek, J.~\v{C}ernock\'y,
+``Building and Evaluation of a Real Room Impulse Response Dataset'', arXiv:1811.06795.
+\url{https://arxiv.org/abs/1811.06795}. Abstract read.
+\bibitem{pra} R.~Scheibler, E.~Bezzam, I.~Dokmani\'c, ``Pyroomacoustics: A Python package for
+audio room simulations and array processing algorithms'', Proc.\ IEEE ICASSP, Calgary, 2018;
+arXiv:1710.04196.
+\bibitem{pradoc} Pyroomacoustics documentation (pypi-release).
+\url{https://pyroomacoustics.readthedocs.io/}.
+\bibitem{praroom} Pyroomacoustics documentation, ``Room'' module, section ``Randomized Image
+Method''. \url{https://pyroomacoustics.readthedocs.io/en/pypi-release/pyroomacoustics.room.html}.
+\bibitem{noisex} Signal Processing Information Base, ``Noise data'' (NOISE-ROM-0, copyright TNO,
+1990). \url{https://spib.linse.ufsc.br/noise.html}.
+\bibitem{ggwave} G.~Gerganov, \emph{ggwave}. \url{https://github.com/ggerganov/ggwave}. README
+read.
+\bibitem{ggwavepypi} PyPI JSON API, \f{ggwave}. \url{https://pypi.org/pypi/ggwave/json}. Read:
+0.4.3, sdist only.
+\bibitem{lizheng} J.~Li, Y.~R.~Zheng, ``Experimental Evaluation of JANUS Fast Modes in Very High
+Acoustic Frequency Bands'', accepted manuscript, NSF Public Access Repository.
+\url{https://par.nsf.gov/servlets/purl/10430268}. Full text read (Section I and Table I). Venue
+and year \unv.
+\bibitem{spectrum} A.~Nordrum, ``NATO Unveils JANUS, First Standardized Acoustic Protocol for
+Undersea Systems'', \emph{IEEE Spectrum}, 11 Jul 2017.
+\url{https://spectrum.ieee.org/nato-develops-first-standardized-acoustic-signal-for-underwater-communications}.
+\bibitem{potter} J.~Potter, J.~Alves, D.~Green, G.~Zappa, I.~Nissen, K.~McCoy, ``The JANUS
+underwater communications standard'', 2014 Underwater Communications and Networking (UComms),
+Sestri Levante, 2014, DOI 10.1109/UComms.2014.7017134. Metadata via
+\url{https://api.crossref.org/works/10.1109/UComms.2014.7017134}; text not read (ResearchGate HTTP 403).
+\bibitem{januswiki} JANUS Wiki. \url{https://www.januswiki.com/}. Read: ``under construction''.
+\bibitem{bash} B.~A.~Bash, D.~Goeckel, S.~Guha, D.~Towsley, ``Hiding Information in Noise:
+Fundamental Limits of Covert Wireless Communication'', \emph{IEEE Commun.\ Mag.} 53(12), 2015;
+arXiv:1506.00066. \url{https://arxiv.org/html/1506.00066v1}, Section III-B read.
+\bibitem{hanspach} M.~Hanspach, M.~Goetz, ``On Covert Acoustical Mesh Networks in Air'',
+\emph{J.\ Communications} 8(11), 2013; arXiv:1406.1213. \url{https://arxiv.org/abs/1406.1213}.
+Abstract read.
+\bibitem{rustle} M.~Jin, Y.~He, Y.~Liu, X.~Wang, ``Covert Communication With Acoustic Noise'',
+\emph{IEEE/ACM Trans.\ Networking} 32(1):207--221, 2024, DOI 10.1109/TNET.2023.3286692.
+\url{https://tns.thss.tsinghua.edu.cn/sun/publications/2023.Rustle.pdf}. Abstract read from the PDF.
+\bibitem{aubellhop} PyPI JSON API, \f{aubellhop}. \url{https://pypi.org/pypi/aubellhop/json}.
+\bibitem{arlpygh} \f{arlpy} on GitHub. \url{https://github.com/org-arl/arlpy}. README read;
+version 1.9.3 from \url{https://pypi.org/pypi/arlpy/json}.
+\bibitem{ffiwm} FFI, ``Watermark''. \url{https://ffi.no/en/research/watermark}.
+\bibitem{watermark} P.~A.~van Walree, F.-X.~Socheleau, R.~Otnes, T.~Jenserud, ``The Watermark
+Benchmark for Underwater Acoustic Modulation Schemes'', \emph{IEEE J.\ Oceanic Eng.}
+42(4):1007--1018, 2017, DOI 10.1109/JOE.2017.2699078. Metadata via
+\url{https://api.crossref.org/works/10.1109/JOE.2017.2699078}.
+\bibitem{willroth} E.~C.~Willroth, O.~E.~Atherton, ``Best Laid Plans: A Guide to Reporting Preregistration
+Deviations'', \emph{Advances in Methods and Practices in Psychological Science}, 2024, DOI
+10.1177/25152459231213802. Full text read on 30 Nov 2026
+(\url{https://uopsych.github.io/psy611/readings/willroth_atherton_2024.pdf}).
+\bibitem{lakens} D.~Lakens, ``When and How to Deviate From a Preregistration'', \emph{Collabra: Psychology}
+10(1), 117094, 2024, DOI 10.1525/collabra.117094. Full text read on 30 Nov 2026 (TU/e repository PDF).
+\bibitem{kerr} N.~L.~Kerr, ``HARKing: Hypothesizing After the Results are Known'', \emph{Personality and Social
+Psychology Review} 2(3), 1998. Not read in full: definition as quoted in secondary sources and the PubMed
+listing (\url{https://pubmed.ncbi.nlm.nih.gov/15647155/}), 30 Nov 2026.
+\bibitem{bash} B.~A.~Bash, D.~Goeckel, D.~Towsley, ``Limits of Reliable Communication with Low Probability of
+Detection on AWGN Channels'', \emph{IEEE J.\ Sel.\ Areas Commun.} 31(9):1921--1930, 2013, arXiv:1202.6423.
+Sections I--III read (HTML v4) on 30 Nov 2026.
+\bibitem{hamkins} J.~Hamkins, ``Confidence Intervals for Error Rates Observed in Coded Communications
+Systems'', IPN Progress Report 42-201, NASA JPL, 15 May 2015.
+\url{https://tda.jpl.nasa.gov/progress_report/42-201/201C.pdf}. Abstract read on 30 Nov 2026.
+\end{thebibliography}
+\endgroup
+
+% =====================================================================
+\section{Change log}\label{sec:log}
+% =====================================================================
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{12.1cm}}
+\toprule\textbf{Version} & \textbf{Date} & \textbf{Change and reason}\\\midrule\endhead
+v0.1 & 28 Nov 2026 & First draft (prompt A1). RQ1--RQ5, H1--H3 and the metric rules are copied
+from the library v1.1. Proposals P1--P9 are open and not applied. The library's MIT IR licence
+claim (CC-BY 4.0) was not confirmed on the official page; the JANUS parameters were re-confirmed
+from Li and Zheng's full text. \\
+v1.0 & 30 Nov 2026 & P1--P9 decided (Section~\ref{sec:decisions}), delegated by the author, after the
+results of B3, C2--C4, D4 and D5 were known: P1--P4 and P6--P9 accepted, P5 rejected. Only P2 changes a
+verdict (H1: not supported $\to$ inconclusive); both verdicts are reported. The charter is now frozen. \\
+v1.0.1 & 30 Nov 2026 & Before public release: risk R10 reworded to remove the name of a separate, unrelated
+collaboration. No question, hypothesis, rule or decision changed. \\
+\bottomrule
+\end{longtable}
+
+\end{document}

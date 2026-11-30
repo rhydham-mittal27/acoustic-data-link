@@ -1,0 +1,464 @@
+% =====================================================================
+%  Acoustic Data Link (code name SiFi) -- Threat model and ethics statement
+%  Prompt A4 of the Acoustic Data Link Prompt Library v1.1
+%  Compile: pdflatex threat_model.tex (twice)
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage[margin=2.0cm]{geometry}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{amsmath,amssymb}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{1B2430}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{steel}{HTML}{3E6D8E}
+\definecolor{warnbg}{HTML}{FFF4E5}
+\definecolor{conf}{HTML}{B35900}
+\color{ink}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{steel}}{\thesubsection}{0.6em}{}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.4em}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Acoustic Data Link \textperiodcentered{} Threat model}
+\rhead{\small v1.0 (frozen) \textperiodcentered{} 30 Nov 2026}
+\cfoot{\small\thepage}
+\setlength{\headheight}{13pt}
+
+\newcommand{\f}[1]{\texttt{\small #1}}
+\newcommand{\unv}{\textsf{\textbf{\small UNVERIFIED}}}
+\newcommand{\q}[1]{\textit{``#1''}}
+\newcommand{\prop}[1]{\textcolor{conf}{#1}}
+\newcommand{\cf}[1]{\textcolor{conf}{\textbf{#1}\textsuperscript{\,[confirm]}}}
+\newcommand{\R}{\raggedright\arraybackslash\hspace{0pt}}
+\newcommand{\A}[1]{\textbf{\color{steel}[#1]}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{navy} Acoustic Data Link: Threat Model and Ethics Statement\par}
+\vspace{0.2cm}
+{\small Rhydham Mittal \textperiodcentered{} independent project \textperiodcentered{}
+Version 1.0 (frozen), 30 November 2026; first drafted 28 November 2026 \textperiodcentered{} companion to
+\f{sifi\_charter.tex}\par}
+\end{center}
+
+\begin{tcolorbox}[colback=white,colframe=steel,boxrule=0.5pt,arc=2pt,title={\small How to read this document},fonttitle=\bfseries]
+\small
+\begin{itemize}
+  \item Every assumption has an ID in square brackets, e.g.\ \A{W3}. Prompts C3 (detectability),
+  C4 (jamming), C5 (real hardware) and D4 (underwater) must cite these IDs and must not introduce
+  an assumption that is not defined here. Section~\ref{sec:register} maps each ID to the prompts
+  that use it.
+  \item \prop{Orange text} is a choice the agent proposes, or one that only the author can make.
+  It is not binding until the author approves it, and the change log records the decision.
+  \cf{Bold orange} marks a value that the author must set.
+  \item This document contains no results. External facts cite sources that were opened on
+  28 Nov 2026.
+\end{itemize}
+\end{tcolorbox}
+
+\tableofcontents
+
+% =====================================================================
+\section{System and parties}
+% =====================================================================
+\begin{longtable}{>{\R}p{2.2cm}>{\R}p{13.8cm}}
+\toprule\textbf{Party} & \textbf{Role and capabilities}\\\midrule\endhead
+Alice & Sender. A laptop or phone speaker in air (C2--C5), or a simulated projector underwater
+(D4). Sends frames of \emph{synthetic} messages only. \A{P1} \\
+Bob & Legitimate receiver. A phone or laptop microphone (simulated or real), or a simulated
+hydrophone. He knows the shared key, the waveform and the frame structure. \A{P2} \\
+Willie & Passive eavesdropper whose goal is \emph{detection}: deciding whether Alice is
+transmitting at all. He never transmits. \A{P3} \\
+Jammer & Active adversary that adds interference to degrade Bob's reception. Defined in
+Section~\ref{sec:jammer}. \A{P4} \\
+\bottomrule
+\end{longtable}
+
+\begin{itemize}
+  \item \A{K1} \textbf{Shared key.} Alice and Bob share a secret key $K$ before communicating.
+  How $K$ is established, and how messages are encrypted and authenticated, is the subject of
+  prompt E1 and is outside this model. $K$ selects the secret part of the waveform, e.g.\ the
+  spreading code, the chirp or hop pattern, or the seed of a noise-like signal, as fixed in C1.
+  \item \A{K2} \textbf{Security goal.} The goal here is \emph{covertness}, i.e.\ low probability
+  of detection, plus \emph{robustness} to jamming. Confidentiality of the content (Willie
+  decoding the message) is handled by E1, not by this model.
+\end{itemize}
+
+% =====================================================================
+\section{Willie, the eavesdropper}
+% =====================================================================
+\subsection{What Willie knows}
+\begin{itemize}
+  \item \A{W1} \textbf{Everything except the key (Kerckhoffs).} Willie knows the frequency band,
+  the waveform family, the frame structure and every parameter in the C1 parameter table, except
+  $K$. This follows Kerckhoffs' second desideratum for a cipher system, \q{Il faut qu'il n'exige
+  pas le secret, et qu'il puisse sans inconv\'enient tomber entre les mains de l'ennemi}, given
+  on the source page in approximate translation as \q{The system must not require secrecy and can
+  be stolen by the enemy without causing trouble} \cite{kerckhoffs}.
+  \item \A{W2} \textbf{Training data.} Because of \A{W1}, Willie can generate unlimited example
+  transmissions using keys other than $K$, and may train detectors on them. He has noise-only
+  recordings from the same \emph{kind} of room, i.e.\ the tuning rooms, but never the test rooms
+  (charter, split rules).
+  \item \A{W3} \textbf{No timing knowledge.} Willie does not know when a frame starts.
+\end{itemize}
+
+\subsection{Willie's position and microphone}
+\begin{itemize}
+  \item \A{W4} \textbf{Position, simulation.} Willie is a separate receiver in the same room as
+  Alice and Bob, at distance $d_W$ from Alice. \prop{Proposed (T1): two cases, $d_W = d_B$ (same
+  distance as Bob, different position) and $d_W = d_B/2$ (Willie closer than Bob, the harder case
+  for Alice).} Because results are also plotted against SNR at Willie (C3), they do not hinge on
+  this choice.
+  \item \A{W5} \textbf{Position, real hardware (C5).} Willie is a second recording device owned
+  by the author, placed at the C5 test positions. No device of any other person is ever used as
+  Willie.
+  \item \A{W6} \textbf{Position, underwater (D4).} Willie is a second simulated hydrophone, at a
+  range and depth listed in the D2 scenario table.
+  \item \A{W7} \textbf{Microphone quality.} Two Willie classes:
+  \begin{itemize}
+    \item \emph{W-phone:} the same device class as Bob, at a 48 kHz sample rate, with the same
+    measured device response (C5) applied as a filter.
+    \item \emph{W-ideal:} a flat response and the same 48 kHz sample rate. Its only noise is the
+    room noise. This is the stronger Willie.
+  \end{itemize}
+  Both use the same noise realisations as Bob's channel at their own position.
+\end{itemize}
+
+\subsection{What Willie observes and decides}
+\begin{itemize}
+  \item \A{W8} \textbf{Observation window.} Willie makes one decision per window of length
+  $T_W$. \prop{Proposed (T2): $T_W = 2\,T_{\text{frame}}$, where $T_{\text{frame}}$ is the frame
+  length of the waveform under test. Under $H_1$ the window contains one complete frame at a
+  uniformly random offset (consistent with \A{W3}). A secondary result uses $T_W = 10$ frames, to
+  show how detection grows with observation time.}
+  \item \A{W9} \textbf{Hypotheses.}
+  \begin{itemize}
+    \item $H_0$: the window contains room noise only, from the noise sets in the charter's channel
+    bank, passed through the same room and device model.
+    \item $H_1$: the window contains the same noise plus Alice's signal after the room channel.
+  \end{itemize}
+  \prop{Optional (T3): a benign-audio $H_0$ set (speech, music, own recordings) as a secondary
+  test. Ordinary sounds raise the false-alarm rate of energy detectors, so this is a realistic
+  but harder setting.}
+  \item \A{W10} \textbf{Detectors.} The detectors named in C3: wide-band and sub-band energy
+  detectors; a spectral-flatness or kurtosis detector; a cyclostationary detector for the chip
+  rate; and a small CNN on log-spectrograms. The CNN is trained only on tuning rooms \A{W2}. Each
+  detector outputs one score per window.
+\end{itemize}
+
+\subsection{What counts as ``detected''}
+\begin{itemize}
+  \item \A{D1} \textbf{Threshold.} For each detector, waveform and Willie class, the threshold
+  $\tau$ is set so that the empirical false-alarm rate on $H_0$ windows from the \emph{tuning}
+  rooms is $P_{FA} = 0.01$. \prop{Proposed (T4): at least 10{,}000 $H_0$ windows, so that 1\%
+  corresponds to at least 100 false alarms, matching the metric rule of at least 100 errors per
+  point.}
+  \item \A{D2} \textbf{Detected.} A window is \emph{detected} when the detector's score exceeds
+  $\tau$. $P_D$ is the fraction of $H_1$ windows from the \emph{test} rooms that are detected,
+  reported with a 95\% Wilson interval.
+  \item \A{D3} \textbf{Realised false-alarm rate.} The false-alarm rate obtained with $\tau$ on
+  $H_0$ windows from the test rooms is reported next to $P_D$. A detector whose realised rate
+  departs from 0.01 is flagged, not silently re-tuned.
+  \item \A{D4} \textbf{ROC.} The ROC curve is computed on the test rooms over all thresholds. It
+  is reported alongside, but the headline number is $P_D$ at the tuning-set threshold.
+  \item \A{D5} \textbf{Relation to Rustle.} Rustle reports an eavesdropper error equal to misses
+  plus false alarms, for an eavesdropper that \q{selects the best thresholds for signal
+  detection} \cite{rustle}. That is not the same metric as $P_D$ at a fixed $P_{FA}$. C3 converts
+  between the two where possible and says so when it cannot.
+\end{itemize}
+
+\subsection{Signal levels and axes}
+\begin{itemize}
+  \item \A{S1} \textbf{SNR at Willie or Bob.} The ratio of signal power to noise power, both
+  measured at that receiver in the occupied band of the waveform under test. It is defined in
+  one function in the evaluation harness (B4), whose docstring states the formula and the
+  bandwidth.
+  \item \A{S2} \textbf{Transmit power axis.} Simulation: Alice's signal level at the transmitter,
+  in dB relative to a fixed reference level, applied before the room channel. Real hardware:
+  device volume setting plus the sound level at 1 m measured with a free sound-level-meter app,
+  stated as approximate (C5).
+  \item \A{S3} \textbf{Operating point.} Bob's operating point is the lowest transmit power at
+  which Bob's BER is at most $10^{-3}$ (H3). Willie's $P_D$ is reported at that same transmit
+  power, from the same room, noise realisation and position set.
+  \item \A{S4} \textbf{Intuition, not guarantee.} Over AWGN channels, the square-root law gives
+  \q{$O(\sigma_w^2\sqrt{n}/\sigma_b^2)$ covert bits to Bob in n channel uses, but no more than
+  that} \cite{bash}. ADL uses this only to explain trends. It is not assumed to hold in
+  reverberant rooms.
+\end{itemize}
+
+% =====================================================================
+\section{Jammer}\label{sec:jammer}
+% =====================================================================
+\subsection{Knowledge and behaviour}
+\begin{itemize}
+  \item \A{J1} \textbf{Knowledge.} Like Willie \A{W1}, the jammer knows the band, waveform family
+  and parameters, but not $K$ and not the frame timing.
+  \item \A{J2} \textbf{Non-reactive.} The jammer does not listen and adapt: no reactive,
+  follower or key-learning jamming. It transmits continuously, or with a fixed duty cycle for the
+  pulsed jammer, from a fixed position.
+  \item \A{J3} \textbf{Simulation only.} All jamming is simulated: jammer waveforms are added at
+  Bob's receiver after their own room channel. \prop{Proposed (T5): no jamming signal is ever
+  played through a loudspeaker. This avoids loud broadband sound in a home; only the author can
+  change it.}
+\end{itemize}
+
+\subsection{Jammer types (as listed in C4)}
+\begin{longtable}{>{\R}p{3.0cm}>{\R}p{13.0cm}}
+\toprule\textbf{Jammer} & \textbf{Definition}\\\midrule\endhead
+Single tone \A{J4} & A sinusoid at the waveform's carrier or centre frequency. \\
+Multi-tone \A{J5} & $M$ equal-power tones spread evenly across the occupied band.
+\prop{Proposed (T6): $M = 4$, plus $M$ equal to the number of MFSK tones in use where relevant.} \\
+Band noise \A{J6} & Gaussian noise band-limited to exactly the occupied band of the waveform
+under test. \\
+Swept tone \A{J7} & A linear sweep across the occupied band, repeating with period
+$T_{\text{sweep}}$. \prop{Proposed (T7): $T_{\text{sweep}} \in \{T_{\text{frame}},\,
+T_{\text{frame}}/10\}$.} \\
+Pulsed noise \A{J8} & Band noise as \A{J6}, switched on for a fraction $\delta$ of the time,
+with the \emph{same average power} as the continuous jammer. \prop{Proposed (T8): $\delta \in
+\{0.1, 0.5\}$, pulse period equal to one symbol.} \\
+Recorded noise \A{J9} & NOISEX-92-type recordings (charter channel bank), scaled to a given
+jammer-to-signal ratio. Kept local only and never redistributed. \\
+\bottomrule
+\end{longtable}
+
+\subsection{Jammer power limits}
+\begin{itemize}
+  \item \A{J10} \textbf{Measure.} The jammer-to-signal ratio is
+  $\mathrm{JSR} = P_J/P_S$, both average powers measured at Bob's receiver after the channel.
+  $P_J$ is measured over the jammer's whole band, and $P_S$ over the occupied band of the
+  waveform under test. All jammer types are compared at equal \emph{average} power.
+  \item \A{J11} \textbf{Range.} \prop{Proposed (T9): JSR from $-10$ dB to $+30$ dB in 2 dB steps,
+  at a fixed SNR (noise only) chosen in C4 so that Bob's BER without jamming is at most
+  $10^{-4}$.} The upper limit stands for a jammer at most 1000 times more powerful than Alice at
+  Bob's position.
+  \item \A{J12} \textbf{Theory check.} For the single-tone jammer against DSSS, the expected
+  anti-jam margin follows from the processing gain derived in C1. C4 compares the measured margin
+  with it and explains any gap.
+  \item \A{J13} \textbf{No cooperation.} The jammer and Willie do not cooperate. Jamming energy is
+  not added to Willie's observations in C3.
+\end{itemize}
+
+% =====================================================================
+\section{Out of scope}
+% =====================================================================
+\begin{itemize}
+  \item \A{O1} Physical access to Alice's or Bob's devices, and compromised devices (malware,
+  stolen keys).
+  \item \A{O2} Side channels other than sound: electromagnetic, vibration, power, optical.
+  \item \A{O3} Reactive or adaptive jammers \A{J2}, and multiple colluding Willies.
+  \item \A{O4} Confidentiality and integrity of message content \A{K2}, which is handled in E1.
+  \item \A{O5} Any transmission to, from or near devices that the author does not own.
+\end{itemize}
+
+% =====================================================================
+\section{Dual-use statement}
+% =====================================================================
+Covert acoustic communication between computers is a known offensive technique. Hanspach and
+Goetz describe a covert acoustical mesh network that \q{can be conceived as a meshed botnet or
+malnet that is accessible via inaudible audio transmissions} \cite{hanspach}. Recent air-gap
+work exfiltrates data through screen-generated sound \cite{pixhell} and receives near-ultrasonic
+signals on smartwatches \cite{smartattack}.
+
+ADL is a \textbf{defensive study}, for four reasons:
+\begin{enumerate}
+  \item it builds and reports a \emph{detector}, and evaluates every link against it (C3), so the
+  results tell defenders what can be detected and at what cost;
+  \item it transmits only between the author's own devices, in the author's own room \A{O5};
+  \item it uses synthetic messages only, never real, personal or classified data;
+  \item it adds no capability to break into devices: there is no malware, no exploitation and no
+  access to other people's systems \A{O1}.
+\end{enumerate}
+The paper is written in neutral civilian terms (privacy, security, robustness). Results that
+show a link to be easy to detect are reported as prominently as results that show it to be hard
+to detect.
+
+% =====================================================================
+\section{Real-hardware rules}
+% =====================================================================
+\begin{itemize}
+  \item \A{H1} \textbf{Volume limit.} \cf{The author sets a maximum level, measured at 1 m with
+  a free sound-level-meter app (approximate)}. No published guideline was adopted. Leighton finds
+  that guidelines for airborne ultrasound vary widely, with \q{a factor of over 3 million in
+  intensity between the lowest and highest occupational guidelines at 20 kHz}
+  \cite{leighton}.
+  \item \A{H2} \textbf{People.} Near-ultrasound can be audible and unpleasant to some people.
+  Leighton reports that \q{Early studies reported hearing threshold shifts, nausea, headache,
+  fatigue, migraine and tinnitus}, and notes \q{a tendency for greater high frequency acuity in
+  the younger population} \cite{leighton}. Rule: no long near-ultrasonic sessions with other
+  people present. \cf{Maximum session length set by the author}. Stop at once if anyone reports
+  discomfort.
+  \item \A{H3} \textbf{Animals.} Many animals hear well above the human range. One compiled table
+  gives dog 67--45,000 Hz and cat 45--64,000 Hz, against human 64--23,000 Hz. The same page warns
+  that \q{too much value should not be placed on comparing species} \cite{lsu}. Rule: no pets in
+  the room during near-ultrasonic sessions.
+  \item \A{H4} \textbf{Devices.} Only the author's own devices, listed by model in the C5 log.
+  \cf{Phone model and OS}.
+  \item \A{H5} \textbf{Logging.} Each session logs date, start and end time, volume setting,
+  measured level, who was present, and the waveforms played (C5).
+\end{itemize}
+
+% =====================================================================
+\section{Assumption register}\label{sec:register}
+% =====================================================================
+\begin{longtable}{>{\R}p{2.6cm}>{\R}p{8.0cm}>{\R}p{5.0cm}}
+\toprule\textbf{IDs} & \textbf{Topic} & \textbf{Used by}\\\midrule\endhead
+P1--P4, K1, K2 & Parties, shared key, security goal & C1, C3, C4, E1 \\
+W1--W3 & Willie's knowledge, training data, timing & C3, D4 \\
+W4, W7 & Willie's position and microphone (simulation) & C3 \\
+W5 & Willie's position (real hardware) & C5 \\
+W6 & Willie's position (underwater) & D2, D4 \\
+W8--W10 & Window, hypotheses, detectors & C3, D4 \\
+D1--D5 & Definition of ``detected'', ROC, Rustle comparison & C3, D4, F2 \\
+S1--S4 & SNR, transmit-power axis, operating point, square-root law & B4, C3, C4 \\
+J1--J3, J13 & Jammer knowledge and behaviour & C4 \\
+J4--J9 & Jammer types & C4 \\
+J10--J12 & Jammer power limits and theory check & C4 \\
+O1--O5 & Out of scope & all \\
+H1--H5 & Real-hardware rules & C5 \\
+\bottomrule
+\end{longtable}
+
+\textbf{Check against C3 and C4.} C3 needs: Willie's knowledge (W1--W3), position and microphone
+(W4, W7), window and hypotheses (W8, W9), detectors (W10), the detection threshold and $P_D$
+(D1--D4), the Rustle comparison (D5), SNR at Willie (S1), and Bob's BER at the same transmit
+power (S2, S3). C4 needs: the jammer model (J1--J3), all six jammer types it lists (J4--J9),
+JSR and its range (J10, J11), and the tone-jam theory check (J12). All of these are defined
+above.
+
+% =====================================================================
+\section{Decisions on T1--T9 and the author values (v1.0)}\label{sec:decisions}
+% =====================================================================
+\textbf{Who and when.} The author delegated these decisions on 30 Nov 2026. They were taken that day,
+\emph{after} C3 and C4 had run, so T1--T9 mostly record what those experiments actually did; each row says
+whether the experiment followed the proposal. The proposal texts above are kept as originally written. The
+author values (H1, H2, H4) concern C5, which has not run yet, so they are set before any C5 data exist.
+
+\begin{longtable}{>{\R}p{0.8cm}>{\R}p{1.9cm}>{\R}p{7.6cm}>{\R}p{5.0cm}}
+\toprule\textbf{ID} & \textbf{Decision} & \textbf{Reason} & \textbf{What was run}\\\midrule\endhead
+T1 & Accepted, not implemented as written & Two Willie distances are a sound design, but the bank's impulse responses
+are unit-energy (no path loss), so distance has no effect on level. C3 placed Willie at a different impulse
+response of the same room and reported $P_D$ against SNR at Willie, which covers both cases. & C3: one position
+class; deviation recorded here.\\
+T2 & Accepted & Two frames per window, at a random offset, matches \A{W3}. & C3: 12 s windows ($\ge2$ frames);
+the 10-frame secondary window was not run (open).\\
+T3 & Accepted as a required secondary test, not yet run & Ordinary sounds raise energy-detector false alarms; a
+covertness claim without them would be optimistic. C3's conclusion (the detector wins) rests on the CNN and
+cyclostationary detectors and does not depend on it. & Not run (open, for C5 or later work).\\
+T4 & Accepted & 1\% of 10\,000 windows gives 100 false alarms, in line with the 100-error rule. & C3: thresholds from
+10\,000 tuning windows (\f{experiment-3/\allowbreak{}data/c3/\allowbreak{}thresholds.json}).\\
+T5 & Accepted & Safety: jamming is loud broadband sound with no research value that simulation lacks here. & No
+jammer was ever played.\\
+T6 & Accepted ($M=4$); second part dropped & $M=4$ is the tested case; an MFSK-tone-count jammer adds no
+question C4 asks. & C4: $M=4$.\\
+T7 & Accepted & Slow and fast sweeps bracket symbol-level and frame-level hits. & C4: $T_{\text{frame}}$ and
+$T_{\text{frame}}/10$.\\
+T8 & Accepted & Low and medium duty cycles at equal average power. & C4: $\delta\in\{0.1,0.5\}$, period one symbol.\\
+T9 & Accepted & Covers weak to 1000-fold jammers. & C4: 2 dB steps in AWGN; 4 dB steps in rooms (logged deviation,
+C4 report).\\
+\bottomrule
+\end{longtable}
+
+\textbf{H1 volume limit: 70 dB(A) at 1 m; the logged app reading must not exceed 67 dB(A).}
+\begin{itemize}
+  \item \emph{Dose.} The WHO--ITU safe-listening standard gives two modes: \q{Mode 1 for adults: 80 dB for 40 hours
+  per week} and \q{Mode 2 for children: 75 dB for 40 hours per week} \cite{whoitu}. NIOSH's occupational limit is
+  \q{85 A-weighted decibels (dBA) over an eight-hour shift}, and \q{For each 3 dBA increase in noise level, NIOSH
+  recommends reducing the exposure duration by half} \cite{nioshrel,nioshnihl}. At 70 dB(A), the energy is a tenth
+  of the WHO adult level, so the weekly allowance on that equal-energy basis is about 400 hours; a full C5 run
+  (six 17-minute placements, sweep and level files) is under 2 hours. The limit also stays below the children's
+  mode, in case a younger person is nearby.
+  \item \emph{Measurement margin.} The author's meter is an Android app (Decibel Meter: dB Sound Level 1.8.10,
+  from the C5 log). NIOSH notes that \q{no smartphone or smartphone-based app has met the requirement of such
+  standards} and that its own app met only a \q{$\pm$ 2 dB mean difference} criterion \cite{nioshapp}. A 3 dB
+  margin is therefore applied: the reading entered in \f{log.py} must be at most 67 dB(A).
+  \item \emph{Signal-to-noise.} In a quiet room, 67 dB(A) at 1 m leaves a wide margin over room noise at all C5
+  distances; no louder level is needed for the C5 frames (a design judgement, to be confirmed by the first
+  recording).
+\end{itemize}
+
+\textbf{Near-ultrasound (the C5 sweep reaches 22 kHz).} The 1984 INIRC--IRPA public limit is quoted as \q{For tonal
+outputs in the range from 17.8 to 22.4 kHz (20-kHz TOB), the MPL is 70 dB SPL} (Z-weighted) \cite{leighton2020};
+ICNIRP's 2024 statement says these limits \q{were based on limited evidence, which may not be considered as
+scientifically substantiated} and \q{could mean that IRPA's limits are too low or too high} \cite{icnirp2024}. An
+A-weighted reading understates 20 kHz content, so it cannot enforce that limit. Rule: the sweep file (three 10 s
+sweeps) is played only with no other person and no pet in the room, at the same volume setting as the session.
+
+\textbf{H2 maximum session length: 20 minutes,} with at least 5 minutes of silence between sessions, and at most
+eight sessions a day. One C5 placement (\f{session.wav}) lasts 16.6 minutes (\f{experiment-3/data/c5/manifest.json}),
+so 20 minutes fits one placement with set-up. Stop at once if anyone reports discomfort \A{H2}.
+
+\textbf{H4 devices} (as entered by the author in \f{experiment-3/data/c5/log.json}): phone Realme 6 Pro, Android 11,
+recorder app ``Recorder'' (WAV, 16-bit, 48 kHz, mono; noise suppression and AGC off); laptop HP 15s-eq2xxxx,
+Windows 11 Home 25H2, played with VLC, audio enhancements off.
+
+% =====================================================================
+\section*{References (opened on 28 November 2026 unless marked)}
+\addcontentsline{toc}{section}{References}
+\begingroup\small
+\renewcommand{\section}[2]{}
+\begin{thebibliography}{9}
+\bibitem{kerckhoffs} A.~Kerckhoffs, ``La cryptographie militaire'', \emph{Journal des sciences
+militaires}, vol.~IX, pp.~5--38 (Jan.\ 1883) and pp.~161--191 (Feb.\ 1883). Part I, section II,
+item 2, read at \url{https://www.petitcolas.net/kerckhoffs/la_cryptographie_militaire_i.htm};
+translation from \url{https://www.petitcolas.net/kerckhoffs/}.
+\bibitem{rustle} M.~Jin, Y.~He, Y.~Liu, X.~Wang, ``Covert Communication With Acoustic Noise'',
+\emph{IEEE/ACM Trans.\ Networking} 32(1):207--221, 2024, DOI 10.1109/TNET.2023.3286692, p.~10.
+\url{https://tns.thss.tsinghua.edu.cn/sun/publications/2023.Rustle.pdf}.
+\bibitem{bash} B.~A.~Bash, D.~Goeckel, D.~Towsley, S.~Guha, ``Hiding information in noise:
+fundamental limits of covert wireless communication'', \emph{IEEE Commun.\ Mag.} 53(12):26--31,
+2015, DOI 10.1109/MCOM.2015.7355562; arXiv:1506.00066, p.~4.
+\bibitem{hanspach} M.~Hanspach, M.~Goetz, ``On Covert Acoustical Mesh Networks in Air'',
+\emph{J.\ Communications} 8(11):758--767, 2013; arXiv:1406.1213 (abstract).
+\bibitem{pixhell} M.~Guri, ``PIXHELL Attack: Leaking Sensitive Information from Air-Gap
+Computers via `Singing Pixels''', arXiv:2409.04930, 2024.
+\bibitem{smartattack} M.~Guri, ``SmartAttack: Air-Gap Attack via Smartwatches'',
+arXiv:2506.08866, 2025.
+\bibitem{leighton} T.~G.~Leighton, ``Are some people suffering as a result of increasing mass
+exposure of the public to ultrasound in air?'', \emph{Proc.\ R.\ Soc.\ A} 472(2185):20150624,
+2016, DOI 10.1098/rspa.2015.0624. \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC4786042/}
+(abstract; Executive summary (a); Section 4(a)).
+\bibitem{lsu} Louisiana State University, School of Veterinary Medicine, ``How Well Do Dogs and
+Other Animals Hear?''. \url{https://lsu.edu/vetmed/deafness/hearingrange.php}. No author named on
+the page.
+\bibitem{whoitu} WHO, ITU, \emph{Safe listening devices and systems: a WHO-ITU standard}, 18 Sep 2019, ISBN
+9789241515276. \url{https://www.who.int/publications/i/item/9789241515276} (opened 30 Nov 2026).
+\bibitem{nioshrel} NIOSH, ``Understand Noise Exposure''. \url{https://www.cdc.gov/niosh/noise/prevent/understand.html}
+(opened 30 Nov 2026).
+\bibitem{nioshnihl} NIOSH, ``Noise-Induced Hearing Loss''. \url{https://www.cdc.gov/niosh/noise/about/noise.html}
+(opened 30 Nov 2026).
+\bibitem{nioshapp} NIOSH Science Blog, ``New NIOSH Sound Level Meter App'', 17 Jan 2017.
+\url{https://www.cdc.gov/niosh/bulletin/2017/sound-app.html} (opened 30 Nov 2026).
+\bibitem{leighton2020} T.~G.~Leighton, \emph{Acoustics Today}, Fall 2020, p.~18.
+\url{https://acousticstoday.org/issues/2020AT/Fall2020/files/basic-html/page18.html} (opened 30 Nov 2026).
+\bibitem{icnirp2024} ICNIRP, ``Validity of the 1984 Interim Guidelines on Airborne Ultrasound and Gaps in the
+Current Knowledge'', \emph{Health Phys.} 127(2):326--347, 2024, DOI 10.1097/HP.0000000000001800. Abstract read
+(\url{https://icnirp.org/cms/upload/publications/ICNIRPUltrasoundStatement2024.pdf}, 30 Nov 2026).
+\end{thebibliography}
+\endgroup
+
+% =====================================================================
+\section*{Change log}
+\addcontentsline{toc}{section}{Change log}
+\begin{tabular}{>{\R}p{1.4cm}>{\R}p{2.2cm}>{\R}p{12.2cm}}
+\toprule\textbf{Version} & \textbf{Date} & \textbf{Change}\\\midrule
+v0.1 & 28 Nov 2026 & First draft (prompt A4). Proposals T1--T9 and the author values in H1, H2
+and H4 are open. \\
+v1.0 & 30 Nov 2026 & T1--T9 decided and H1, H2, H4 set (Section~\ref{sec:decisions}), delegated by the author;
+T1--T9 decided after C3 and C4 ran, H values before C5. Frozen. \\
+\bottomrule
+\end{tabular}
+
+\end{document}

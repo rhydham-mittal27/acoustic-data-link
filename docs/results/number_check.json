@@ -1,0 +1,1405 @@
+{
+ "numbers_in_document": 149,
+ "found": 149,
+ "missing": [],
+ "kinds": {
+  "definition or charter threshold": 21,
+  "json value": 94,
+  "derived": 34
+ },
+ "spot_check_seed": 20261130,
+ "spot_check": [
+  {
+   "number": "97",
+   "entries": [
+    "hThreeCnnWone"
+   ],
+   "entry": "hThreeCnnWone",
+   "source": "experiment-3/data/c3/summary.json",
+   "key": "modems/W1/points/32.0/detectors/cnn/pd x100",
+   "reread": 96.8,
+   "reread_formatted": "97",
+   "verified": true
+  },
+  {
+   "number": "19.2",
+   "entries": [
+    "dFiveJNcs"
+   ],
+   "entry": "dFiveJNcs",
+   "source": "experiment-4/data/d5_results.json",
+   "key": "per/janus_like/NCS1/17/per x100",
+   "reread": 19.166666666666668,
+   "reread_formatted": "19.2",
+   "verified": true
+  },
+  {
+   "number": "16",
+   "entries": [
+    "hOneSimExact",
+    "hOneSimN",
+    "eOnePt"
+   ],
+   "entry": "hOneSimExact",
+   "source": "experiment-2b/data/fec/test_result.json",
+   "key": "summary/sim_1to5m/exact",
+   "reread": 16,
+   "reread_formatted": "16",
+   "verified": true
+  },
+  {
+   "number": "100",
+   "entries": [
+    "def_stop_errors",
+    "hThreeCnnWtwo",
+    "hThreeCnnWtwoHi",
+    "hThreeCnnWthree",
+    "hThreeCnnWthreeHi"
+   ],
+   "entry": "hThreeCnnWtwo",
+   "source": "experiment-3/data/c3/summary.json",
+   "key": "modems/W2/points/32.0/detectors/cnn/pd x100",
+   "reread": 100.0,
+   "reread_formatted": "100",
+   "verified": true
+  },
+  {
+   "number": "43",
+   "entries": [
+    "rqFourFerWthree"
+   ],
+   "entry": "rqFourFerWthree",
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "rooms/W3/bandnoise/5/fer x100",
+   "reread": 43.0,
+   "reread_formatted": "43",
+   "verified": true
+  },
+  {
+   "number": "9.2",
+   "entries": [
+    "rqFourRoomWoneSw",
+    "rqFiveGpWthreeBHi"
+   ],
+   "entry": "rqFourRoomWoneSw",
+   "source": "experiment-3/data/c4/summary.json",
+   "key": "margins/rooms|W1|sweep_fast/jsr_fer_50",
+   "reread": 9.240762871111485,
+   "reread_formatted": "9.2",
+   "verified": true
+  },
+  {
+   "number": "26.8",
+   "entries": [
+    "hTwoChFer"
+   ],
+   "entry": "hTwoChFer",
+   "source": "experiment-3/data/rooms_test.json",
+   "key": "h2/challenger_measured/fer x100",
+   "reread": 26.842105263157894,
+   "reread_formatted": "26.8",
+   "verified": true
+  },
+  {
+   "number": "66",
+   "entries": [
+    "eOneBudget"
+   ],
+   "entry": "eOneBudget",
+   "source": "security/data/e1_results.json",
+   "key": "budget/0/budget",
+   "reread": 66,
+   "reread_formatted": "66",
+   "verified": true
+  },
+  {
+   "number": "13.6",
+   "entries": [
+    "def_janus_band_khz",
+    "rqFiveFerJBLo",
+    "rqFiveFerWtwoBLo"
+   ],
+   "entry": "rqFiveFerJBLo",
+   "source": "experiment-4/data/d4_results.json",
+   "key": "pooled/JANUS-like/105/fer_ci95/0 x100",
+   "reread": 13.600030918128356,
+   "reread_formatted": "13.6",
+   "verified": true
+  },
+  {
+   "number": "100",
+   "entries": [
+    "def_stop_errors",
+    "hThreeCnnWtwo",
+    "hThreeCnnWtwoHi",
+    "hThreeCnnWthree",
+    "hThreeCnnWthreeHi"
+   ],
+   "entry": "hThreeCnnWtwo",
+   "source": "experiment-3/data/c3/summary.json",
+   "key": "modems/W2/points/32.0/detectors/cnn/pd x100",
+   "reread": 100.0,
+   "reread_formatted": "100",
+   "verified": true
+  }
+ ],
+ "git_head": "0730b4866a61bdfefa6d9f7d06e0e4d7c093a6c3",
+ "rows": [
+  {
+   "number": "95",
+   "found": true,
+   "entries": [
+    "def_ci_level_pct"
+   ],
+   "kind": "definition or charter threshold"
+  },
+  {
+   "number": "95",
+   "found": true,
+   "entries": [
+    "def_ci_level_pct"
+   ],
+   "kind": "definition or charter threshold"
+  },
+  {
+   "number": "88.8",
+   "found": true,
+   "entries": [
+    "hOneP"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "-1.2",
+   "found": true,
+   "entries": [
+    "hOneD"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "90",
+   "found": true,
+   "entries": [
+    "thrHone"
+   ],
+   "kind": "definition or charter threshold"
+  },
+  {
+   "number": "7.0",
+   "found": true,
+   "entries": [
+    "hTwoD"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "2.1",
+   "found": true,
+   "entries": [
+    "hTwoDLo"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "11.9",
+   "found": true,
+   "entries": [
+    "hTwoDHi"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "97",
+   "found": true,
+   "entries": [
+    "hThreeCnnWone"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "100",
+   "found": true,
+   "entries": [
+    "def_stop_errors",
+    "hThreeCnnWtwo",
+    "hThreeCnnWtwoHi",
+    "hThreeCnnWthree",
+    "hThreeCnnWthreeHi"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "0.01",
+   "found": true,
+   "entries": [
+    "thrPfa"
+   ],
+   "kind": "definition or charter threshold"
+  },
+  {
+   "number": "-45.0",
+   "found": true,
+   "entries": [
+    "rqFourD"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "-55.5",
+   "found": true,
+   "entries": [
+    "rqFourDLo"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "-32.5",
+   "found": true,
+   "entries": [
+    "rqFourDHi"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "3.4",
+   "found": true,
+   "entries": [
+    "rqFiveRatioMinA"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "4.8",
+   "found": true,
+   "entries": [
+    "rqFiveRatioMaxB"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "90",
+   "found": true,
+   "entries": [
+    "thrHone"
+   ],
+   "kind": "definition or charter threshold"
+  },
+  {
+   "number": "506",
+   "found": true,
+   "entries": [
+    "hOneExact"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "570",
+   "found": true,
+   "entries": [
+    "hOneN",
+    "hTwoN"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "88.8",
+   "found": true,
+   "entries": [
+    "hOneP"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "16",
+   "found": true,
+   "entries": [
+    "hOneSimExact",
+    "hOneSimN",
+    "eOnePt"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "16",
+   "found": true,
+   "entries": [
+    "hOneSimExact",
+    "hOneSimN",
+    "eOnePt"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "100.0",
+   "found": true,
+   "entries": [
+    "hOneSimP"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "90",
+   "found": true,
+   "entries": [
+    "thrHone"
+   ],
+   "kind": "definition or charter threshold"
+  },
+  {
+   "number": "90",
+   "found": true,
+   "entries": [
+    "thrHone"
+   ],
+   "kind": "definition or charter threshold"
+  },
+  {
+   "number": "90",
+   "found": true,
+   "entries": [
+    "thrHone"
+   ],
+   "kind": "definition or charter threshold"
+  },
+  {
+   "number": "-1.2",
+   "found": true,
+   "entries": [
+    "hOneD"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "-4.1",
+   "found": true,
+   "entries": [
+    "hOneDLo"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "1.1",
+   "found": true,
+   "entries": [
+    "hOneDHi"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "28",
+   "found": true,
+   "entries": [
+    "hTwoPoint"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "570",
+   "found": true,
+   "entries": [
+    "hOneN",
+    "hTwoN"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "26.8",
+   "found": true,
+   "entries": [
+    "hTwoChFer"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "19.8",
+   "found": true,
+   "entries": [
+    "hTwoMfFer"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "7.0",
+   "found": true,
+   "entries": [
+    "hTwoD"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "2.1",
+   "found": true,
+   "entries": [
+    "hTwoDLo"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "11.9",
+   "found": true,
+   "entries": [
+    "hTwoDHi"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "9.43",
+   "found": true,
+   "entries": [
+    "hTwoChGp"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "10.68",
+   "found": true,
+   "entries": [
+    "hTwoMfGp"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "1e-3",
+   "found": true,
+   "entries": [
+    "thrBer"
+   ],
+   "kind": "definition or charter threshold"
+  },
+  {
+   "number": "1e-3",
+   "found": true,
+   "entries": [
+    "thrBer"
+   ],
+   "kind": "definition or charter threshold"
+  },
+  {
+   "number": "32",
+   "found": true,
+   "entries": [
+    "def_e1_tag_bits",
+    "gridCThreeTop"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "24.9",
+   "found": true,
+   "entries": [
+    "hThreeBobWone"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "97",
+   "found": true,
+   "entries": [
+    "hThreeCnnWone"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "100",
+   "found": true,
+   "entries": [
+    "def_stop_errors",
+    "hThreeCnnWtwo",
+    "hThreeCnnWtwoHi",
+    "hThreeCnnWthree",
+    "hThreeCnnWthreeHi"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "250",
+   "found": true,
+   "entries": [
+    "hThreeNone"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "0.0",
+   "found": true,
+   "entries": [
+    "hThreePfaCnnWone"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "0.1",
+   "found": true,
+   "entries": [
+    "def_charter_version",
+    "hThreePfaCnnWthree",
+    "rqFourGapWtwoBn"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "0.8",
+   "found": true,
+   "entries": [
+    "hThreeEwWone",
+    "dFiveDNofLo"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "1e-3",
+   "found": true,
+   "entries": [
+    "thrBer"
+   ],
+   "kind": "definition or charter threshold"
+  },
+  {
+   "number": "0.10",
+   "found": true,
+   "entries": [
+    "thrPfour"
+   ],
+   "kind": "definition or charter threshold"
+  },
+  {
+   "number": "0.10",
+   "found": true,
+   "entries": [
+    "thrPfour"
+   ],
+   "kind": "definition or charter threshold"
+  },
+  {
+   "number": "70",
+   "found": true,
+   "entries": [
+    "hThreeMfskCnnEight"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "1e-3",
+   "found": true,
+   "entries": [
+    "thrBer"
+   ],
+   "kind": "definition or charter threshold"
+  },
+  {
+   "number": "10.0",
+   "found": true,
+   "entries": [
+    "rqFourMeasWthreeTone",
+    "rqFourRoomWoneBn"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "9.5",
+   "found": true,
+   "entries": [
+    "rqFourTheoWthreeTone"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "0.5",
+   "found": true,
+   "entries": [
+    "rqFourGapWthreeTone"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "14.1",
+   "found": true,
+   "entries": [
+    "rqFourMeasWthreeBn"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "14.2",
+   "found": true,
+   "entries": [
+    "rqFourTheoWthreeBn"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "-0.1",
+   "found": true,
+   "entries": [
+    "rqFourGapWthreeBn"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "13.0",
+   "found": true,
+   "entries": [
+    "rqFourMeasWoneBn",
+    "rqFourTheoWoneBn"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "13.0",
+   "found": true,
+   "entries": [
+    "rqFourMeasWoneBn",
+    "rqFourTheoWoneBn"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "-0.0",
+   "found": true,
+   "entries": [
+    "rqFourGapWoneBn"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "9.9",
+   "found": true,
+   "entries": [
+    "rqFourMeasWtwoBn"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "9.8",
+   "found": true,
+   "entries": [
+    "rqFourTheoWtwoBn"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "0.1",
+   "found": true,
+   "entries": [
+    "def_charter_version",
+    "hThreePfaCnnWthree",
+    "rqFourGapWtwoBn"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "5.5",
+   "found": true,
+   "entries": [
+    "rqFourRoomMfskBn",
+    "rqFiveGpWthreeALo"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "10.0",
+   "found": true,
+   "entries": [
+    "rqFourMeasWthreeTone",
+    "rqFourRoomWoneBn"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "8.4",
+   "found": true,
+   "entries": [
+    "rqFourRoomWtwoBn"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "11.3",
+   "found": true,
+   "entries": [
+    "rqFourRoomWthreeBn"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "-2.1",
+   "found": true,
+   "entries": [
+    "rqFourRoomMfskSw"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "9.2",
+   "found": true,
+   "entries": [
+    "rqFourRoomWoneSw",
+    "rqFiveGpWthreeBHi"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "6.0",
+   "found": true,
+   "entries": [
+    "rqFourRoomWtwoSw",
+    "rqFiveGpWthreeA"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "10.4",
+   "found": true,
+   "entries": [
+    "rqFourRoomWthreeSw"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "10",
+   "found": true,
+   "entries": [
+    "def_spot_checks",
+    "def_watermark_band_khz",
+    "gridCFourJsr"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "100",
+   "found": true,
+   "entries": [
+    "def_stop_errors",
+    "hThreeCnnWtwo",
+    "hThreeCnnWtwoHi",
+    "hThreeCnnWthree",
+    "hThreeCnnWthreeHi"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "88",
+   "found": true,
+   "entries": [
+    "rqFourFerMfsk"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "43",
+   "found": true,
+   "entries": [
+    "rqFourFerWthree"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "-55.5",
+   "found": true,
+   "entries": [
+    "rqFourDLo"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "-32.5",
+   "found": true,
+   "entries": [
+    "rqFourDHi"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "17.7",
+   "found": true,
+   "entries": [
+    "rqFourRoomWoneTone"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "9.4",
+   "found": true,
+   "entries": [
+    "rqFourRoomWtwoTone",
+    "dFiveWtwoNofHi"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "4.4",
+   "found": true,
+   "entries": [
+    "rqFourRoomWthreeTone"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "6.9",
+   "found": true,
+   "entries": [
+    "rqFourRoomMfskTone",
+    "rqFiveGpWoneA"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "3",
+   "found": true,
+   "entries": [
+    "thrHfour"
+   ],
+   "kind": "definition or charter threshold"
+  },
+  {
+   "number": "18.0",
+   "found": true,
+   "entries": [
+    "rqFourPg"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "17.7",
+   "found": true,
+   "entries": [
+    "rqFourRoomWoneTone"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "4.4",
+   "found": true,
+   "entries": [
+    "rqFourRoomWthreeTone"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "480",
+   "found": true,
+   "entries": [
+    "rqFiveFrames"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "24.2",
+   "found": true,
+   "entries": [
+    "rqFiveGpJA"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "21.9",
+   "found": true,
+   "entries": [
+    "rqFiveGpJALo"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "26.5",
+   "found": true,
+   "entries": [
+    "rqFiveGpJAHi"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "42.4",
+   "found": true,
+   "entries": [
+    "rqFiveGpJB"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "40.6",
+   "found": true,
+   "entries": [
+    "rqFiveGpJBLo"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "44.0",
+   "found": true,
+   "entries": [
+    "rqFiveGpJBHi",
+    "rqFiveFerWthreeA"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "6.9",
+   "found": true,
+   "entries": [
+    "rqFourRoomMfskTone",
+    "rqFiveGpWoneA"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "6.4",
+   "found": true,
+   "entries": [
+    "rqFiveGpWoneALo",
+    "dFiveWtwoNof"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "7.3",
+   "found": true,
+   "entries": [
+    "rqFiveGpWoneAHi"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "9.0",
+   "found": true,
+   "entries": [
+    "rqFiveGpWoneB"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "7.2",
+   "found": true,
+   "entries": [
+    "rqFiveGpWtwoA"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "6.6",
+   "found": true,
+   "entries": [
+    "rqFiveGpWtwoALo"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "7.8",
+   "found": true,
+   "entries": [
+    "rqFiveGpWtwoAHi"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "11.2",
+   "found": true,
+   "entries": [
+    "rqFourConeWthreeBn",
+    "rqFiveGpWtwoB"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "6.0",
+   "found": true,
+   "entries": [
+    "rqFourRoomWtwoSw",
+    "rqFiveGpWthreeA"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "5.5",
+   "found": true,
+   "entries": [
+    "rqFourRoomMfskBn",
+    "rqFiveGpWthreeALo"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "6.5",
+   "found": true,
+   "entries": [
+    "rqFiveGpWthreeAHi"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "3.4",
+   "found": true,
+   "entries": [
+    "rqFiveRatioMinA"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "4.0",
+   "found": true,
+   "entries": [
+    "hThreeEwWtwoHi",
+    "rqFiveRatioMaxA"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "3.8",
+   "found": true,
+   "entries": [
+    "rqFiveRatioMinB"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "4.8",
+   "found": true,
+   "entries": [
+    "rqFiveRatioMaxB"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "52.5",
+   "found": true,
+   "entries": [
+    "rqFiveFerJA"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "35.8",
+   "found": true,
+   "entries": [
+    "rqFiveFerWoneA"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "17",
+   "found": true,
+   "entries": [
+    "gridDFiveSeventeen"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "3.3",
+   "found": true,
+   "entries": [
+    "dFiveJNof"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "19.2",
+   "found": true,
+   "entries": [
+    "dFiveJNcs"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "4.3",
+   "found": true,
+   "entries": [
+    "dFiveJNofHi",
+    "dFiveWtwoNofLo"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "9.4",
+   "found": true,
+   "entries": [
+    "rqFourRoomWtwoTone",
+    "dFiveWtwoNofHi"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "97.2",
+   "found": true,
+   "entries": [
+    "dFiveWtwoNcs"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "3.1",
+   "found": true,
+   "entries": [
+    "dFiveDNof"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "0.8",
+   "found": true,
+   "entries": [
+    "hThreeEwWone",
+    "dFiveDNofLo"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "6.2",
+   "found": true,
+   "entries": [
+    "dFiveDNofHi"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "78.1",
+   "found": true,
+   "entries": [
+    "dFiveDNcs"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "75.1",
+   "found": true,
+   "entries": [
+    "dFiveDNcsLo"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "80.3",
+   "found": true,
+   "entries": [
+    "dFiveDNcsHi"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "13",
+   "found": true,
+   "entries": [
+    "rqFiveCellsWon"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "48",
+   "found": true,
+   "entries": [
+    "rqFiveCells"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "0.6",
+   "found": true,
+   "entries": [
+    "devSplit"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "1e-3",
+   "found": true,
+   "entries": [
+    "thrBer"
+   ],
+   "kind": "definition or charter threshold"
+  },
+  {
+   "number": "100",
+   "found": true,
+   "entries": [
+    "def_stop_errors",
+    "hThreeCnnWtwo",
+    "hThreeCnnWtwoHi",
+    "hThreeCnnWthree",
+    "hThreeCnnWthreeHi"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "1e6",
+   "found": true,
+   "entries": [
+    "def_stop_bits"
+   ],
+   "kind": "definition or charter threshold"
+  },
+  {
+   "number": "117",
+   "found": true,
+   "entries": [
+    "devStopLow"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "192",
+   "found": true,
+   "entries": [
+    "devStopPoints"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "100",
+   "found": true,
+   "entries": [
+    "def_stop_errors",
+    "hThreeCnnWtwo",
+    "hThreeCnnWtwoHi",
+    "hThreeCnnWthree",
+    "hThreeCnnWthreeHi"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "1e6",
+   "found": true,
+   "entries": [
+    "def_stop_bits"
+   ],
+   "kind": "definition or charter threshold"
+  },
+  {
+   "number": "5",
+   "found": true,
+   "entries": [
+    "devDirty"
+   ],
+   "kind": "derived"
+  },
+  {
+   "number": "10.40",
+   "found": true,
+   "entries": [
+    "def_d5_band_khz"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "14.56",
+   "found": true,
+   "entries": [
+    "def_d5_band_khz"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "9.44",
+   "found": true,
+   "entries": [
+    "def_janus_band_khz"
+   ],
+   "kind": "definition or charter threshold"
+  },
+  {
+   "number": "13.6",
+   "found": true,
+   "entries": [
+    "def_janus_band_khz",
+    "rqFiveFerJBLo",
+    "rqFiveFerWtwoBLo"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "10",
+   "found": true,
+   "entries": [
+    "def_spot_checks",
+    "def_watermark_band_khz",
+    "gridCFourJsr"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "18",
+   "found": true,
+   "entries": [
+    "def_watermark_band_khz"
+   ],
+   "kind": "definition or charter threshold"
+  },
+  {
+   "number": "4.4",
+   "found": true,
+   "entries": [
+    "rqFourRoomWthreeTone"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "6.9",
+   "found": true,
+   "entries": [
+    "rqFourRoomMfskTone",
+    "rqFiveGpWoneA"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "74.4",
+   "found": true,
+   "entries": [
+    "dFiveWtwoNcsTwenty"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "20",
+   "found": true,
+   "entries": [
+    "gridDFiveTwenty",
+    "rqFiveFramesPer"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "32",
+   "found": true,
+   "entries": [
+    "def_e1_tag_bits",
+    "gridCThreeTop"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "16",
+   "found": true,
+   "entries": [
+    "hOneSimExact",
+    "hOneSimN",
+    "eOnePt"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "66",
+   "found": true,
+   "entries": [
+    "eOneBudget"
+   ],
+   "kind": "json value"
+  },
+  {
+   "number": "90",
+   "found": true,
+   "entries": [
+    "thrHone"
+   ],
+   "kind": "definition or charter threshold"
+  },
+  {
+   "number": "10",
+   "found": true,
+   "entries": [
+    "def_spot_checks",
+    "def_watermark_band_khz",
+    "gridCFourJsr"
+   ],
+   "kind": "json value"
+  }
+ ]
+}

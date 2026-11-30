@@ -1,0 +1,7450 @@
+{
+ "awgn": {
+  "W1|tone": [
+   {
+    "modem": "W1",
+    "jammer": "tone",
+    "jsr_db": 0.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 0.0,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "tone",
+    "jsr_db": 2.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 0.0,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "tone",
+    "jsr_db": 4.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 0.0,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "tone",
+    "jsr_db": 6.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 0.0,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "tone",
+    "jsr_db": 8.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 0.0,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "tone",
+    "jsr_db": 10.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 0.0,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "tone",
+    "jsr_db": 12.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 0.0,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "tone",
+    "jsr_db": 14.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 0.0,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "tone",
+    "jsr_db": 16.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 0.0,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "tone",
+    "jsr_db": 18.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 0.0,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "tone",
+    "jsr_db": 20.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 0.0,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "tone",
+    "jsr_db": 22.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 0.0,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "tone",
+    "jsr_db": 24.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 0.0,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "tone",
+    "jsr_db": 26.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 0.0,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "tone",
+    "jsr_db": 28.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 0.0,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "tone",
+    "jsr_db": 30.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 0.0,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "tone",
+    "jsr_db": 32.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 0.0,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "tone",
+    "jsr_db": 34.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 0.0,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   }
+  ],
+  "W3|tone": [
+   {
+    "modem": "W3",
+    "jammer": "tone",
+    "jsr_db": 0.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 2.7945156304218213e-16,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W3",
+    "jammer": "tone",
+    "jsr_db": 2.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 2.6830693177854558e-11,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W3",
+    "jammer": "tone",
+    "jsr_db": 4.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 4.9538230518927844e-08,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W3",
+    "jammer": "tone",
+    "jsr_db": 6.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 6.944163643306848e-06,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W3",
+    "jammer": "tone",
+    "jsr_db": 8.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 0.0001836011297745939,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W3",
+    "jammer": "tone",
+    "jsr_db": 10.0,
+    "bits": 101000,
+    "errors": 101,
+    "erased_frames": 0,
+    "frames": 202,
+    "ber": 0.001,
+    "synced_bits": 101000,
+    "synced_errors": 101,
+    "ber_synced": 0.001,
+    "theory": 0.0016536078442810288,
+    "ci95": [
+     0.0008231312468269419,
+     0.0012148268816884395
+    ],
+    "ci95_synced": [
+     0.0008231312468269419,
+     0.0012148268816884395
+    ]
+   },
+   {
+    "modem": "W3",
+    "jammer": "tone",
+    "jsr_db": 12.0,
+    "bits": 1000,
+    "errors": 500,
+    "erased_frames": 1,
+    "frames": 2,
+    "ber": 0.5,
+    "synced_bits": 500,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 0.007413689459343351,
+    "ci95": [
+     0.4690690341793595,
+     0.5309309658206405
+    ],
+    "ci95_synced": [
+     0.0,
+     0.007624618530903363
+    ]
+   },
+   {
+    "modem": "W3",
+    "jammer": "tone",
+    "jsr_db": 14.0,
+    "bits": 500,
+    "errors": 500,
+    "erased_frames": 1,
+    "frames": 1,
+    "ber": 1.0,
+    "synced_bits": 0,
+    "synced_errors": 0,
+    "ber_synced": null,
+    "theory": 0.021073309074368746,
+    "ci95": [
+     0.9923753814690964,
+     0.9999999999999999
+    ],
+    "ci95_synced": null
+   },
+   {
+    "modem": "W3",
+    "jammer": "tone",
+    "jsr_db": 16.0,
+    "bits": 500,
+    "errors": 500,
+    "erased_frames": 1,
+    "frames": 1,
+    "ber": 1.0,
+    "synced_bits": 0,
+    "synced_errors": 0,
+    "ber_synced": null,
+    "theory": 0.044304835274853564,
+    "ci95": [
+     0.9923753814690964,
+     0.9999999999999999
+    ],
+    "ci95_synced": null
+   },
+   {
+    "modem": "W3",
+    "jammer": "tone",
+    "jsr_db": 18.0,
+    "bits": 500,
+    "errors": 500,
+    "erased_frames": 1,
+    "frames": 1,
+    "ber": 1.0,
+    "synced_bits": 0,
+    "synced_errors": 0,
+    "ber_synced": null,
+    "theory": 0.07603320554798843,
+    "ci95": [
+     0.9923753814690964,
+     0.9999999999999999
+    ],
+    "ci95_synced": null
+   },
+   {
+    "modem": "W3",
+    "jammer": "tone",
+    "jsr_db": 20.0,
+    "bits": 500,
+    "errors": 500,
+    "erased_frames": 1,
+    "frames": 1,
+    "ber": 1.0,
+    "synced_bits": 0,
+    "synced_errors": 0,
+    "ber_synced": null,
+    "theory": 0.11350880682960263,
+    "ci95": [
+     0.9923753814690964,
+     0.9999999999999999
+    ],
+    "ci95_synced": null
+   },
+   {
+    "modem": "W3",
+    "jammer": "tone",
+    "jsr_db": 22.0,
+    "bits": 500,
+    "errors": 500,
+    "erased_frames": 1,
+    "frames": 1,
+    "ber": 1.0,
+    "synced_bits": 0,
+    "synced_errors": 0,
+    "ber_synced": null,
+    "theory": 0.1536790853555332,
+    "ci95": [
+     0.9923753814690964,
+     0.9999999999999999
+    ],
+    "ci95_synced": null
+   },
+   {
+    "modem": "W3",
+    "jammer": "tone",
+    "jsr_db": 24.0,
+    "bits": 500,
+    "errors": 500,
+    "erased_frames": 1,
+    "frames": 1,
+    "ber": 1.0,
+    "synced_bits": 0,
+    "synced_errors": 0,
+    "ber_synced": null,
+    "theory": 0.1939954864087674,
+    "ci95": [
+     0.9923753814690964,
+     0.9999999999999999
+    ],
+    "ci95_synced": null
+   },
+   {
+    "modem": "W3",
+    "jammer": "tone",
+    "jsr_db": 26.0,
+    "bits": 500,
+    "errors": 500,
+    "erased_frames": 1,
+    "frames": 1,
+    "ber": 1.0,
+    "synced_bits": 0,
+    "synced_errors": 0,
+    "ber_synced": null,
+    "theory": 0.232659214221815,
+    "ci95": [
+     0.9923753814690964,
+     0.9999999999999999
+    ],
+    "ci95_synced": null
+   },
+   {
+    "modem": "W3",
+    "jammer": "tone",
+    "jsr_db": 28.0,
+    "bits": 500,
+    "errors": 500,
+    "erased_frames": 1,
+    "frames": 1,
+    "ber": 1.0,
+    "synced_bits": 0,
+    "synced_errors": 0,
+    "ber_synced": null,
+    "theory": 0.2685644766720449,
+    "ci95": [
+     0.9923753814690964,
+     0.9999999999999999
+    ],
+    "ci95_synced": null
+   },
+   {
+    "modem": "W3",
+    "jammer": "tone",
+    "jsr_db": 30.0,
+    "bits": 500,
+    "errors": 500,
+    "erased_frames": 1,
+    "frames": 1,
+    "ber": 1.0,
+    "synced_bits": 0,
+    "synced_errors": 0,
+    "ber_synced": null,
+    "theory": 0.3011396271944832,
+    "ci95": [
+     0.9923753814690964,
+     0.9999999999999999
+    ],
+    "ci95_synced": null
+   },
+   {
+    "modem": "W3",
+    "jammer": "tone",
+    "jsr_db": 32.0,
+    "bits": 500,
+    "errors": 500,
+    "erased_frames": 1,
+    "frames": 1,
+    "ber": 1.0,
+    "synced_bits": 0,
+    "synced_errors": 0,
+    "ber_synced": null,
+    "theory": 0.3301850545180555,
+    "ci95": [
+     0.9923753814690964,
+     0.9999999999999999
+    ],
+    "ci95_synced": null
+   },
+   {
+    "modem": "W3",
+    "jammer": "tone",
+    "jsr_db": 34.0,
+    "bits": 500,
+    "errors": 500,
+    "erased_frames": 1,
+    "frames": 1,
+    "ber": 1.0,
+    "synced_bits": 0,
+    "synced_errors": 0,
+    "ber_synced": null,
+    "theory": 0.3557419735271688,
+    "ci95": [
+     0.9923753814690964,
+     0.9999999999999999
+    ],
+    "ci95_synced": null
+   }
+  ],
+  "W1|bandnoise": [
+   {
+    "modem": "W1",
+    "jammer": "bandnoise",
+    "jsr_db": 0.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 1.2623682451800104e-49,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "bandnoise",
+    "jsr_db": 2.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 5.188362279209701e-33,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "bandnoise",
+    "jsr_db": 4.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 9.008885323910243e-22,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "bandnoise",
+    "jsr_db": 6.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 2.3732297149913792e-14,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "bandnoise",
+    "jsr_db": 8.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 1.5705781476312732e-09,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "bandnoise",
+    "jsr_db": 10.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 1.972196492638408e-06,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "bandnoise",
+    "jsr_db": 12.0,
+    "bits": 200000,
+    "errors": 53,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.000265,
+    "synced_bits": 200000,
+    "synced_errors": 53,
+    "ber_synced": 0.000265,
+    "theory": 0.0001877301994549116,
+    "ci95": [
+     0.00020262088929170623,
+     0.00034657656172365465
+    ],
+    "ci95_synced": [
+     0.00020262088929170623,
+     0.00034657656172365465
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "bandnoise",
+    "jsr_db": 14.0,
+    "bits": 27500,
+    "errors": 101,
+    "erased_frames": 0,
+    "frames": 55,
+    "ber": 0.003672727272727273,
+    "synced_bits": 27500,
+    "synced_errors": 101,
+    "ber_synced": 0.003672727272727273,
+    "theory": 0.003399043024199772,
+    "ci95": [
+     0.0030237829592300587,
+     0.0044603206432281516
+    ],
+    "ci95_synced": [
+     0.0030237829592300587,
+     0.0044603206432281516
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "bandnoise",
+    "jsr_db": 16.0,
+    "bits": 5000,
+    "errors": 106,
+    "erased_frames": 0,
+    "frames": 10,
+    "ber": 0.0212,
+    "synced_bits": 5000,
+    "synced_errors": 106,
+    "ber_synced": 0.0212,
+    "theory": 0.021319383230397147,
+    "ci95": [
+     0.017559353655852664,
+     0.025575824723894615
+    ],
+    "ci95_synced": [
+     0.017559353655852664,
+     0.025575824723894615
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "bandnoise",
+    "jsr_db": 18.0,
+    "bits": 1500,
+    "errors": 107,
+    "erased_frames": 0,
+    "frames": 3,
+    "ber": 0.07133333333333333,
+    "synced_bits": 1500,
+    "synced_errors": 107,
+    "ber_synced": 0.07133333333333333,
+    "theory": 0.06814396496514258,
+    "ci95": [
+     0.059373745483259875,
+     0.08548300006760132
+    ],
+    "ci95_synced": [
+     0.059373745483259875,
+     0.08548300006760132
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "bandnoise",
+    "jsr_db": 20.0,
+    "bits": 500,
+    "errors": 500,
+    "erased_frames": 1,
+    "frames": 1,
+    "ber": 1.0,
+    "synced_bits": 0,
+    "synced_errors": 0,
+    "ber_synced": null,
+    "theory": 0.14205207284612503,
+    "ci95": [
+     0.9923753814690964,
+     0.9999999999999999
+    ],
+    "ci95_synced": null
+   },
+   {
+    "modem": "W1",
+    "jammer": "bandnoise",
+    "jsr_db": 22.0,
+    "bits": 500,
+    "errors": 500,
+    "erased_frames": 1,
+    "frames": 1,
+    "ber": 1.0,
+    "synced_bits": 0,
+    "synced_errors": 0,
+    "ber_synced": null,
+    "theory": 0.22593184370186975,
+    "ci95": [
+     0.9923753814690964,
+     0.9999999999999999
+    ],
+    "ci95_synced": null
+   },
+   {
+    "modem": "W1",
+    "jammer": "bandnoise",
+    "jsr_db": 24.0,
+    "bits": 500,
+    "errors": 500,
+    "erased_frames": 1,
+    "frames": 1,
+    "ber": 1.0,
+    "synced_bits": 0,
+    "synced_errors": 0,
+    "ber_synced": null,
+    "theory": 0.3028520962105289,
+    "ci95": [
+     0.9923753814690964,
+     0.9999999999999999
+    ],
+    "ci95_synced": null
+   },
+   {
+    "modem": "W1",
+    "jammer": "bandnoise",
+    "jsr_db": 26.0,
+    "bits": 500,
+    "errors": 247,
+    "erased_frames": 0,
+    "frames": 1,
+    "ber": 0.494,
+    "synced_bits": 500,
+    "synced_errors": 247,
+    "ber_synced": 0.494,
+    "theory": 0.3643848346290696,
+    "ci95": [
+     0.4503893365060508,
+     0.5377021589163201
+    ],
+    "ci95_synced": [
+     0.4503893365060508,
+     0.5377021589163201
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "bandnoise",
+    "jsr_db": 28.0,
+    "bits": 500,
+    "errors": 255,
+    "erased_frames": 0,
+    "frames": 1,
+    "ber": 0.51,
+    "synced_bits": 500,
+    "synced_errors": 255,
+    "ber_synced": 0.51,
+    "theory": 0.40950594746799684,
+    "ci95": [
+     0.4662728891685752,
+     0.5535746184608068
+    ],
+    "ci95_synced": [
+     0.4662728891685752,
+     0.5535746184608068
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "bandnoise",
+    "jsr_db": 30.0,
+    "bits": 500,
+    "errors": 264,
+    "erased_frames": 0,
+    "frames": 1,
+    "ber": 0.528,
+    "synced_bits": 500,
+    "synced_errors": 264,
+    "ber_synced": 0.528,
+    "theory": 0.4408144208242308,
+    "ci95": [
+     0.4841949689615891,
+     0.5713780524006803
+    ],
+    "ci95_synced": [
+     0.4841949689615891,
+     0.5713780524006803
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "bandnoise",
+    "jsr_db": 32.0,
+    "bits": 500,
+    "errors": 246,
+    "erased_frames": 0,
+    "frames": 1,
+    "ber": 0.492,
+    "synced_bits": 500,
+    "synced_errors": 246,
+    "ber_synced": 0.492,
+    "theory": 0.4617916396227565,
+    "ci95": [
+     0.44840701227596835,
+     0.5357149816205261
+    ],
+    "ci95_synced": [
+     0.44840701227596835,
+     0.5357149816205261
+    ]
+   },
+   {
+    "modem": "W1",
+    "jammer": "bandnoise",
+    "jsr_db": 34.0,
+    "bits": 500,
+    "errors": 254,
+    "erased_frames": 0,
+    "frames": 1,
+    "ber": 0.508,
+    "synced_bits": 500,
+    "synced_errors": 254,
+    "ber_synced": 0.508,
+    "theory": 0.47553910149579903,
+    "ci95": [
+     0.4642850183794739,
+     0.5515929877240316
+    ],
+    "ci95_synced": [
+     0.4642850183794739,
+     0.5515929877240316
+    ]
+   }
+  ],
+  "W3|bandnoise": [
+   {
+    "modem": "W3",
+    "jammer": "bandnoise",
+    "jsr_db": 0.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 6.703100387162079e-51,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W3",
+    "jammer": "bandnoise",
+    "jsr_db": 2.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 3.3882967740051843e-34,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W3",
+    "jammer": "bandnoise",
+    "jsr_db": 4.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 7.279575146437028e-23,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W3",
+    "jammer": "bandnoise",
+    "jsr_db": 6.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 2.379771105826415e-15,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W3",
+    "jammer": "bandnoise",
+    "jsr_db": 8.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 1.9549431796504028e-10,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W3",
+    "jammer": "bandnoise",
+    "jsr_db": 10.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 3.0404465819303703e-07,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W3",
+    "jammer": "bandnoise",
+    "jsr_db": 12.0,
+    "bits": 200000,
+    "errors": 8,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 4e-05,
+    "synced_bits": 200000,
+    "synced_errors": 8,
+    "ber_synced": 4e-05,
+    "theory": 3.567485075070291e-05,
+    "ci95": [
+     2.0268885805217533e-05,
+     7.893720864412027e-05
+    ],
+    "ci95_synced": [
+     2.0268885805217533e-05,
+     7.893720864412027e-05
+    ]
+   },
+   {
+    "modem": "W3",
+    "jammer": "bandnoise",
+    "jsr_db": 14.0,
+    "bits": 115500,
+    "errors": 101,
+    "erased_frames": 0,
+    "frames": 231,
+    "ber": 0.0008744588744588745,
+    "synced_bits": 115500,
+    "synced_errors": 101,
+    "ber_synced": 0.0008744588744588745,
+    "theory": 0.0007902914473697742,
+    "ci95": [
+     0.0007197872014036222,
+     0.0010623318792140392
+    ],
+    "ci95_synced": [
+     0.0007197872014036222,
+     0.0010623318792140392
+    ]
+   },
+   {
+    "modem": "W3",
+    "jammer": "bandnoise",
+    "jsr_db": 16.0,
+    "bits": 4000,
+    "errors": 114,
+    "erased_frames": 0,
+    "frames": 8,
+    "ber": 0.0285,
+    "synced_bits": 4000,
+    "synced_errors": 114,
+    "ber_synced": 0.0285,
+    "theory": 0.006003000016891639,
+    "ci95": [
+     0.02377837617088588,
+     0.034126412070487104
+    ],
+    "ci95_synced": [
+     0.02377837617088588,
+     0.034126412070487104
+    ]
+   },
+   {
+    "modem": "W3",
+    "jammer": "bandnoise",
+    "jsr_db": 18.0,
+    "bits": 500,
+    "errors": 253,
+    "erased_frames": 0,
+    "frames": 1,
+    "ber": 0.506,
+    "synced_bits": 500,
+    "synced_errors": 253,
+    "ber_synced": 0.506,
+    "theory": 0.022940324575270624,
+    "ci95": [
+     0.46229784108368,
+     0.5496106634939493
+    ],
+    "ci95_synced": [
+     0.46229784108368,
+     0.5496106634939493
+    ]
+   },
+   {
+    "modem": "W3",
+    "jammer": "bandnoise",
+    "jsr_db": 20.0,
+    "bits": 500,
+    "errors": 267,
+    "erased_frames": 0,
+    "frames": 1,
+    "ber": 0.534,
+    "synced_bits": 500,
+    "synced_errors": 267,
+    "ber_synced": 0.534,
+    "theory": 0.056318447408138246,
+    "ci95": [
+     0.4901815185143591,
+     0.5773000074255396
+    ],
+    "ci95_synced": [
+     0.4901815185143591,
+     0.5773000074255396
+    ]
+   },
+   {
+    "modem": "W3",
+    "jammer": "bandnoise",
+    "jsr_db": 22.0,
+    "bits": 500,
+    "errors": 266,
+    "erased_frames": 0,
+    "frames": 1,
+    "ber": 0.532,
+    "synced_bits": 500,
+    "synced_errors": 266,
+    "ber_synced": 0.532,
+    "theory": 0.10375244731633623,
+    "ci95": [
+     0.48818530469160204,
+     0.5753267197224201
+    ],
+    "ci95_synced": [
+     0.48818530469160204,
+     0.5753267197224201
+    ]
+   },
+   {
+    "modem": "W3",
+    "jammer": "bandnoise",
+    "jsr_db": 24.0,
+    "bits": 500,
+    "errors": 249,
+    "erased_frames": 0,
+    "frames": 1,
+    "ber": 0.498,
+    "synced_bits": 500,
+    "synced_errors": 249,
+    "ber_synced": 0.498,
+    "theory": 0.1583257656173305,
+    "ci95": [
+     0.45435606501666037,
+     0.5416744334574632
+    ],
+    "ci95_synced": [
+     0.45435606501666037,
+     0.5416744334574632
+    ]
+   },
+   {
+    "modem": "W3",
+    "jammer": "bandnoise",
+    "jsr_db": 26.0,
+    "bits": 500,
+    "errors": 259,
+    "erased_frames": 0,
+    "frames": 1,
+    "ber": 0.518,
+    "synced_bits": 500,
+    "synced_errors": 259,
+    "ber_synced": 0.518,
+    "theory": 0.2131659509041279,
+    "ci95": [
+     0.4742313107295171,
+     0.5614942030033705
+    ],
+    "ci95_synced": [
+     0.4742313107295171,
+     0.5614942030033705
+    ]
+   },
+   {
+    "modem": "W3",
+    "jammer": "bandnoise",
+    "jsr_db": 28.0,
+    "bits": 500,
+    "errors": 239,
+    "erased_frames": 0,
+    "frames": 1,
+    "ber": 0.478,
+    "synced_bits": 500,
+    "synced_errors": 239,
+    "ber_synced": 0.478,
+    "theory": 0.26372204415098455,
+    "ci95": [
+     0.43455017112738104,
+     0.5217853120879786
+    ],
+    "ci95_synced": [
+     0.43455017112738104,
+     0.5217853120879786
+    ]
+   },
+   {
+    "modem": "W3",
+    "jammer": "bandnoise",
+    "jsr_db": 30.0,
+    "bits": 500,
+    "errors": 252,
+    "erased_frames": 0,
+    "frames": 1,
+    "ber": 0.504,
+    "synced_bits": 500,
+    "synced_errors": 252,
+    "ber_synced": 0.504,
+    "theory": 0.3078462839805797,
+    "ci95": [
+     0.4603113571655595,
+     0.5476276458861933
+    ],
+    "ci95_synced": [
+     0.4603113571655595,
+     0.5476276458861933
+    ]
+   },
+   {
+    "modem": "W3",
+    "jammer": "bandnoise",
+    "jsr_db": 32.0,
+    "bits": 500,
+    "errors": 244,
+    "erased_frames": 0,
+    "frames": 1,
+    "ber": 0.488,
+    "synced_bits": 500,
+    "synced_errors": 244,
+    "ber_synced": 0.488,
+    "theory": 0.3450446948765399,
+    "ci95": [
+     0.4444444444444444,
+     0.5317385464002973
+    ],
+    "ci95_synced": [
+     0.4444444444444444,
+     0.5317385464002973
+    ]
+   },
+   {
+    "modem": "W3",
+    "jammer": "bandnoise",
+    "jsr_db": 34.0,
+    "bits": 500,
+    "errors": 249,
+    "erased_frames": 0,
+    "frames": 1,
+    "ber": 0.498,
+    "synced_bits": 500,
+    "synced_errors": 249,
+    "ber_synced": 0.498,
+    "theory": 0.3757241924793439,
+    "ci95": [
+     0.45435606501666037,
+     0.5416744334574632
+    ],
+    "ci95_synced": [
+     0.45435606501666037,
+     0.5416744334574632
+    ]
+   }
+  ],
+  "W2|bandnoise": [
+   {
+    "modem": "W2",
+    "jammer": "bandnoise",
+    "jsr_db": 0.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 2.7114037233117393e-24,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W2",
+    "jammer": "bandnoise",
+    "jsr_db": 2.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 2.5996943032826466e-16,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W2",
+    "jammer": "bandnoise",
+    "jsr_db": 4.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 6.28365975159546e-11,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W2",
+    "jammer": "bandnoise",
+    "jsr_db": 6.0,
+    "bits": 200000,
+    "errors": 0,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 0.0,
+    "synced_bits": 200000,
+    "synced_errors": 0,
+    "ber_synced": 0.0,
+    "theory": 2.2136137745160576e-07,
+    "ci95": [
+     0.0,
+     1.92076310598226e-05
+    ],
+    "ci95_synced": [
+     0.0,
+     1.92076310598226e-05
+    ]
+   },
+   {
+    "modem": "W2",
+    "jammer": "bandnoise",
+    "jsr_db": 8.0,
+    "bits": 200000,
+    "errors": 6,
+    "erased_frames": 0,
+    "frames": 400,
+    "ber": 3e-05,
+    "synced_bits": 200000,
+    "synced_errors": 6,
+    "ber_synced": 3e-05,
+    "theory": 4.427785196866087e-05,
+    "ci95": [
+     1.3749151616464284e-05,
+     6.545732698549472e-05
+    ],
+    "ci95_synced": [
+     1.3749151616464284e-05,
+     6.545732698549472e-05
+    ]
+   },
+   {
+    "modem": "W2",
+    "jammer": "bandnoise",
+    "jsr_db": 10.0,
+    "bits": 82500,
+    "errors": 100,
+    "erased_frames": 0,
+    "frames": 165,
+    "ber": 0.0012121212121212121,
+    "synced_bits": 82500,
+    "synced_errors": 100,
+    "ber_synced": 0.0012121212121212121,
+    "theory": 0.0013307655038744188,
+    "ci95": [
+     0.000996786692725199,
+     0.0014739055325929493
+    ],
+    "ci95_synced": [
+     0.000996786692725199,
+     0.0014739055325929493
+    ]
+   },
+   {
+    "modem": "W2",
+    "jammer": "bandnoise",
+    "jsr_db": 12.0,
+    "bits": 9000,
+    "errors": 107,
+    "erased_frames": 0,
+    "frames": 18,
+    "ber": 0.011888888888888888,
+    "synced_bits": 9000,
+    "synced_errors": 107,
+    "ber_synced": 0.011888888888888888,
+    "theory": 0.01167339535990375,
+    "ci95": [
+     0.009848680085217703,
+     0.014345614936587214
+    ],
+    "ci95_synced": [
+     0.009848680085217703,
+     0.014345614936587214
+    ]
+   },
+   {
+    "modem": "W2",
+    "jammer": "bandnoise",
+    "jsr_db": 14.0,
+    "bits": 2000,
+    "errors": 103,
+    "erased_frames": 0,
+    "frames": 4,
+    "ber": 0.0515,
+    "synced_bits": 2000,
+    "synced_errors": 103,
+    "ber_synced": 0.0515,
+    "theory": 0.04640104824975196,
+    "ci95": [
+     0.042644572015083454,
+     0.06207508247257665
+    ],
+    "ci95_synced": [
+     0.042644572015083454,
+     0.06207508247257665
+    ]
+   },
+   {
+    "modem": "W2",
+    "jammer": "bandnoise",
+    "jsr_db": 16.0,
+    "bits": 1000,
+    "errors": 103,
+    "erased_frames": 0,
+    "frames": 2,
+    "ber": 0.103,
+    "synced_bits": 1000,
+    "synced_errors": 103,
+    "ber_synced": 0.103,
+    "theory": 0.11127509627175661,
+    "ci95": [
+     0.08565451806760464,
+     0.12338403940998945
+    ],
+    "ci95_synced": [
+     0.08565451806760464,
+     0.12338403940998945
+    ]
+   },
+   {
+    "modem": "W2",
+    "jammer": "bandnoise",
+    "jsr_db": 18.0,
+    "bits": 1000,
+    "errors": 182,
+    "erased_frames": 0,
+    "frames": 2,
+    "ber": 0.182,
+    "synced_bits": 1000,
+    "synced_errors": 182,
+    "ber_synced": 0.182,
+    "theory": 0.19353866430897076,
+    "ci95": [
+     0.15931686315695637,
+     0.20711704434398803
+    ],
+    "ci95_synced": [
+     0.15931686315695637,
+     0.20711704434398803
+    ]
+   },
+   {
+    "modem": "W2",
+    "jammer": "bandnoise",
+    "jsr_db": 20.0,
+    "bits": 500,
+    "errors": 134,
+    "erased_frames": 0,
+    "frames": 1,
+    "ber": 0.268,
+    "synced_bits": 500,
+    "synced_errors": 134,
+    "ber_synced": 0.268,
+    "theory": 0.27460322440614765,
+    "ci95": [
+     0.23105333049086763,
+     0.30848449250747156
+    ],
+    "ci95_synced": [
+     0.23105333049086763,
+     0.30848449250747156
+    ]
+   },
+   {
+    "modem": "W2",
+    "jammer": "bandnoise",
+    "jsr_db": 22.0,
+    "bits": 500,
+    "errors": 500,
+    "erased_frames": 1,
+    "frames": 1,
+    "ber": 1.0,
+    "synced_bits": 0,
+    "synced_errors": 0,
+    "ber_synced": null,
+    "theory": 0.342516596010714,
+    "ci95": [
+     0.9923753814690964,
+     0.9999999999999999
+    ],
+    "ci95_synced": null
+   },
+   {
+    "modem": "W2",
+    "jammer": "bandnoise",
+    "jsr_db": 24.0,
+    "bits": 500,
+    "errors": 500,
+    "erased_frames": 1,
+    "frames": 1,
+    "ber": 1.0,
+    "synced_bits": 0,
+    "synced_errors": 0,
+    "ber_synced": null,
+    "theory": 0.39380578406119515,
+    "ci95": [
+     0.9923753814690964,
+     0.9999999999999999
+    ],
+    "ci95_synced": null
+   },
+   {
+    "modem": "W2",
+    "jammer": "bandnoise",
+    "jsr_db": 26.0,
+    "bits": 500,
+    "errors": 500,
+    "erased_frames": 1,
+    "frames": 1,
+    "ber": 1.0,
+    "synced_bits": 0,
+    "synced_errors": 0,
+    "ber_synced": null,
+    "theory": 0.43006670637947053,
+    "ci95": [
+     0.9923753814690964,
+     0.9999999999999999
+    ],
+    "ci95_synced": null
+   },
+   {
+    "modem": "W2",
+    "jammer": "bandnoise",
+    "jsr_db": 28.0,
+    "bits": 500,
+    "errors": 500,
+    "erased_frames": 1,
+    "frames": 1,
+    "ber": 1.0,
+    "synced_bits": 0,
+    "synced_errors": 0,
+    "ber_synced": null,
+    "theory": 0.4546521354260115,
+    "ci95": [
+     0.9923753814690964,
+     0.9999999999999999
+    ],
+    "ci95_synced": null
+   },
+   {
+    "modem": "W2",
+    "jammer": "bandnoise",
+    "jsr_db": 30.0,
+    "bits": 500,
+    "errors": 500,
+    "erased_frames": 1,
+    "frames": 1,
+    "ber": 1.0,
+    "synced_bits": 0,
+    "synced_errors": 0,
+    "ber_synced": null,
+    "theory": 0.47088565674985416,
+    "ci95": [
+     0.9923753814690964,
+     0.9999999999999999
+    ],
+    "ci95_synced": null
+   },
+   {
+    "modem": "W2",
+    "jammer": "bandnoise",
+    "jsr_db": 32.0,
+    "bits": 500,
+    "errors": 500,
+    "erased_frames": 1,
+    "frames": 1,
+    "ber": 1.0,
+    "synced_bits": 0,
+    "synced_errors": 0,
+    "ber_synced": null,
+    "theory": 0.48142647703440783,
+    "ci95": [
+     0.9923753814690964,
+     0.9999999999999999
+    ],
+    "ci95_synced": null
+   },
+   {
+    "modem": "W2",
+    "jammer": "bandnoise",
+    "jsr_db": 34.0,
+    "bits": 500,
+    "errors": 500,
+    "erased_frames": 1,
+    "frames": 1,
+    "ber": 1.0,
+    "synced_bits": 0,
+    "synced_errors": 0,
+    "ber_synced": null,
+    "theory": 0.4881988533653761,
+    "ci95": [
+     0.9923753814690964,
+     0.9999999999999999
+    ],
+    "ci95_synced": null
+   }
+  ]
+ },
+ "margins": {
+  "W1|tone": {
+   "measured_with_erasures": null,
+   "measured_synced": null,
+   "theory": null,
+   "c1_prediction": null,
+   "c1_prediction_band": null
+  },
+  "W3|tone": {
+   "measured_with_erasures": 10.0,
+   "measured_synced": 10.0,
+   "theory": 9.469129885851258,
+   "c1_prediction": null,
+   "c1_prediction_band": null
+  },
+  "W1|bandnoise": {
+   "measured_with_erasures": 13.010304813000637,
+   "measured_synced": 13.010304813000637,
+   "theory": 13.04277206954496,
+   "c1_prediction": 10.05926802808842,
+   "c1_prediction_band": 13.069567984728232
+  },
+  "W3|bandnoise": {
+   "measured_with_erasures": 14.077007996578109,
+   "measured_synced": 14.077007996578109,
+   "theory": 14.193461663739075,
+   "c1_prediction": 11.203882882131648,
+   "c1_prediction_band": 14.21418283877146
+  },
+  "W2|bandnoise": {
+   "measured_with_erasures": 9.895985107276584,
+   "measured_synced": 9.895985107276584,
+   "theory": 9.793129656364517,
+   "c1_prediction": 9.847375037389037,
+   "c1_prediction_band": 9.847375037389037
+  },
+  "rooms|MFSK|tone": {
+   "jsr_fer_50": 6.913722409308697
+  },
+  "rooms|MFSK|multitone": {
+   "jsr_fer_50": 9.411666972519566
+  },
+  "rooms|MFSK|bandnoise": {
+   "jsr_fer_50": 5.540274677077441
+  },
+  "rooms|MFSK|sweep_fast": {
+   "jsr_fer_50": -2.11110250442862
+  },
+  "rooms|MFSK|sweep_slow": {
+   "jsr_fer_50": 3.009946499840023
+  },
+  "rooms|MFSK|pulsed10": {
+   "jsr_fer_50": 5.158532183383558
+  },
+  "rooms|MFSK|pulsed50": {
+   "jsr_fer_50": 5.409173415617078
+  },
+  "rooms|MFSK|noisex": {
+   "jsr_fer_50": 22.69808233800962
+  },
+  "rooms|W1|tone": {
+   "jsr_fer_50": 17.731341005460944
+  },
+  "rooms|W1|multitone": {
+   "jsr_fer_50": 9.630762395779884
+  },
+  "rooms|W1|bandnoise": {
+   "jsr_fer_50": 10.0
+  },
+  "rooms|W1|sweep_fast": {
+   "jsr_fer_50": 9.240762871111485
+  },
+  "rooms|W1|sweep_slow": {
+   "jsr_fer_50": 7.790697408594582
+  },
+  "rooms|W1|pulsed10": {
+   "jsr_fer_50": 11.058819499501137
+  },
+  "rooms|W1|pulsed50": {
+   "jsr_fer_50": 10.271328017698732
+  },
+  "rooms|W1|noisex": {
+   "jsr_fer_50": null
+  },
+  "rooms|W2|tone": {
+   "jsr_fer_50": 9.404346143092273
+  },
+  "rooms|W2|multitone": {
+   "jsr_fer_50": 9.673958612406297
+  },
+  "rooms|W2|bandnoise": {
+   "jsr_fer_50": 8.402211384310046
+  },
+  "rooms|W2|sweep_fast": {
+   "jsr_fer_50": 6.0
+  },
+  "rooms|W2|sweep_slow": {
+   "jsr_fer_50": 8.504137322382167
+  },
+  "rooms|W2|pulsed10": {
+   "jsr_fer_50": 8.016059760533274
+  },
+  "rooms|W2|pulsed50": {
+   "jsr_fer_50": 8.424250988722997
+  },
+  "rooms|W2|noisex": {
+   "jsr_fer_50": null
+  },
+  "rooms|W3|tone": {
+   "jsr_fer_50": 4.403343598736182
+  },
+  "rooms|W3|multitone": {
+   "jsr_fer_50": 5.233442738331142
+  },
+  "rooms|W3|bandnoise": {
+   "jsr_fer_50": 11.275710316235946
+  },
+  "rooms|W3|sweep_fast": {
+   "jsr_fer_50": 10.417105474156983
+  },
+  "rooms|W3|sweep_slow": {
+   "jsr_fer_50": 8.780125307978501
+  },
+  "rooms|W3|pulsed10": {
+   "jsr_fer_50": 11.460092727479342
+  },
+  "rooms|W3|pulsed50": {
+   "jsr_fer_50": 10.402717705705667
+  },
+  "rooms|W3|noisex": {
+   "jsr_fer_50": null
+  }
+ },
+ "rooms": {
+  "MFSK": {
+   "tone": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.01,
+     "fer_ci95": [
+      0.0017673865655472645,
+      0.0544875247609346
+     ],
+     "ber": 0.01,
+     "ber_ci95": [
+      0.00786837296591341,
+      0.012701714602510399
+     ],
+     "erasures": 1
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.06,
+     "fer_ci95": [
+      0.02778574526665662,
+      0.12476968531222507
+     ],
+     "ber": 0.06,
+     "ber_ci95": [
+      0.05452231698866648,
+      0.06598959837889773
+     ],
+     "erasures": 6
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.07,
+     "fer_ci95": [
+      0.034318824364064096,
+      0.13749671006529757
+     ],
+     "ber": 0.07,
+     "ber_ci95": [
+      0.06409118982165009,
+      0.07640909110574225
+     ],
+     "erasures": 7
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.13,
+     "fer_ci95": [
+      0.07757093858414264,
+      0.20980521894809878
+     ],
+     "ber": 0.13,
+     "ber_ci95": [
+      0.12210110834213336,
+      0.13832936594422743
+     ],
+     "erasures": 13
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.44,
+     "fer_ci95": [
+      0.34671865400968327,
+      0.537720722887437
+     ],
+     "ber": 0.44,
+     "ber_ci95": [
+      0.42806253842632,
+      0.4520072682147114
+     ],
+     "erasures": 44
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.77,
+     "fer_ci95": [
+      0.6784543514317231,
+      0.841568452531236
+     ],
+     "ber": 0.77,
+     "ber_ci95": [
+      0.7596916968515091,
+      0.7799941732638493
+     ],
+     "erasures": 77
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    }
+   ],
+   "multitone": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.03,
+     "fer_ci95": [
+      0.010254338223414816,
+      0.08452078080402699
+     ],
+     "ber": 0.03,
+     "ber_ci95": [
+      0.026149956528795953,
+      0.03439686215928402
+     ],
+     "erasures": 3
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.03,
+     "fer_ci95": [
+      0.010254338223414816,
+      0.08452078080402699
+     ],
+     "ber": 0.03,
+     "ber_ci95": [
+      0.026149956528795953,
+      0.03439686215928402
+     ],
+     "erasures": 3
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.08,
+     "fer_ci95": [
+      0.04109296948581091,
+      0.14998266879403072
+     ],
+     "ber": 0.08,
+     "ber_ci95": [
+      0.07369646606129374,
+      0.08679218042592668
+     ],
+     "erasures": 8
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.12,
+     "fer_ci95": [
+      0.06999337365267776,
+      0.19812268002908368
+     ],
+     "ber": 0.12,
+     "ber_ci95": [
+      0.11238021836579598,
+      0.12806189036073676
+     ],
+     "erasures": 12
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.32,
+     "fer_ci95": [
+      0.2366901081545688,
+      0.4166280225367919
+     ],
+     "ber": 0.32,
+     "ber_ci95": [
+      0.30885332456922876,
+      0.3313560953538657
+     ],
+     "erasures": 32
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.54,
+     "fer_ci95": [
+      0.44264685393523856,
+      0.6343935614666815
+     ],
+     "ber": 0.54,
+     "ber_ci95": [
+      0.5279559038446318,
+      0.5519975583946806
+     ],
+     "erasures": 54
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 0.86,
+     "fer_ci95": [
+      0.7786263961619276,
+      0.914737342455351
+     ],
+     "ber": 0.86,
+     "ber_ci95": [
+      0.8514190099410759,
+      0.868162150212735
+     ],
+     "erasures": 86
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 0.99,
+     "fer_ci95": [
+      0.9455124752390653,
+      0.9982326134344526
+     ],
+     "ber": 0.99,
+     "ber_ci95": [
+      0.9872982853974895,
+      0.9921316270340866
+     ],
+     "erasures": 99
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    }
+   ],
+   "bandnoise": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.04,
+     "fer_ci95": [
+      0.015663050551848016,
+      0.09837217232607373
+     ],
+     "ber": 0.04,
+     "ber_ci95": [
+      0.03553370041893182,
+      0.04500148382897623
+     ],
+     "erasures": 4
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.06,
+     "fer_ci95": [
+      0.02778574526665662,
+      0.12476968531222507
+     ],
+     "ber": 0.06,
+     "ber_ci95": [
+      0.05452231698866648,
+      0.06598959837889773
+     ],
+     "erasures": 6
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.12,
+     "fer_ci95": [
+      0.06999337365267776,
+      0.19812268002908368
+     ],
+     "ber": 0.12,
+     "ber_ci95": [
+      0.11238021836579598,
+      0.12806189036073676
+     ],
+     "erasures": 12
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.24,
+     "fer_ci95": [
+      0.16691211265459965,
+      0.3323251872329213
+     ],
+     "ber": 0.24,
+     "ber_ci95": [
+      0.2298493561366404,
+      0.25045313930782925
+     ],
+     "erasures": 24
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.55,
+     "fer_ci95": [
+      0.45244427031643447,
+      0.6438562489359654
+     ],
+     "ber": 0.55,
+     "ber_ci95": [
+      0.5379718704740016,
+      0.5619699573251388
+     ],
+     "erasures": 55
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.88,
+     "fer_ci95": [
+      0.8018773199709163,
+      0.9300066263473222
+     ],
+     "ber": 0.88,
+     "ber_ci95": [
+      0.8719381096392632,
+      0.8876197816342041
+     ],
+     "erasures": 88
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 0.99,
+     "fer_ci95": [
+      0.9455124752390653,
+      0.9982326134344526
+     ],
+     "ber": 0.99,
+     "ber_ci95": [
+      0.9872982853974895,
+      0.9921316270340866
+     ],
+     "erasures": 99
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    }
+   ],
+   "sweep_fast": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.19,
+     "fer_ci95": [
+      0.1251465399270426,
+      0.27779024070807856
+     ],
+     "ber": 0.19,
+     "ber_ci95": [
+      0.18071674373166435,
+      0.19964392391366492
+     ],
+     "erasures": 19
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.25,
+     "fer_ci95": [
+      0.1754509400372426,
+      0.3430464637007583
+     ],
+     "ber": 0.25,
+     "ber_ci95": [
+      0.23970062190444574,
+      0.260590239099852
+     ],
+     "erasures": 25
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.51,
+     "fer_ci95": [
+      0.4134784047743415,
+      0.6057816990761385
+     ],
+     "ber": 0.51,
+     "ber_ci95": [
+      0.4979371365500897,
+      0.5220512290097383
+     ],
+     "erasures": 51
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.78,
+     "fer_ci95": [
+      0.6892946528499969,
+      0.849988254963442
+     ],
+     "ber": 0.78,
+     "ber_ci95": [
+      0.7698446192874879,
+      0.7898296163876986
+     ],
+     "erasures": 78
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.91,
+     "fer_ci95": [
+      0.8377362530335634,
+      0.9519280048361151
+     ],
+     "ber": 0.91,
+     "ber_ci95": [
+      0.9028549812799518,
+      0.9166680066729997
+     ],
+     "erasures": 91
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    }
+   ],
+   "sweep_slow": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.08,
+     "fer_ci95": [
+      0.04109296948581091,
+      0.14998266879403072
+     ],
+     "ber": 0.08,
+     "ber_ci95": [
+      0.07369646606129374,
+      0.08679218042592668
+     ],
+     "erasures": 8
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.06,
+     "fer_ci95": [
+      0.02778574526665662,
+      0.12476968531222507
+     ],
+     "ber": 0.06,
+     "ber_ci95": [
+      0.05452231698866648,
+      0.06598959837889773
+     ],
+     "erasures": 6
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.16,
+     "fer_ci95": [
+      0.10095202349473717,
+      0.24420444558894414
+     ],
+     "ber": 0.16,
+     "ber_ci95": [
+      0.1513534337795742,
+      0.16904213718627084
+     ],
+     "erasures": 16
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.46,
+     "fer_ci95": [
+      0.36560643853331865,
+      0.5573531460647615
+     ],
+     "ber": 0.46,
+     "ber_ci95": [
+      0.4480024416053194,
+      0.4720440961553682
+     ],
+     "erasures": 46
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.64,
+     "fer_ci95": [
+      0.542352199811621,
+      0.7272892540950986
+     ],
+     "ber": 0.64,
+     "ber_ci95": [
+      0.6283411937854788,
+      0.6514959240521143
+     ],
+     "erasures": 64
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.87,
+     "fer_ci95": [
+      0.7901947810519012,
+      0.9224290614158575
+     ],
+     "ber": 0.87,
+     "ber_ci95": [
+      0.8616706340557725,
+      0.8778988916578665
+     ],
+     "erasures": 87
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 0.99,
+     "fer_ci95": [
+      0.9455124752390653,
+      0.9982326134344526
+     ],
+     "ber": 0.99,
+     "ber_ci95": [
+      0.9872982853974895,
+      0.9921316270340866
+     ],
+     "erasures": 99
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    }
+   ],
+   "pulsed10": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.04,
+     "fer_ci95": [
+      0.015663050551848016,
+      0.09837217232607373
+     ],
+     "ber": 0.04,
+     "ber_ci95": [
+      0.03553370041893182,
+      0.04500148382897623
+     ],
+     "erasures": 4
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.07,
+     "fer_ci95": [
+      0.034318824364064096,
+      0.13749671006529757
+     ],
+     "ber": 0.07,
+     "ber_ci95": [
+      0.06409118982165009,
+      0.07640909110574225
+     ],
+     "erasures": 7
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.09,
+     "fer_ci95": [
+      0.04807199516388488,
+      0.16226374696643667
+     ],
+     "ber": 0.09,
+     "ber_ci95": [
+      0.08333199332700024,
+      0.09714501872004823
+     ],
+     "erasures": 9
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.21,
+     "fer_ci95": [
+      0.14165549531645788,
+      0.2998014930196232
+     ],
+     "ber": 0.21,
+     "ber_ci95": [
+      0.20034341868891026,
+      0.21999398007607518
+     ],
+     "erasures": 21
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.63,
+     "fer_ci95": [
+      0.5322034757513312,
+      0.7181778743049083
+     ],
+     "ber": 0.63,
+     "ber_ci95": [
+      0.6182794150323767,
+      0.6415693372453883
+     ],
+     "erasures": 63
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.77,
+     "fer_ci95": [
+      0.6784543514317231,
+      0.841568452531236
+     ],
+     "ber": 0.77,
+     "ber_ci95": [
+      0.7596916968515091,
+      0.7799941732638493
+     ],
+     "erasures": 77
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 0.85,
+     "fer_ci95": [
+      0.7671626666784216,
+      0.906940968088377
+     ],
+     "ber": 0.85,
+     "ber_ci95": [
+      0.8411818160444506,
+      0.8584109785495322
+     ],
+     "erasures": 85
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 0.93,
+     "fer_ci95": [
+      0.8625032899347025,
+      0.965681175635936
+     ],
+     "ber": 0.93,
+     "ber_ci95": [
+      0.9235909088942578,
+      0.9359088101783499
+     ],
+     "erasures": 93
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    }
+   ],
+   "pulsed50": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.03,
+     "fer_ci95": [
+      0.010254338223414816,
+      0.08452078080402699
+     ],
+     "ber": 0.03,
+     "ber_ci95": [
+      0.026149956528795953,
+      0.03439686215928402
+     ],
+     "erasures": 3
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.05,
+     "fer_ci95": [
+      0.02154336145631356,
+      0.11175196527208817
+     ],
+     "ber": 0.05,
+     "ber_ci95": [
+      0.04499866541340599,
+      0.055524884394330155
+     ],
+     "erasures": 5
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.08,
+     "fer_ci95": [
+      0.04109296948581091,
+      0.14998266879403072
+     ],
+     "ber": 0.08,
+     "ber_ci95": [
+      0.07369646606129374,
+      0.08679218042592668
+     ],
+     "erasures": 8
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.26,
+     "fer_ci95": [
+      0.18404578126986462,
+      0.35371172631861636
+     ],
+     "ber": 0.26,
+     "ber_ci95": [
+      0.24955931053014016,
+      0.2707199160339858
+     ],
+     "erasures": 26
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.56,
+     "fer_ci95": [
+      0.4622792771125631,
+      0.6532813459903167
+     ],
+     "ber": 0.56,
+     "ber_ci95": [
+      0.5479927317852886,
+      0.5719374615736801
+     ],
+     "erasures": 56
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.81,
+     "fer_ci95": [
+      0.7222097592919214,
+      0.8748534600729574
+     ],
+     "ber": 0.81,
+     "ber_ci95": [
+      0.8003560760863351,
+      0.8192832562683356
+     ],
+     "erasures": 81
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 0.91,
+     "fer_ci95": [
+      0.8377362530335634,
+      0.9519280048361151
+     ],
+     "ber": 0.91,
+     "ber_ci95": [
+      0.9028549812799518,
+      0.9166680066729997
+     ],
+     "erasures": 91
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 0.99,
+     "fer_ci95": [
+      0.9455124752390653,
+      0.9982326134344526
+     ],
+     "ber": 0.99,
+     "ber_ci95": [
+      0.9872982853974895,
+      0.9921316270340866
+     ],
+     "erasures": 99
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    }
+   ],
+   "noisex": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.03,
+     "fer_ci95": [
+      0.010254338223414816,
+      0.08452078080402699
+     ],
+     "ber": 0.03,
+     "ber_ci95": [
+      0.026149956528795953,
+      0.03439686215928402
+     ],
+     "erasures": 3
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.03,
+     "fer_ci95": [
+      0.010254338223414816,
+      0.08452078080402699
+     ],
+     "ber": 0.03,
+     "ber_ci95": [
+      0.026149956528795953,
+      0.03439686215928402
+     ],
+     "erasures": 3
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.04,
+     "fer_ci95": [
+      0.015663050551848016,
+      0.09837217232607373
+     ],
+     "ber": 0.04,
+     "ber_ci95": [
+      0.03553370041893182,
+      0.04500148382897623
+     ],
+     "erasures": 4
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.05,
+     "fer_ci95": [
+      0.02154336145631356,
+      0.11175196527208817
+     ],
+     "ber": 0.05,
+     "ber_ci95": [
+      0.04499866541340599,
+      0.055524884394330155
+     ],
+     "erasures": 5
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.08,
+     "fer_ci95": [
+      0.04109296948581091,
+      0.14998266879403072
+     ],
+     "ber": 0.08,
+     "ber_ci95": [
+      0.07369646606129374,
+      0.08679218042592668
+     ],
+     "erasures": 8
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.1,
+     "fer_ci95": [
+      0.05522854161313613,
+      0.1743673043676654
+     ],
+     "ber": 0.1,
+     "ber_ci95": [
+      0.09299327412731559,
+      0.10747210347956099
+     ],
+     "erasures": 10
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 0.31,
+     "fer_ci95": [
+      0.22779563206132378,
+      0.40626239477955695
+     ],
+     "ber": 0.31,
+     "ber_ci95": [
+      0.29895514489788755,
+      0.3212659094653787
+     ],
+     "erasures": 31
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 0.41,
+     "fer_ci95": [
+      0.31867157095664655,
+      0.5079874943890338
+     ],
+     "ber": 0.41,
+     "ber_ci95": [
+      0.39818975429950143,
+      0.4219149556620456
+     ],
+     "erasures": 41
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 0.47,
+     "fer_ci95": [
+      0.3751065198210374,
+      0.5671131686275227
+     ],
+     "ber": 0.47,
+     "ber_ci95": [
+      0.4579797086449895,
+      0.48205519467552604
+     ],
+     "erasures": 47
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 0.67,
+     "fer_ci95": [
+      0.5730516033971139,
+      0.7543701620610456
+     ],
+     "ber": 0.67,
+     "ber_ci95": [
+      0.658559656034166,
+      0.6812425584829116
+     ],
+     "erasures": 67
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 0.89,
+     "fer_ci95": [
+      0.8136853697209698,
+      0.9374586804477487
+     ],
+     "ber": 0.89,
+     "ber_ci95": [
+      0.8822231578632711,
+      0.8973230989700243
+     ],
+     "erasures": 89
+    }
+   ]
+  },
+  "W1": {
+   "tone": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.02,
+     "fer_ci95": [
+      0.005501852234968185,
+      0.07001316294199365
+     ],
+     "ber": 0.02,
+     "ber_ci95": [
+      0.016891053185653444,
+      0.023667399942598446
+     ],
+     "erasures": 2
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.03,
+     "fer_ci95": [
+      0.010254338223414816,
+      0.08452078080402699
+     ],
+     "ber": 0.03,
+     "ber_ci95": [
+      0.026149956528795953,
+      0.03439686215928402
+     ],
+     "erasures": 3
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.04,
+     "fer_ci95": [
+      0.015663050551848016,
+      0.09837217232607373
+     ],
+     "ber": 0.04,
+     "ber_ci95": [
+      0.03553370041893182,
+      0.04500148382897623
+     ],
+     "erasures": 4
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.05,
+     "fer_ci95": [
+      0.02154336145631356,
+      0.11175196527208817
+     ],
+     "ber": 0.05,
+     "ber_ci95": [
+      0.04499866541340599,
+      0.055524884394330155
+     ],
+     "erasures": 5
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.06,
+     "fer_ci95": [
+      0.02778574526665662,
+      0.12476968531222507
+     ],
+     "ber": 0.06,
+     "ber_ci95": [
+      0.05452231698866648,
+      0.06598959837889773
+     ],
+     "erasures": 6
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.15,
+     "fer_ci95": [
+      0.09305903191162297,
+      0.23283733332157835
+     ],
+     "ber": 0.15,
+     "ber_ci95": [
+      0.1415890214504677,
+      0.15881818395554925
+     ],
+     "erasures": 15
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 0.29,
+     "fer_ci95": [
+      0.21014706973984146,
+      0.38539074940007934
+     ],
+     "ber": 0.29,
+     "ber_ci95": [
+      0.27917723197234173,
+      0.30106709127126835
+     ],
+     "erasures": 29
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 0.52,
+     "fer_ci95": [
+      0.4231640509017654,
+      0.6153561567991945
+     ],
+     "ber": 0.52,
+     "ber_ci95": [
+      0.5079385544116942,
+      0.5320381767079619
+     ],
+     "erasures": 52
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 0.6,
+     "fer_ci95": [
+      0.5020007846184025,
+      0.6906002538863971
+     ],
+     "ber": 0.6,
+     "ber_ci95": [
+      0.5881258781518236,
+      0.6117577774464572
+     ],
+     "erasures": 60
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 0.95,
+     "fer_ci95": [
+      0.8882480347279118,
+      0.9784566385436864
+     ],
+     "ber": 0.95,
+     "ber_ci95": [
+      0.9444751156056698,
+      0.9550013345865939
+     ],
+     "erasures": 95
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    }
+   ],
+   "multitone": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.04,
+     "fer_ci95": [
+      0.015663050551848016,
+      0.09837217232607373
+     ],
+     "ber": 0.04,
+     "ber_ci95": [
+      0.03553370041893182,
+      0.04500148382897623
+     ],
+     "erasures": 4
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.06,
+     "fer_ci95": [
+      0.02778574526665662,
+      0.12476968531222507
+     ],
+     "ber": 0.06,
+     "ber_ci95": [
+      0.05452231698866648,
+      0.06598959837889773
+     ],
+     "erasures": 6
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.13,
+     "fer_ci95": [
+      0.07757093858414264,
+      0.20980521894809878
+     ],
+     "ber": 0.13,
+     "ber_ci95": [
+      0.12210110834213336,
+      0.13832936594422743
+     ],
+     "erasures": 13
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.21,
+     "fer_ci95": [
+      0.14165549531645788,
+      0.2998014930196232
+     ],
+     "ber": 0.21,
+     "ber_ci95": [
+      0.20034341868891026,
+      0.21999398007607518
+     ],
+     "erasures": 21
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.34,
+     "fer_ci95": [
+      0.25461379497543,
+      0.43722454341689065
+     ],
+     "ber": 0.34,
+     "ber_ci95": [
+      0.3286673553348155,
+      0.3515187957079351
+     ],
+     "erasures": 34
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.52,
+     "fer_ci95": [
+      0.4231640509017654,
+      0.6153561567991945
+     ],
+     "ber": 0.52,
+     "ber_ci95": [
+      0.5079385544116942,
+      0.5320381767079619
+     ],
+     "erasures": 52
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 0.72,
+     "fer_ci95": [
+      0.6251178763865427,
+      0.7986044083240164
+     ],
+     "ber": 0.72,
+     "ber_ci95": [
+      0.7090418994821133,
+      0.7307021428341045
+     ],
+     "erasures": 72
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 0.92,
+     "fer_ci95": [
+      0.8500173312059693,
+      0.9589070305141891
+     ],
+     "ber": 0.92,
+     "ber_ci95": [
+      0.9132078195740734,
+      0.9263035339387062
+     ],
+     "erasures": 92
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    }
+   ],
+   "bandnoise": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.04,
+     "fer_ci95": [
+      0.015663050551848016,
+      0.09837217232607373
+     ],
+     "ber": 0.04,
+     "ber_ci95": [
+      0.03553370041893182,
+      0.04500148382897623
+     ],
+     "erasures": 4
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.04,
+     "fer_ci95": [
+      0.015663050551848016,
+      0.09837217232607373
+     ],
+     "ber": 0.04,
+     "ber_ci95": [
+      0.03553370041893182,
+      0.04500148382897623
+     ],
+     "erasures": 4
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.12,
+     "fer_ci95": [
+      0.06999337365267776,
+      0.19812268002908368
+     ],
+     "ber": 0.12,
+     "ber_ci95": [
+      0.11238021836579598,
+      0.12806189036073676
+     ],
+     "erasures": 12
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.26,
+     "fer_ci95": [
+      0.18404578126986462,
+      0.35371172631861636
+     ],
+     "ber": 0.26,
+     "ber_ci95": [
+      0.24955931053014016,
+      0.2707199160339858
+     ],
+     "erasures": 26
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.29,
+     "fer_ci95": [
+      0.21014706973984146,
+      0.38539074940007934
+     ],
+     "ber": 0.29,
+     "ber_ci95": [
+      0.27917723197234173,
+      0.30106709127126835
+     ],
+     "erasures": 29
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.5,
+     "fer_ci95": [
+      0.40382982859014716,
+      0.5961701714098528
+     ],
+     "ber": 0.5,
+     "ber_ci95": [
+      0.48794054304087736,
+      0.5120594569591226
+     ],
+     "erasures": 50
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 0.66,
+     "fer_ci95": [
+      0.5627754565831095,
+      0.74538620502457
+     ],
+     "ber": 0.66,
+     "ber_ci95": [
+      0.6484812042920649,
+      0.6713326446651844
+     ],
+     "erasures": 66
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    }
+   ],
+   "sweep_fast": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.05,
+     "fer_ci95": [
+      0.02154336145631356,
+      0.11175196527208817
+     ],
+     "ber": 0.05,
+     "ber_ci95": [
+      0.04499866541340599,
+      0.055524884394330155
+     ],
+     "erasures": 5
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.07,
+     "fer_ci95": [
+      0.034318824364064096,
+      0.13749671006529757
+     ],
+     "ber": 0.07,
+     "ber_ci95": [
+      0.06409118982165009,
+      0.07640909110574225
+     ],
+     "erasures": 7
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.13,
+     "fer_ci95": [
+      0.07757093858414264,
+      0.20980521894809878
+     ],
+     "ber": 0.13,
+     "ber_ci95": [
+      0.12210110834213336,
+      0.13832936594422743
+     ],
+     "erasures": 13
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.22,
+     "fer_ci95": [
+      0.15001174503655804,
+      0.3107053471500031
+     ],
+     "ber": 0.22,
+     "ber_ci95": [
+      0.21017038361230148,
+      0.2301553807125121
+     ],
+     "erasures": 22
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.36,
+     "fer_ci95": [
+      0.2727107459049014,
+      0.45764780018837914
+     ],
+     "ber": 0.36,
+     "ber_ci95": [
+      0.3485040759478855,
+      0.37165880621452113
+     ],
+     "erasures": 36
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.54,
+     "fer_ci95": [
+      0.44264685393523856,
+      0.6343935614666815
+     ],
+     "ber": 0.54,
+     "ber_ci95": [
+      0.5279559038446318,
+      0.5519975583946806
+     ],
+     "erasures": 54
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 0.78,
+     "fer_ci95": [
+      0.6892946528499969,
+      0.849988254963442
+     ],
+     "ber": 0.78,
+     "ber_ci95": [
+      0.7698446192874879,
+      0.7898296163876986
+     ],
+     "erasures": 78
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 0.97,
+     "fer_ci95": [
+      0.915479219195973,
+      0.9897456617765851
+     ],
+     "ber": 0.97,
+     "ber_ci95": [
+      0.9656031378407158,
+      0.973850043471204
+     ],
+     "erasures": 97
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    }
+   ],
+   "sweep_slow": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.02,
+     "fer_ci95": [
+      0.005501852234968185,
+      0.07001316294199365
+     ],
+     "ber": 0.02,
+     "ber_ci95": [
+      0.016891053185653444,
+      0.023667399942598446
+     ],
+     "erasures": 2
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.08,
+     "fer_ci95": [
+      0.04109296948581091,
+      0.14998266879403072
+     ],
+     "ber": 0.08,
+     "ber_ci95": [
+      0.07369646606129374,
+      0.08679218042592668
+     ],
+     "erasures": 8
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.12,
+     "fer_ci95": [
+      0.06999337365267776,
+      0.19812268002908368
+     ],
+     "ber": 0.12,
+     "ber_ci95": [
+      0.11238021836579598,
+      0.12806189036073676
+     ],
+     "erasures": 12
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.25,
+     "fer_ci95": [
+      0.1754509400372426,
+      0.3430464637007583
+     ],
+     "ber": 0.25,
+     "ber_ci95": [
+      0.23970062190444574,
+      0.260590239099852
+     ],
+     "erasures": 25
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.42,
+     "fer_ci95": [
+      0.327982249185113,
+      0.5179369200110473
+     ],
+     "ber": 0.42,
+     "ber_ci95": [
+      0.4081423516458334,
+      0.43195072387554184
+     ],
+     "erasures": 42
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.62,
+     "fer_ci95": [
+      0.5220957382071033,
+      0.7090255079986562
+     ],
+     "ber": 0.62,
+     "ber_ci95": [
+      0.60822299137932,
+      0.631637395338617
+     ],
+     "erasures": 62
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 0.91,
+     "fer_ci95": [
+      0.8377362530335634,
+      0.9519280048361151
+     ],
+     "ber": 0.91,
+     "ber_ci95": [
+      0.9028549812799518,
+      0.9166680066729997
+     ],
+     "erasures": 91
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    }
+   ],
+   "pulsed10": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.04,
+     "fer_ci95": [
+      0.015663050551848016,
+      0.09837217232607373
+     ],
+     "ber": 0.04,
+     "ber_ci95": [
+      0.03553370041893182,
+      0.04500148382897623
+     ],
+     "erasures": 4
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.07,
+     "fer_ci95": [
+      0.034318824364064096,
+      0.13749671006529757
+     ],
+     "ber": 0.07,
+     "ber_ci95": [
+      0.06409118982165009,
+      0.07640909110574225
+     ],
+     "erasures": 7
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.08,
+     "fer_ci95": [
+      0.04109296948581091,
+      0.14998266879403072
+     ],
+     "ber": 0.08,
+     "ber_ci95": [
+      0.07369646606129374,
+      0.08679218042592668
+     ],
+     "erasures": 8
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.18,
+     "fer_ci95": [
+      0.11700131654251038,
+      0.26667536024213084
+     ],
+     "ber": 0.18,
+     "ber_ci95": [
+      0.1709180972729753,
+      0.1894542048125259
+     ],
+     "erasures": 18
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.36,
+     "fer_ci95": [
+      0.2727107459049014,
+      0.45764780018837914
+     ],
+     "ber": 0.36,
+     "ber_ci95": [
+      0.3485040759478855,
+      0.37165880621452113
+     ],
+     "erasures": 36
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.45,
+     "fer_ci95": [
+      0.3561437510640346,
+      0.5475557296835656
+     ],
+     "ber": 0.45,
+     "ber_ci95": [
+      0.4380300426748612,
+      0.4620281295259983
+     ],
+     "erasures": 45
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 0.67,
+     "fer_ci95": [
+      0.5730516033971139,
+      0.7543701620610456
+     ],
+     "ber": 0.67,
+     "ber_ci95": [
+      0.658559656034166,
+      0.6812425584829116
+     ],
+     "erasures": 67
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 0.98,
+     "fer_ci95": [
+      0.9299868370580063,
+      0.9944981477650318
+     ],
+     "ber": 0.98,
+     "ber_ci95": [
+      0.9763326000574014,
+      0.9831089468143465
+     ],
+     "erasures": 98
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    }
+   ],
+   "pulsed50": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.04,
+     "fer_ci95": [
+      0.015663050551848016,
+      0.09837217232607373
+     ],
+     "ber": 0.04,
+     "ber_ci95": [
+      0.03553370041893182,
+      0.04500148382897623
+     ],
+     "erasures": 4
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.06,
+     "fer_ci95": [
+      0.02778574526665662,
+      0.12476968531222507
+     ],
+     "ber": 0.06,
+     "ber_ci95": [
+      0.05452231698866648,
+      0.06598959837889773
+     ],
+     "erasures": 6
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.13,
+     "fer_ci95": [
+      0.07757093858414264,
+      0.20980521894809878
+     ],
+     "ber": 0.13,
+     "ber_ci95": [
+      0.12210110834213336,
+      0.13832936594422743
+     ],
+     "erasures": 13
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.23,
+     "fer_ci95": [
+      0.15843154746876406,
+      0.32154564856827694
+     ],
+     "ber": 0.23,
+     "ber_ci95": [
+      0.22000582673615066,
+      0.240308303148491
+     ],
+     "erasures": 23
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.35,
+     "fer_ci95": [
+      0.2636410465347802,
+      0.4474573957080203
+     ],
+     "ber": 0.35,
+     "ber_ci95": [
+      0.33858293863576056,
+      0.361591577966818
+     ],
+     "erasures": 35
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.49,
+     "fer_ci95": [
+      0.3942183009238615,
+      0.5865215952256586
+     ],
+     "ber": 0.49,
+     "ber_ci95": [
+      0.47794877099026156,
+      0.5020628634499102
+     ],
+     "erasures": 49
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 0.66,
+     "fer_ci95": [
+      0.5627754565831095,
+      0.74538620502457
+     ],
+     "ber": 0.66,
+     "ber_ci95": [
+      0.6484812042920649,
+      0.6713326446651844
+     ],
+     "erasures": 66
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 0.98,
+     "fer_ci95": [
+      0.9299868370580063,
+      0.9944981477650318
+     ],
+     "ber": 0.98,
+     "ber_ci95": [
+      0.9763326000574014,
+      0.9831089468143465
+     ],
+     "erasures": 98
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    }
+   ],
+   "noisex": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.04,
+     "fer_ci95": [
+      0.015663050551848016,
+      0.09837217232607373
+     ],
+     "ber": 0.04,
+     "ber_ci95": [
+      0.03553370041893182,
+      0.04500148382897623
+     ],
+     "erasures": 4
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.05,
+     "fer_ci95": [
+      0.02154336145631356,
+      0.11175196527208817
+     ],
+     "ber": 0.05,
+     "ber_ci95": [
+      0.04499866541340599,
+      0.055524884394330155
+     ],
+     "erasures": 5
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.04,
+     "fer_ci95": [
+      0.015663050551848016,
+      0.09837217232607373
+     ],
+     "ber": 0.04,
+     "ber_ci95": [
+      0.03553370041893182,
+      0.04500148382897623
+     ],
+     "erasures": 4
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.04,
+     "fer_ci95": [
+      0.015663050551848016,
+      0.09837217232607373
+     ],
+     "ber": 0.04,
+     "ber_ci95": [
+      0.03553370041893182,
+      0.04500148382897623
+     ],
+     "erasures": 4
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.06,
+     "fer_ci95": [
+      0.02778574526665662,
+      0.12476968531222507
+     ],
+     "ber": 0.06,
+     "ber_ci95": [
+      0.05452231698866648,
+      0.06598959837889773
+     ],
+     "erasures": 6
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.03,
+     "fer_ci95": [
+      0.010254338223414816,
+      0.08452078080402699
+     ],
+     "ber": 0.03,
+     "ber_ci95": [
+      0.026149956528795953,
+      0.03439686215928402
+     ],
+     "erasures": 3
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 0.09,
+     "fer_ci95": [
+      0.04807199516388488,
+      0.16226374696643667
+     ],
+     "ber": 0.09,
+     "ber_ci95": [
+      0.08333199332700024,
+      0.09714501872004823
+     ],
+     "erasures": 9
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 0.1,
+     "fer_ci95": [
+      0.05522854161313613,
+      0.1743673043676654
+     ],
+     "ber": 0.1,
+     "ber_ci95": [
+      0.09299327412731559,
+      0.10747210347956099
+     ],
+     "erasures": 10
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 0.17,
+     "fer_ci95": [
+      0.10893476059773155,
+      0.25548181233642975
+     ],
+     "ber": 0.17,
+     "ber_ci95": [
+      0.16113007953990507,
+      0.1792538569857681
+     ],
+     "erasures": 17
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 0.24,
+     "fer_ci95": [
+      0.16691211265459965,
+      0.3323251872329213
+     ],
+     "ber": 0.24,
+     "ber_ci95": [
+      0.2298493561366404,
+      0.25045313930782925
+     ],
+     "erasures": 24
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 0.42,
+     "fer_ci95": [
+      0.327982249185113,
+      0.5179369200110473
+     ],
+     "ber": 0.42,
+     "ber_ci95": [
+      0.4081423516458334,
+      0.43195072387554184
+     ],
+     "erasures": 42
+    }
+   ]
+  },
+  "W2": {
+   "tone": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.06,
+     "fer_ci95": [
+      0.02778574526665662,
+      0.12476968531222507
+     ],
+     "ber": 0.06,
+     "ber_ci95": [
+      0.05452231698866648,
+      0.06598959837889773
+     ],
+     "erasures": 6
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.05,
+     "fer_ci95": [
+      0.02154336145631356,
+      0.11175196527208817
+     ],
+     "ber": 0.05,
+     "ber_ci95": [
+      0.04499866541340599,
+      0.055524884394330155
+     ],
+     "erasures": 5
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.07,
+     "fer_ci95": [
+      0.034318824364064096,
+      0.13749671006529757
+     ],
+     "ber": 0.07,
+     "ber_ci95": [
+      0.06409118982165009,
+      0.07640909110574225
+     ],
+     "erasures": 7
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.12,
+     "fer_ci95": [
+      0.06999337365267776,
+      0.19812268002908368
+     ],
+     "ber": 0.12,
+     "ber_ci95": [
+      0.11238021836579598,
+      0.12806189036073676
+     ],
+     "erasures": 12
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.29,
+     "fer_ci95": [
+      0.21014706973984146,
+      0.38539074940007934
+     ],
+     "ber": 0.29,
+     "ber_ci95": [
+      0.27917723197234173,
+      0.30106709127126835
+     ],
+     "erasures": 29
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.55,
+     "fer_ci95": [
+      0.45244427031643447,
+      0.6438562489359654
+     ],
+     "ber": 0.55,
+     "ber_ci95": [
+      0.5379718704740016,
+      0.5619699573251388
+     ],
+     "erasures": 55
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 0.72,
+     "fer_ci95": [
+      0.6251178763865427,
+      0.7986044083240164
+     ],
+     "ber": 0.72,
+     "ber_ci95": [
+      0.7090418994821133,
+      0.7307021428341045
+     ],
+     "erasures": 72
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 0.95,
+     "fer_ci95": [
+      0.8882480347279118,
+      0.9784566385436864
+     ],
+     "ber": 0.95,
+     "ber_ci95": [
+      0.9444751156056698,
+      0.9550013345865939
+     ],
+     "erasures": 95
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    }
+   ],
+   "multitone": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.06,
+     "fer_ci95": [
+      0.02778574526665662,
+      0.12476968531222507
+     ],
+     "ber": 0.06,
+     "ber_ci95": [
+      0.05452231698866648,
+      0.06598959837889773
+     ],
+     "erasures": 6
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.08,
+     "fer_ci95": [
+      0.04109296948581091,
+      0.14998266879403072
+     ],
+     "ber": 0.08,
+     "ber_ci95": [
+      0.07369646606129374,
+      0.08679218042592668
+     ],
+     "erasures": 8
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.14,
+     "fer_ci95": [
+      0.08526265754464905,
+      0.22137360383807236
+     ],
+     "ber": 0.14,
+     "ber_ci95": [
+      0.13183784978726487,
+      0.14858099005892406
+     ],
+     "erasures": 14
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.24,
+     "fer_ci95": [
+      0.16691211265459965,
+      0.3323251872329213
+     ],
+     "ber": 0.24,
+     "ber_ci95": [
+      0.2298493561366404,
+      0.25045313930782925
+     ],
+     "erasures": 24
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.4,
+     "fer_ci95": [
+      0.3093997461136028,
+      0.4979992153815976
+     ],
+     "ber": 0.4,
+     "ber_ci95": [
+      0.38824222255354274,
+      0.41187412184817634
+     ],
+     "erasures": 40
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.51,
+     "fer_ci95": [
+      0.4134784047743415,
+      0.6057816990761385
+     ],
+     "ber": 0.51,
+     "ber_ci95": [
+      0.4979371365500897,
+      0.5220512290097383
+     ],
+     "erasures": 51
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 0.68,
+     "fer_ci95": [
+      0.5833719774632081,
+      0.7633098918454312
+     ],
+     "ber": 0.68,
+     "ber_ci95": [
+      0.6686439046461344,
+      0.6911466754307712
+     ],
+     "erasures": 68
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 0.91,
+     "fer_ci95": [
+      0.8377362530335634,
+      0.9519280048361151
+     ],
+     "ber": 0.91,
+     "ber_ci95": [
+      0.9028549812799518,
+      0.9166680066729997
+     ],
+     "erasures": 91
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 0.99,
+     "fer_ci95": [
+      0.9455124752390653,
+      0.9982326134344526
+     ],
+     "ber": 0.99,
+     "ber_ci95": [
+      0.9872982853974895,
+      0.9921316270340866
+     ],
+     "erasures": 99
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    }
+   ],
+   "bandnoise": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.07,
+     "fer_ci95": [
+      0.034318824364064096,
+      0.13749671006529757
+     ],
+     "ber": 0.07,
+     "ber_ci95": [
+      0.06409118982165009,
+      0.07640909110574225
+     ],
+     "erasures": 7
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.06,
+     "fer_ci95": [
+      0.02778574526665662,
+      0.12476968531222507
+     ],
+     "ber": 0.06,
+     "ber_ci95": [
+      0.05452231698866648,
+      0.06598959837889773
+     ],
+     "erasures": 6
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.13,
+     "fer_ci95": [
+      0.07757093858414264,
+      0.20980521894809878
+     ],
+     "ber": 0.13,
+     "ber_ci95": [
+      0.12210110834213336,
+      0.13832936594422743
+     ],
+     "erasures": 13
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.28,
+     "fer_ci95": [
+      0.2013955916759837,
+      0.37488212361345724
+     ],
+     "ber": 0.28,
+     "ber_ci95": [
+      0.26929785716589544,
+      0.2909581005178867
+     ],
+     "erasures": 28
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.4,
+     "fer_ci95": [
+      0.3093997461136028,
+      0.4979992153815976
+     ],
+     "ber": 0.4,
+     "ber_ci95": [
+      0.38824222255354274,
+      0.41187412184817634
+     ],
+     "erasures": 40
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.58,
+     "fer_ci95": [
+      0.4820630799889527,
+      0.672017750814887
+     ],
+     "ber": 0.58,
+     "ber_ci95": [
+      0.5680492761244581,
+      0.5918576483541665
+     ],
+     "erasures": 58
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 0.81,
+     "fer_ci95": [
+      0.7222097592919214,
+      0.8748534600729574
+     ],
+     "ber": 0.81,
+     "ber_ci95": [
+      0.8003560760863351,
+      0.8192832562683356
+     ],
+     "erasures": 81
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    }
+   ],
+   "sweep_fast": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.06,
+     "fer_ci95": [
+      0.02778574526665662,
+      0.12476968531222507
+     ],
+     "ber": 0.06,
+     "ber_ci95": [
+      0.05452231698866648,
+      0.06598959837889773
+     ],
+     "erasures": 6
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.12,
+     "fer_ci95": [
+      0.06999337365267776,
+      0.19812268002908368
+     ],
+     "ber": 0.12,
+     "ber_ci95": [
+      0.11238021836579598,
+      0.12806189036073676
+     ],
+     "erasures": 12
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.18,
+     "fer_ci95": [
+      0.11700131654251038,
+      0.26667536024213084
+     ],
+     "ber": 0.18,
+     "ber_ci95": [
+      0.1709180972729753,
+      0.1894542048125259
+     ],
+     "erasures": 18
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.36,
+     "fer_ci95": [
+      0.2727107459049014,
+      0.45764780018837914
+     ],
+     "ber": 0.36,
+     "ber_ci95": [
+      0.3485040759478855,
+      0.37165880621452113
+     ],
+     "erasures": 36
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.5,
+     "fer_ci95": [
+      0.40382982859014716,
+      0.5961701714098528
+     ],
+     "ber": 0.5,
+     "ber_ci95": [
+      0.48794054304087736,
+      0.5120594569591226
+     ],
+     "erasures": 50
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.78,
+     "fer_ci95": [
+      0.6892946528499969,
+      0.849988254963442
+     ],
+     "ber": 0.78,
+     "ber_ci95": [
+      0.7698446192874879,
+      0.7898296163876986
+     ],
+     "erasures": 78
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    }
+   ],
+   "sweep_slow": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.07,
+     "fer_ci95": [
+      0.034318824364064096,
+      0.13749671006529757
+     ],
+     "ber": 0.07,
+     "ber_ci95": [
+      0.06409118982165009,
+      0.07640909110574225
+     ],
+     "erasures": 7
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.08,
+     "fer_ci95": [
+      0.04109296948581091,
+      0.14998266879403072
+     ],
+     "ber": 0.08,
+     "ber_ci95": [
+      0.07369646606129374,
+      0.08679218042592668
+     ],
+     "erasures": 8
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.18,
+     "fer_ci95": [
+      0.11700131654251038,
+      0.26667536024213084
+     ],
+     "ber": 0.18,
+     "ber_ci95": [
+      0.1709180972729753,
+      0.1894542048125259
+     ],
+     "erasures": 18
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.27,
+     "fer_ci95": [
+      0.1926946091766482,
+      0.3643230022623127
+     ],
+     "ber": 0.27,
+     "ber_ci95": [
+      0.2594251402508858,
+      0.2808424518730682
+     ],
+     "erasures": 27
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.39,
+     "fer_ci95": [
+      0.300167219319702,
+      0.48797163832501844
+     ],
+     "ber": 0.39,
+     "ber_ci95": [
+      0.3782998166709849,
+      0.4018281621709061
+     ],
+     "erasures": 39
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.58,
+     "fer_ci95": [
+      0.4820630799889527,
+      0.672017750814887
+     ],
+     "ber": 0.58,
+     "ber_ci95": [
+      0.5680492761244581,
+      0.5918576483541665
+     ],
+     "erasures": 58
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 0.79,
+     "fer_ci95": [
+      0.7001985069803768,
+      0.8583445046835422
+     ],
+     "ber": 0.79,
+     "ber_ci95": [
+      0.7800060199239248,
+      0.7996565813110897
+     ],
+     "erasures": 79
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    }
+   ],
+   "pulsed10": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.06,
+     "fer_ci95": [
+      0.02778574526665662,
+      0.12476968531222507
+     ],
+     "ber": 0.06,
+     "ber_ci95": [
+      0.05452231698866648,
+      0.06598959837889773
+     ],
+     "erasures": 6
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.09,
+     "fer_ci95": [
+      0.04807199516388488,
+      0.16226374696643667
+     ],
+     "ber": 0.09,
+     "ber_ci95": [
+      0.08333199332700024,
+      0.09714501872004823
+     ],
+     "erasures": 9
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.15,
+     "fer_ci95": [
+      0.09305903191162297,
+      0.23283733332157835
+     ],
+     "ber": 0.15,
+     "ber_ci95": [
+      0.1415890214504677,
+      0.15881818395554925
+     ],
+     "erasures": 15
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.32,
+     "fer_ci95": [
+      0.2366901081545688,
+      0.4166280225367919
+     ],
+     "ber": 0.32,
+     "ber_ci95": [
+      0.30885332456922876,
+      0.3313560953538657
+     ],
+     "erasures": 32
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.43,
+     "fer_ci95": [
+      0.3373313900052838,
+      0.5278478830413564
+     ],
+     "ber": 0.43,
+     "ber_ci95": [
+      0.4180999616673458,
+      0.4419814794138575
+     ],
+     "erasures": 43
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.58,
+     "fer_ci95": [
+      0.4820630799889527,
+      0.672017750814887
+     ],
+     "ber": 0.58,
+     "ber_ci95": [
+      0.5680492761244581,
+      0.5918576483541665
+     ],
+     "erasures": 58
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 0.78,
+     "fer_ci95": [
+      0.6892946528499969,
+      0.849988254963442
+     ],
+     "ber": 0.78,
+     "ber_ci95": [
+      0.7698446192874879,
+      0.7898296163876986
+     ],
+     "erasures": 78
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 0.96,
+     "fer_ci95": [
+      0.9016278276739262,
+      0.984336949448152
+     ],
+     "ber": 0.96,
+     "ber_ci95": [
+      0.9549985161710236,
+      0.9644662995810681
+     ],
+     "erasures": 96
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    }
+   ],
+   "pulsed50": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.07,
+     "fer_ci95": [
+      0.034318824364064096,
+      0.13749671006529757
+     ],
+     "ber": 0.07,
+     "ber_ci95": [
+      0.06409118982165009,
+      0.07640909110574225
+     ],
+     "erasures": 7
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.09,
+     "fer_ci95": [
+      0.04807199516388488,
+      0.16226374696643667
+     ],
+     "ber": 0.09,
+     "ber_ci95": [
+      0.08333199332700024,
+      0.09714501872004823
+     ],
+     "erasures": 9
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.15,
+     "fer_ci95": [
+      0.09305903191162297,
+      0.23283733332157835
+     ],
+     "ber": 0.15,
+     "ber_ci95": [
+      0.1415890214504677,
+      0.15881818395554925
+     ],
+     "erasures": 15
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.27,
+     "fer_ci95": [
+      0.1926946091766482,
+      0.3643230022623127
+     ],
+     "ber": 0.27,
+     "ber_ci95": [
+      0.2594251402508858,
+      0.2808424518730682
+     ],
+     "erasures": 27
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.42,
+     "fer_ci95": [
+      0.327982249185113,
+      0.5179369200110473
+     ],
+     "ber": 0.42,
+     "ber_ci95": [
+      0.4081423516458334,
+      0.43195072387554184
+     ],
+     "erasures": 42
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.56,
+     "fer_ci95": [
+      0.4622792771125631,
+      0.6532813459903167
+     ],
+     "ber": 0.56,
+     "ber_ci95": [
+      0.5479927317852886,
+      0.5719374615736801
+     ],
+     "erasures": 56
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 0.83,
+     "fer_ci95": [
+      0.7445181876635703,
+      0.8910652394022684
+     ],
+     "ber": 0.83,
+     "ber_ci95": [
+      0.8207461430142319,
+      0.8388699204600948
+     ],
+     "erasures": 83
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    }
+   ],
+   "noisex": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.05,
+     "fer_ci95": [
+      0.02154336145631356,
+      0.11175196527208817
+     ],
+     "ber": 0.05,
+     "ber_ci95": [
+      0.04499866541340599,
+      0.055524884394330155
+     ],
+     "erasures": 5
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.04,
+     "fer_ci95": [
+      0.015663050551848016,
+      0.09837217232607373
+     ],
+     "ber": 0.04,
+     "ber_ci95": [
+      0.03553370041893182,
+      0.04500148382897623
+     ],
+     "erasures": 4
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.05,
+     "fer_ci95": [
+      0.02154336145631356,
+      0.11175196527208817
+     ],
+     "ber": 0.05,
+     "ber_ci95": [
+      0.04499866541340599,
+      0.055524884394330155
+     ],
+     "erasures": 5
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.05,
+     "fer_ci95": [
+      0.02154336145631356,
+      0.11175196527208817
+     ],
+     "ber": 0.05,
+     "ber_ci95": [
+      0.04499866541340599,
+      0.055524884394330155
+     ],
+     "erasures": 5
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.06,
+     "fer_ci95": [
+      0.02778574526665662,
+      0.12476968531222507
+     ],
+     "ber": 0.06,
+     "ber_ci95": [
+      0.05452231698866648,
+      0.06598959837889773
+     ],
+     "erasures": 6
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.1,
+     "fer_ci95": [
+      0.05522854161313613,
+      0.1743673043676654
+     ],
+     "ber": 0.1,
+     "ber_ci95": [
+      0.09299327412731559,
+      0.10747210347956099
+     ],
+     "erasures": 10
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 0.11,
+     "fer_ci95": [
+      0.06254131955225126,
+      0.18631463027903022
+     ],
+     "ber": 0.11,
+     "ber_ci95": [
+      0.1026769010299757,
+      0.11777684213672895
+     ],
+     "erasures": 11
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 0.17,
+     "fer_ci95": [
+      0.10893476059773155,
+      0.25548181233642975
+     ],
+     "ber": 0.17,
+     "ber_ci95": [
+      0.16113007953990507,
+      0.1792538569857681
+     ],
+     "erasures": 17
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 0.26,
+     "fer_ci95": [
+      0.18404578126986462,
+      0.35371172631861636
+     ],
+     "ber": 0.26,
+     "ber_ci95": [
+      0.24955931053014016,
+      0.2707199160339858
+     ],
+     "erasures": 26
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 0.33,
+     "fer_ci95": [
+      0.24562983793895452,
+      0.4269483966028862
+     ],
+     "ber": 0.33,
+     "ber_ci95": [
+      0.3187574415170884,
+      0.3414403439658341
+     ],
+     "erasures": 33
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 0.45,
+     "fer_ci95": [
+      0.3561437510640346,
+      0.5475557296835656
+     ],
+     "ber": 0.45,
+     "ber_ci95": [
+      0.4380300426748612,
+      0.4620281295259983
+     ],
+     "erasures": 45
+    }
+   ]
+  },
+  "W3": {
+   "tone": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.03,
+     "fer_ci95": [
+      0.010254338223414816,
+      0.08452078080402699
+     ],
+     "ber": 0.03,
+     "ber_ci95": [
+      0.026149956528795953,
+      0.03439686215928402
+     ],
+     "erasures": 3
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.03,
+     "fer_ci95": [
+      0.010254338223414816,
+      0.08452078080402699
+     ],
+     "ber": 0.03,
+     "ber_ci95": [
+      0.026149956528795953,
+      0.03439686215928402
+     ],
+     "erasures": 3
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.15,
+     "fer_ci95": [
+      0.09305903191162297,
+      0.23283733332157835
+     ],
+     "ber": 0.15,
+     "ber_ci95": [
+      0.1415890214504677,
+      0.15881818395554925
+     ],
+     "erasures": 15
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.38,
+     "fer_ci95": [
+      0.2909744920013438,
+      0.47790426179289663
+     ],
+     "ber": 0.38,
+     "ber_ci95": [
+      0.368362604661383,
+      0.39177700862067993
+     ],
+     "erasures": 38
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.6,
+     "fer_ci95": [
+      0.5020007846184025,
+      0.6906002538863971
+     ],
+     "ber": 0.6,
+     "ber_ci95": [
+      0.5881258781518236,
+      0.6117577774464572
+     ],
+     "erasures": 60
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.87,
+     "fer_ci95": [
+      0.7901947810519012,
+      0.9224290614158575
+     ],
+     "ber": 0.87,
+     "ber_ci95": [
+      0.8616706340557725,
+      0.8778988916578665
+     ],
+     "erasures": 87
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    }
+   ],
+   "multitone": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.05,
+     "fer_ci95": [
+      0.02154336145631356,
+      0.11175196527208817
+     ],
+     "ber": 0.05,
+     "ber_ci95": [
+      0.04499866541340599,
+      0.055524884394330155
+     ],
+     "erasures": 5
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.08,
+     "fer_ci95": [
+      0.04109296948581091,
+      0.14998266879403072
+     ],
+     "ber": 0.08,
+     "ber_ci95": [
+      0.07369646606129374,
+      0.08679218042592668
+     ],
+     "erasures": 8
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.16,
+     "fer_ci95": [
+      0.10095202349473717,
+      0.24420444558894414
+     ],
+     "ber": 0.16,
+     "ber_ci95": [
+      0.1513534337795742,
+      0.16904213718627084
+     ],
+     "erasures": 16
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.31,
+     "fer_ci95": [
+      0.22779563206132378,
+      0.40626239477955695
+     ],
+     "ber": 0.31,
+     "ber_ci95": [
+      0.29895514489788755,
+      0.3212659094653787
+     ],
+     "erasures": 31
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.56,
+     "fer_ci95": [
+      0.4622792771125631,
+      0.6532813459903167
+     ],
+     "ber": 0.56,
+     "ber_ci95": [
+      0.5479927317852886,
+      0.5719374615736801
+     ],
+     "erasures": 56
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.72,
+     "fer_ci95": [
+      0.6251178763865427,
+      0.7986044083240164
+     ],
+     "ber": 0.72,
+     "ber_ci95": [
+      0.7090418994821133,
+      0.7307021428341045
+     ],
+     "erasures": 72
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    }
+   ],
+   "bandnoise": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.06,
+     "fer_ci95": [
+      0.02778574526665662,
+      0.12476968531222507
+     ],
+     "ber": 0.06,
+     "ber_ci95": [
+      0.05452231698866648,
+      0.06598959837889773
+     ],
+     "erasures": 6
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.05,
+     "fer_ci95": [
+      0.02154336145631356,
+      0.11175196527208817
+     ],
+     "ber": 0.05,
+     "ber_ci95": [
+      0.04499866541340599,
+      0.055524884394330155
+     ],
+     "erasures": 5
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.06,
+     "fer_ci95": [
+      0.02778574526665662,
+      0.12476968531222507
+     ],
+     "ber": 0.06,
+     "ber_ci95": [
+      0.05452231698866648,
+      0.06598959837889773
+     ],
+     "erasures": 6
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.14,
+     "fer_ci95": [
+      0.08526265754464905,
+      0.22137360383807236
+     ],
+     "ber": 0.14,
+     "ber_ci95": [
+      0.13183784978726487,
+      0.14858099005892406
+     ],
+     "erasures": 14
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.29,
+     "fer_ci95": [
+      0.21014706973984146,
+      0.38539074940007934
+     ],
+     "ber": 0.29,
+     "ber_ci95": [
+      0.27917723197234173,
+      0.30106709127126835
+     ],
+     "erasures": 29
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.43,
+     "fer_ci95": [
+      0.3373313900052838,
+      0.5278478830413564
+     ],
+     "ber": 0.43,
+     "ber_ci95": [
+      0.4180999616673458,
+      0.4419814794138575
+     ],
+     "erasures": 43
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 0.69,
+     "fer_ci95": [
+      0.5937376052204429,
+      0.7722043679386762
+     ],
+     "ber": 0.69,
+     "ber_ci95": [
+      0.6787340905346212,
+      0.7010448551021123
+     ],
+     "erasures": 69
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 0.99,
+     "fer_ci95": [
+      0.9455124752390653,
+      0.9982326134344526
+     ],
+     "ber": 0.99,
+     "ber_ci95": [
+      0.9872982853974895,
+      0.9921316270340866
+     ],
+     "erasures": 99
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    }
+   ],
+   "sweep_fast": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.04,
+     "fer_ci95": [
+      0.015663050551848016,
+      0.09837217232607373
+     ],
+     "ber": 0.04,
+     "ber_ci95": [
+      0.03553370041893182,
+      0.04500148382897623
+     ],
+     "erasures": 4
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.02,
+     "fer_ci95": [
+      0.005501852234968185,
+      0.07001316294199365
+     ],
+     "ber": 0.02,
+     "ber_ci95": [
+      0.016891053185653444,
+      0.023667399942598446
+     ],
+     "erasures": 2
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.08,
+     "fer_ci95": [
+      0.04109296948581091,
+      0.14998266879403072
+     ],
+     "ber": 0.08,
+     "ber_ci95": [
+      0.07369646606129374,
+      0.08679218042592668
+     ],
+     "erasures": 8
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.13,
+     "fer_ci95": [
+      0.07757093858414264,
+      0.20980521894809878
+     ],
+     "ber": 0.13,
+     "ber_ci95": [
+      0.12210110834213336,
+      0.13832936594422743
+     ],
+     "erasures": 13
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.31,
+     "fer_ci95": [
+      0.22779563206132378,
+      0.40626239477955695
+     ],
+     "ber": 0.31,
+     "ber_ci95": [
+      0.29895514489788755,
+      0.3212659094653787
+     ],
+     "erasures": 31
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.48,
+     "fer_ci95": [
+      0.38464384320080547,
+      0.5768359490982345
+     ],
+     "ber": 0.48,
+     "ber_ci95": [
+      0.467961823292038,
+      0.4920614455883057
+     ],
+     "erasures": 48
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 0.71,
+     "fer_ci95": [
+      0.6146092505999207,
+      0.7898529302601586
+     ],
+     "ber": 0.71,
+     "ber_ci95": [
+      0.6989329087287315,
+      0.7208227680276582
+     ],
+     "erasures": 71
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    }
+   ],
+   "sweep_slow": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.05,
+     "fer_ci95": [
+      0.02154336145631356,
+      0.11175196527208817
+     ],
+     "ber": 0.05,
+     "ber_ci95": [
+      0.04499866541340599,
+      0.055524884394330155
+     ],
+     "erasures": 5
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.07,
+     "fer_ci95": [
+      0.034318824364064096,
+      0.13749671006529757
+     ],
+     "ber": 0.07,
+     "ber_ci95": [
+      0.06409118982165009,
+      0.07640909110574225
+     ],
+     "erasures": 7
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.12,
+     "fer_ci95": [
+      0.06999337365267776,
+      0.19812268002908368
+     ],
+     "ber": 0.12,
+     "ber_ci95": [
+      0.11238021836579598,
+      0.12806189036073676
+     ],
+     "erasures": 12
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.24,
+     "fer_ci95": [
+      0.16691211265459965,
+      0.3323251872329213
+     ],
+     "ber": 0.24,
+     "ber_ci95": [
+      0.2298493561366404,
+      0.25045313930782925
+     ],
+     "erasures": 24
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.33,
+     "fer_ci95": [
+      0.24562983793895452,
+      0.4269483966028862
+     ],
+     "ber": 0.33,
+     "ber_ci95": [
+      0.3187574415170884,
+      0.3414403439658341
+     ],
+     "erasures": 33
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.6,
+     "fer_ci95": [
+      0.5020007846184025,
+      0.6906002538863971
+     ],
+     "ber": 0.6,
+     "ber_ci95": [
+      0.5881258781518236,
+      0.6117577774464572
+     ],
+     "erasures": 60
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 0.94,
+     "fer_ci95": [
+      0.8752303146877748,
+      0.9722142547333433
+     ],
+     "ber": 0.94,
+     "ber_ci95": [
+      0.9340104016211022,
+      0.9454776830113334
+     ],
+     "erasures": 94
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    }
+   ],
+   "pulsed10": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.05,
+     "fer_ci95": [
+      0.02154336145631356,
+      0.11175196527208817
+     ],
+     "ber": 0.05,
+     "ber_ci95": [
+      0.04499866541340599,
+      0.055524884394330155
+     ],
+     "erasures": 5
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.06,
+     "fer_ci95": [
+      0.02778574526665662,
+      0.12476968531222507
+     ],
+     "ber": 0.06,
+     "ber_ci95": [
+      0.05452231698866648,
+      0.06598959837889773
+     ],
+     "erasures": 6
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.13,
+     "fer_ci95": [
+      0.07757093858414264,
+      0.20980521894809878
+     ],
+     "ber": 0.13,
+     "ber_ci95": [
+      0.12210110834213336,
+      0.13832936594422743
+     ],
+     "erasures": 13
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.17,
+     "fer_ci95": [
+      0.10893476059773155,
+      0.25548181233642975
+     ],
+     "ber": 0.17,
+     "ber_ci95": [
+      0.16113007953990507,
+      0.1792538569857681
+     ],
+     "erasures": 17
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.27,
+     "fer_ci95": [
+      0.1926946091766482,
+      0.3643230022623127
+     ],
+     "ber": 0.27,
+     "ber_ci95": [
+      0.2594251402508858,
+      0.2808424518730682
+     ],
+     "erasures": 27
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.43,
+     "fer_ci95": [
+      0.3373313900052838,
+      0.5278478830413564
+     ],
+     "ber": 0.43,
+     "ber_ci95": [
+      0.4180999616673458,
+      0.4419814794138575
+     ],
+     "erasures": 43
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 0.65,
+     "fer_ci95": [
+      0.5525426042919797,
+      0.7363589534652197
+     ],
+     "ber": 0.65,
+     "ber_ci95": [
+      0.6384084220331818,
+      0.6614170613642394
+     ],
+     "erasures": 65
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 0.98,
+     "fer_ci95": [
+      0.9299868370580063,
+      0.9944981477650318
+     ],
+     "ber": 0.98,
+     "ber_ci95": [
+      0.9763326000574014,
+      0.9831089468143465
+     ],
+     "erasures": 98
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    }
+   ],
+   "pulsed50": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.05,
+     "fer_ci95": [
+      0.02154336145631356,
+      0.11175196527208817
+     ],
+     "ber": 0.05,
+     "ber_ci95": [
+      0.04499866541340599,
+      0.055524884394330155
+     ],
+     "erasures": 5
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.08,
+     "fer_ci95": [
+      0.04109296948581091,
+      0.14998266879403072
+     ],
+     "ber": 0.08,
+     "ber_ci95": [
+      0.07369646606129374,
+      0.08679218042592668
+     ],
+     "erasures": 8
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.09,
+     "fer_ci95": [
+      0.04807199516388488,
+      0.16226374696643667
+     ],
+     "ber": 0.09,
+     "ber_ci95": [
+      0.08333199332700024,
+      0.09714501872004823
+     ],
+     "erasures": 9
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.14,
+     "fer_ci95": [
+      0.08526265754464905,
+      0.22137360383807236
+     ],
+     "ber": 0.14,
+     "ber_ci95": [
+      0.13183784978726487,
+      0.14858099005892406
+     ],
+     "erasures": 14
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.29,
+     "fer_ci95": [
+      0.21014706973984146,
+      0.38539074940007934
+     ],
+     "ber": 0.29,
+     "ber_ci95": [
+      0.27917723197234173,
+      0.30106709127126835
+     ],
+     "erasures": 29
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.48,
+     "fer_ci95": [
+      0.38464384320080547,
+      0.5768359490982345
+     ],
+     "ber": 0.48,
+     "ber_ci95": [
+      0.467961823292038,
+      0.4920614455883057
+     ],
+     "erasures": 48
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 0.72,
+     "fer_ci95": [
+      0.6251178763865427,
+      0.7986044083240164
+     ],
+     "ber": 0.72,
+     "ber_ci95": [
+      0.7090418994821133,
+      0.7307021428341045
+     ],
+     "erasures": 72
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 1.0,
+     "fer_ci95": [
+      0.9630051925239981,
+      0.9999999999999999
+     ],
+     "ber": 1.0,
+     "ber_ci95": [
+      0.9994182779914043,
+      1.0
+     ],
+     "erasures": 100
+    }
+   ],
+   "noisex": [
+    {
+     "jsr_db": -10.0,
+     "n": 100,
+     "fer": 0.06,
+     "fer_ci95": [
+      0.02778574526665662,
+      0.12476968531222507
+     ],
+     "ber": 0.06,
+     "ber_ci95": [
+      0.05452231698866648,
+      0.06598959837889773
+     ],
+     "erasures": 6
+    },
+    {
+     "jsr_db": -6.0,
+     "n": 100,
+     "fer": 0.03,
+     "fer_ci95": [
+      0.010254338223414816,
+      0.08452078080402699
+     ],
+     "ber": 0.03,
+     "ber_ci95": [
+      0.026149956528795953,
+      0.03439686215928402
+     ],
+     "erasures": 3
+    },
+    {
+     "jsr_db": -2.0,
+     "n": 100,
+     "fer": 0.04,
+     "fer_ci95": [
+      0.015663050551848016,
+      0.09837217232607373
+     ],
+     "ber": 0.04,
+     "ber_ci95": [
+      0.03553370041893182,
+      0.04500148382897623
+     ],
+     "erasures": 4
+    },
+    {
+     "jsr_db": 2.0,
+     "n": 100,
+     "fer": 0.03,
+     "fer_ci95": [
+      0.010254338223414816,
+      0.08452078080402699
+     ],
+     "ber": 0.03,
+     "ber_ci95": [
+      0.026149956528795953,
+      0.03439686215928402
+     ],
+     "erasures": 3
+    },
+    {
+     "jsr_db": 6.0,
+     "n": 100,
+     "fer": 0.03,
+     "fer_ci95": [
+      0.010254338223414816,
+      0.08452078080402699
+     ],
+     "ber": 0.03,
+     "ber_ci95": [
+      0.026149956528795953,
+      0.03439686215928402
+     ],
+     "erasures": 3
+    },
+    {
+     "jsr_db": 10.0,
+     "n": 100,
+     "fer": 0.06,
+     "fer_ci95": [
+      0.02778574526665662,
+      0.12476968531222507
+     ],
+     "ber": 0.06,
+     "ber_ci95": [
+      0.05452231698866648,
+      0.06598959837889773
+     ],
+     "erasures": 6
+    },
+    {
+     "jsr_db": 14.0,
+     "n": 100,
+     "fer": 0.06,
+     "fer_ci95": [
+      0.02778574526665662,
+      0.12476968531222507
+     ],
+     "ber": 0.06,
+     "ber_ci95": [
+      0.05452231698866648,
+      0.06598959837889773
+     ],
+     "erasures": 6
+    },
+    {
+     "jsr_db": 18.0,
+     "n": 100,
+     "fer": 0.07,
+     "fer_ci95": [
+      0.034318824364064096,
+      0.13749671006529757
+     ],
+     "ber": 0.07,
+     "ber_ci95": [
+      0.06409118982165009,
+      0.07640909110574225
+     ],
+     "erasures": 7
+    },
+    {
+     "jsr_db": 22.0,
+     "n": 100,
+     "fer": 0.19,
+     "fer_ci95": [
+      0.1251465399270426,
+      0.27779024070807856
+     ],
+     "ber": 0.19,
+     "ber_ci95": [
+      0.18071674373166435,
+      0.19964392391366492
+     ],
+     "erasures": 19
+    },
+    {
+     "jsr_db": 26.0,
+     "n": 100,
+     "fer": 0.25,
+     "fer_ci95": [
+      0.1754509400372426,
+      0.3430464637007583
+     ],
+     "ber": 0.25,
+     "ber_ci95": [
+      0.23970062190444574,
+      0.260590239099852
+     ],
+     "erasures": 25
+    },
+    {
+     "jsr_db": 30.0,
+     "n": 100,
+     "fer": 0.33,
+     "fer_ci95": [
+      0.24562983793895452,
+      0.4269483966028862
+     ],
+     "ber": 0.33,
+     "ber_ci95": [
+      0.3187574415170884,
+      0.3414403439658341
+     ],
+     "erasures": 33
+    }
+   ]
+  }
+ },
+ "room_grid": [
+  -10.0,
+  -6.0,
+  -2.0,
+  2.0,
+  6.0,
+  10.0,
+  14.0,
+  18.0,
+  22.0,
+  26.0,
+  30.0
+ ],
+ "room_n_irs": 100,
+ "noisex_inband_db": {
+  "f16": {
+   "MFSK": -6.048175294369016,
+   "DSSS/BOK": -7.996117211048453
+  },
+  "m109": {
+   "MFSK": -14.409916835836077,
+   "DSSS/BOK": -17.682978278007923
+  },
+  "machinegun": {
+   "MFSK": -22.821188193168616,
+   "DSSS/BOK": -30.924062943740182
+  },
+  "leopard": {
+   "MFSK": -25.663720549277006,
+   "DSSS/BOK": -30.117122696909654
+  }
+ }
+}

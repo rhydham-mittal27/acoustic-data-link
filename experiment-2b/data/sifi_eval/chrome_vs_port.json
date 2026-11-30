@@ -1,0 +1,111 @@
+{
+ "identical_decisions": true,
+ "offset_s": -0.18925000000000003,
+ "page": [
+  {
+   "gap": 15,
+   "len": 11,
+   "medConf": 12.8,
+   "minConf": 10.2,
+   "ok": true,
+   "pos": 0.8107,
+   "reason": "",
+   "sync": 0.611,
+   "text": "HELLO WORLD",
+   "tone": 30
+  },
+  {
+   "gap": 15,
+   "len": 17,
+   "medConf": 12.2,
+   "minConf": 10.2,
+   "ok": true,
+   "pos": 2.5158,
+   "reason": "",
+   "sync": 0.605,
+   "text": "Hello, World! 123",
+   "tone": 30
+  },
+  {
+   "gap": 4,
+   "len": 11,
+   "medConf": 4.6,
+   "minConf": 3.2,
+   "ok": true,
+   "pos": 4.4908,
+   "reason": "",
+   "sync": 0.601,
+   "text": "HELLO WORLD",
+   "tone": 12
+  },
+  {
+   "gap": 4,
+   "len": 17,
+   "medConf": 4.4,
+   "minConf": 3.5,
+   "ok": true,
+   "pos": 5.8008,
+   "reason": "",
+   "sync": 0.602,
+   "text": "Hello, World! 123",
+   "tone": 12
+  }
+ ],
+ "page_errors": [],
+ "page_sample_rate": 48000,
+ "port": [
+  {
+   "gap": 15,
+   "ok": true,
+   "pos": 1.0,
+   "reason": "",
+   "sync": 0.576,
+   "text": "HELLO WORLD",
+   "tone": 30
+  },
+  {
+   "gap": 15,
+   "ok": true,
+   "pos": 2.705,
+   "reason": "",
+   "sync": 0.568,
+   "text": "Hello, World! 123",
+   "tone": 30
+  },
+  {
+   "gap": 4,
+   "ok": true,
+   "pos": 4.68,
+   "reason": "",
+   "sync": 0.568,
+   "text": "HELLO WORLD",
+   "tone": 12
+  },
+  {
+   "gap": 4,
+   "ok": true,
+   "pos": 5.9901,
+   "reason": "",
+   "sync": 0.565,
+   "text": "Hello, World! 123",
+   "tone": 12
+  }
+ ],
+ "probe": "build_recording([(30,15),(12,4)], MESSAGES[:2]) + channel(room=False, noise=0.05, seed=4)",
+ "provenance": {
+  "git": {
+   "commit": "dc58562159b81b840991f9dce544945eb57ff5fa",
+   "dirty": false
+  },
+  "versions": {
+   "numpy": "2.5.5",
+   "playwright": "1.65.2",
+   "pyroomacoustics": "0.10.1",
+   "python": "3.14.3",
+   "reedsolo": "1.7.0",
+   "scikit-commpy": "0.8.0",
+   "scipy": "1.18.1",
+   "soundfile": "0.14.0"
+  }
+ }
+}
