@@ -12,6 +12,7 @@ against seven detectors, eight jammers, and a JANUS-like underwater baseline.**
 [![Python 3.14](https://img.shields.io/badge/python-3.14-3776AB.svg)](pyproject.toml)
 [![Status](https://img.shields.io/badge/status-complete%20except%20real--hardware%20run-orange.svg)](#status)
 [![Pre-registered](https://img.shields.io/badge/protocol-pre--registered-success.svg)](docs/charter/sifi_charter.pdf)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24713469.svg)](https://doi.org/10.5281/zenodo.24713469)
 
 [**Paper (PDF)**](docs/paper/sifi_paper.pdf) ·
 [**Results synthesis**](docs/results/results_synthesis.pdf) ·
