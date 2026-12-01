@@ -1,0 +1,27 @@
+{
+  "title": "Acoustic Data Link (Phase 1): a pre-registered evaluation of noise-like acoustic links in measured rooms and underwater channels",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Mittal, Rhydham",
+      "affiliation": "Chandigarh University, India",
+      "orcid": "0009-0004-5385-0276"
+    }
+  ],
+  "description": "<p>Phase 1 of the Acoustic Data Link project: a pre-registered, fully reproducible evaluation asking whether a noise-like acoustic data link can be reliable, hard to detect and hard to jam at the same time.</p><p>Three spread-spectrum waveforms (m-sequence DSSS, chirp binary orthogonal keying, keyed noise-like DSSS) are compared with a tuned 96-tone MFSK baseline on measured room impulse responses split by room, against seven detectors (including a small CNN) and eight jammers, and with a JANUS-like FH-BFSK baseline over Bellhop-simulated and Watermark measured underwater channels.</p><p>Main results are negative and reported as such: the CNN detects every spread-spectrum waveform wherever the receiver decodes it; MFSK loses fewer frames at the pre-declared operating point; spread spectrum is harder to jam with band noise but a keyed waveform is the easiest to jam with tones; the JANUS-like baseline wins underwater. The release contains code, result files, the research charter, the results synthesis, an internal review and a paper draft (not peer reviewed).</p>",
+  "license": "MIT",
+  "keywords": [
+    "acoustic communication",
+    "spread spectrum",
+    "covert communication",
+    "signal detection",
+    "jamming",
+    "underwater acoustic communication",
+    "JANUS",
+    "reproducibility",
+    "pre-registration"
+  ],
+  "notes": "Code is licensed MIT; results and documents are CC BY 4.0 (see LICENSE and LICENSE-DATA). The paper draft included in this release has not been peer reviewed. Research engineering was assisted by an AI assistant (Claude, Anthropic); all design decisions were the author's, and every number is traceable to a result file in the repository.",
+  "version": "v1.0-phase1",
+  "language": "eng"
+}
