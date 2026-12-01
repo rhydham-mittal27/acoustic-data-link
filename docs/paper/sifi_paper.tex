@@ -18,7 +18,7 @@
 \title{Noise-Like Acoustic Links in Measured Rooms:\\Reliability, Detectability and Jamming}
 \author{\IEEEauthorblockN{Rhydham Mittal}
 \IEEEauthorblockA{Chandigarh University, India\\
-rhydham937@gmail.com}}
+rhydham937@gmail.com \quad ORCID: 0009-0004-5385-0276}}
 \maketitle
 
 \begin{abstract}
@@ -233,12 +233,19 @@ person is used and no system is accessed.
 
 \section{Reproducibility}
 \textbf{Code:} the evaluation harness, modems, detectors, jammers, channel-bank builder and all analysis scripts
-will be released at publication under the MIT licence, with fixed seeds and pinned versions (Python~3.14;
+are released under the MIT licence at \url{https://github.com/rhydham-mittal27/acoustic-data-link} and archived on Zenodo
+(doi:10.5281/zenodo.24713469), with fixed seeds and pinned versions (Python~3.14;
 Bellhop via \texttt{aubellhop}~0.2.1 under Python~3.12). \textbf{Data:} all result files (JSON, with the git commit of the
-code that produced them) and the split file will be released under CC~BY~4.0. \textbf{Third-party data} are not
+code that produced them) and the split file are released there under CC~BY~4.0. \textbf{Third-party data} are not
 redistributed: BUT ReverbDB is CC~BY~4.0~\cite{szoke2019but}; the MIT IR Survey states no licence~\cite{mitir}; NOISEX-92
 carries a TNO copyright and no licence~\cite{noisex}; Watermark is a free download from FFI~\cite{vanwalree2017watermark}.
 Scripts download each of them and check SHA-256 hashes.
+
+\section*{Acknowledgment}
+\textit{Use of AI tools:} an AI assistant (Claude, Anthropic) was used throughout this project to speed up literature
+search, code implementation, running experiments, statistical analysis and drafting of text. All design decisions,
+including the research questions, hypotheses, channel bank, evaluation protocol and metrics, were the author's; the author
+reviewed every output and takes full responsibility for the content. This preprint has not been peer reviewed.
 
 \bibliographystyle{IEEEtran}
 \bibliography{paper_refs}
